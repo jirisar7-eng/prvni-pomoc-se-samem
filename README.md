@@ -1,0 +1,1 @@
+# prvni-pomoc-se-samem
