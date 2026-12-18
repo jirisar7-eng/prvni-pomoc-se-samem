@@ -1,0 +1,10 @@
+{
+  "name": "prvni-pomoc-se-samem",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "První pomoc se Samem pro dospělé a seniory, kostra 0.1.0",
+  "scripts": {
+    "test": "node --test testy/*.test.mjs"
+  }
+}

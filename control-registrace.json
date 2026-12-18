@@ -1,0 +1,28 @@
+{
+  "projekt": "prvni-pomoc-se-samem",
+  "nazev": {
+    "cs": "První pomoc se Samem",
+    "sk": "Prvá pomoc so Samom"
+  },
+  "verze": "0.1.0",
+  "stav": "prepared",
+  "rozcestnik": {
+    "viditelnost": "hidden",
+    "stitky": {
+      "cs": "Připravujeme",
+      "sk": "Pripravujeme"
+    }
+  },
+  "synthesisId": {
+    "stav": "prepared",
+    "zapnuto": false
+  },
+  "prepinace": {
+    "verejnaRegistrace": false,
+    "synthesisIdPrihlaseni": false,
+    "synchronizace": false,
+    "volnyAiHovor": false,
+    "krizovaKartaSdilenia": false
+  },
+  "poznamka": "Lokální kostra 0.1.0. Nic není pushnuté, nasazené ani publikované. Přepínače fail-closed (off)."
+}
