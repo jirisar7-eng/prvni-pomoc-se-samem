@@ -1,4 +1,6 @@
-# První pomoc se Samem pro dospělé a seniory — kostra 0.1.0 (jen lokálně)
+# První pomoc se Samem pro dospělé a seniory — kostra 0.1.0
+
+Schválená Jiřím 18. 12. 2026, zdroj v tomto repu; žádný deploy ani publikování, odborná a právní revize nutná.
 
 Klidný nácvik první pomoci pro dospělé, seniory a pečující, bez horní věkové hranice.
 10 situací CZ+SK, krizový režim s offline krizovou stránkou (kroky a tísňová čísla
