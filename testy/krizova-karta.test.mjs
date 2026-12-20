@@ -102,13 +102,13 @@ test("přehled nácviku: nenacvičené situace CZ+SK, po nácviku ubývají", ()
   assert.equal(hotovo.vseNacviceno, true); assert.equal(hotovo.nenacvicene.length, 0);
 });
 
-test("verze 0.6.1 konzistentní: obsah, stav, package, Control prepared/hidden/off", () => {
-  assert.equal(PROJEKT.verze, "0.6.1"); assert.equal(vytvorStav().verze, "0.6.1");
+test("verze 0.7.1 konzistentní: obsah, stav, package, Control", () => {
+  assert.equal(PROJEKT.verze, "0.7.1"); assert.equal(vytvorStav().verze, "0.7.1");
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-  assert.equal(pkg.version, "0.6.1");
+  assert.equal(pkg.version, "0.7.1");
   const c = JSON.parse(readFileSync(new URL("../control-registrace.json", import.meta.url), "utf8"));
-  assert.equal(c.verze, "0.6.1"); assert.equal(c.stav, "prepared");
-  assert.equal(c.rozcestnik.viditelnost, "hidden");
+  assert.equal(c.verze, "0.7.1"); assert.equal(c.stav, "prepared");
+  assert.equal(c.rozcestnik.viditelnost, "visible");
   assert.ok(Object.values(c.prepinace).every(v => v === false));
   assert.equal(c.prepinace.krizovaKartaSdileni, false);
   assert.ok(!("synthesisId" in c));

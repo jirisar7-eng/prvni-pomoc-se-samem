@@ -1,11 +1,11 @@
-# První pomoc se Samem pro dospělé a seniory — web 0.6.1 (jen lokálně)
+# První pomoc se Samem pro dospělé a seniory — web 0.7.1
 
-Schválená Jiřím 18. 12. 2026, zdroj v tomto repu; žádný deploy ani publikování, odborná a právní revize nutná.
+Veřejně na https://pomoc.tatovacesta.cz/ (nasazeno 20. 12. 2026 se schválením Jiřího, autora a majitele), licence MIT. Odborná a právní revize dál nutná, viz níže.
 
 **Rozhodnutí Jiřího 20. 12. 2026: pouze web — žádná PWA ani APK.**
 Návrh celého webu: `NAVRH-WEBU.md` + klikací `navrh-webu.html`; po AUDIT 01
 (GPT i Gemini CONDITIONAL PASS) Jiří 20. 12. 2026 schválil stavbu lokálně.
-**Web je postavený v `web/` (verze 0.6.1, jen lokálně, nic nasazené)** —
+**Web je postavený v `web/` (verze 0.7.1; 0.7.0 veřejně nasazená 20. 12. 2026, 0.7.1 oprava noindex a README čeká na schválení nasazení)** —
 shrnutí `STAVBA-WEBU-2026-12-20.md`, inventura `INVENTURA-PRED-STAVBOU.md`.
 Důsledky: bez instalace, účtu a PINu (trvale), bez offline slibu;
 místo něj tištěná krizová karta a velké tlačítko Volat 155 (112 alternativa). Starší zmínky
@@ -19,9 +19,8 @@ bez časových limitů.
 **Obsah sestavený podle odborných zdrojů** (ERC Guidelines 2025, Česká resuscitační rada,
 HZS ČR, slovensko.sk, NHS — odkazy ve Více na webu), revize Sofie + GPT + Gemini 20. 12. 2026,
 záznam `REVIZE-ZAPRACOVANI-2026-12-20.md`. Interně dál **NOT_VERIFIED**: AI revize podle zdrojů
-není schválení kvalifikovaným recenzentem, odborná a právní revize před veřejným vydáním nutná. Aplikace nenahrazuje tísňové volání — při ohrožení zdraví volejte 155 (alternativně 112).
+není schválení kvalifikovaným recenzentem, odborná a právní revize nutná. Aplikace nenahrazuje tísňové volání — při ohrožení zdraví volejte 155 (alternativně 112).
 Nikdy netvrdíme, že je pomoc na cestě; to ví jen operátor tísňové linky.
-Nic není pushnuté, nasazené ani publikované.
 
 ## Nové v 0.2.0
 - **Osobní krizová karta jen lokálně** (`src/krizova-karta.mjs`): kontakt na blízkou
@@ -36,7 +35,7 @@ Nic není pushnuté, nasazené ani publikované.
   a bez časových limitů.
 
 ## Struktura
-- `web/` — postavený statický web 0.6.1 (`index.html`, `assets/*.webp`,
+- `web/` — postavený statický web 0.7.1 (`index.html`, `assets/*.webp`,
   `data/obsah.json` pro budoucí editaci z Controlu); sestavení
   `node nastroje/sestav-web.mjs` ze schváleného návrhu a dat obsahu
 - `src/obsah.mjs` — 11 situací (kroky, kdy volat, nácvik) CZ+SK, tísňová čísla 155 primárně

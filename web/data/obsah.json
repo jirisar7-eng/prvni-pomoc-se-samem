@@ -1,7 +1,7 @@
 {
   "projekt": {
     "id": "prvni-pomoc-se-samem",
-    "verze": "0.6.1",
+    "verze": "0.7.1",
     "nazev": {
       "cs": "První pomoc se Samem",
       "sk": "Prvá pomoc so Samom"
@@ -9,11 +9,6 @@
     "proKoho": {
       "cs": "Dospělí, senioři a pečující. Bez horní věkové hranice. Postupy jsou pro dospělého; u dětí se liší.",
       "sk": "Dospelí, seniori a opatrovatelia. Bez hornej vekovej hranice. Postupy sú pre dospelého; u detí sa líšia."
-    },
-    "revize": {
-      "stav": "NOT_VERIFIED",
-      "cs": "Obsah sestavený podle odborných zdrojů uvedených na webu. Interně dál bez schválení kvalifikovaným recenzentem; odborná a právní revize před veřejným vydáním nutná.",
-      "sk": "Obsah zostavený podľa odborných zdrojov uvedených na webe. Interne ďalej bez schválenia kvalifikovaným recenzentom; odborná a právna revízia pred verejným vydaním nutná."
     },
     "upozorneni": {
       "cs": "Při ohrožení zdraví volejte 155 (alternativně 112). Tento web nenahrazuje tísňové volání.",
@@ -648,6 +643,6 @@
       "PUBLISHED",
       "REVIEW_DUE"
     ],
-    "poznamka": "Obsah sestavený podle odborných zdrojů (zdroje výše), revize Sofie + GPT + Gemini 20. 12. 2026. Interně dál NOT_VERIFIED: bez schválení kvalifikovaným recenzentem, odborná a právní revize před veřejným vydáním nutná."
+    "poznamka": "Obsah sestavený podle odborných zdrojů uvedených výše; poslední obsahová revize 20. 12. 2026. Informační pomůcka, nejde o schválení odborným recenzentem."
   }
 }

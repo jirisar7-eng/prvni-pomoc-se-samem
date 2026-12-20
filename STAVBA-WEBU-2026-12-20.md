@@ -139,3 +139,28 @@ revize, zařízení/tisk/senioři/WCAG, nasazení na pomoc.tatovacesta.cz.
   web/data/obsah.json `b4221cb6c3bfc0352fb07398927edd9abe20cd93c9bead1b90ce42ddcccae280`,
   test-na-zarizeni.html `d8dea8a28f114f78ea677eb53a48185163bd243bf25f45c7318937110d95c3c3`.
 - Jen lokálně, nic nasazené.
+
+## Veřejná prezentace 0.7.0 (20. 12. 2026)
+
+Jiří po screenshotu živého webu: „Musí vypadat už jako veřejná prezentace.“
+Banner „Lokální verze … pouze web — žádná PWA ani APK“ odstraněný, čistá
+hlavička; interní sekce ve Více (mapa návrhu, otevřené otázky) pryč,
+„Jak je web postavený“ veřejně. FAQ bez PWA/APK formulací. Patička:
+Synthesis, autor a majitel Jiří Šár, rozcestník projektů, Táta má právo,
+Matematika, status, licence MIT, verze webu 0.7.0 jen v patičce. Meta
+popis a og/twitter sdílení CZ. Zdroje a výhrada ve Více zůstávají.
+V index.html ani obsah.json není „lokální verze“, prototyp, testovací
+ani NOT_VERIFIED (grep 0). Testy 28/28 PASS. Screenshoty
+screenshoty/web070-*.png prohlédnuté (mobil domov/AED/více, desktop domov).
+Balíček pomoc-web-0.7.0.tar.gz SHA-256
+b374ed3711248f3909bd2b38b4cefd7cde5507538ae723d4f741c4688ab8d094.
+Nenasazeno — nasazení dělá Sofie přes Cockpit.
+
+## Oprava 0.7.1 (20. 12. 2026 večer, jen lokálně)
+Kontrola po nasazení našla: nasazená 0.7.0 dál nesla meta
+`noindex,nofollow` (hlavička Caddy sundána, meta ne) a README veřejného
+repa tvrdilo „0.6.1, jen lokálně, nic nasazené“. Opraveno lokálně jako
+0.7.1: meta pryč, README aktuální, verze sjednocená (obsah, stav,
+package, Control registrace), test veřejné prezentace hlídá absenci
+noindex. Testy 28/28 PASS. Nasazení 0.7.1 a push README čekají na
+Jiřího schválení konkrétní verze.

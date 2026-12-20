@@ -2,7 +2,7 @@
 // Pouze web bez offline slibu: v krizi bez internetu pomáhá tištěná karta
 // a volání 155. Krizový režim nic neodesílá a nic neslibuje.
 import { SITUACE, TISNOVA_CISLA, najdiSituaci } from "./obsah.mjs";
-export function vytvorStav(){ return { verze:"0.6.1", jazyk:"cs", velikostPisma:"velke",
+export function vytvorStav(){ return { verze:"0.7.1", jazyk:"cs", velikostPisma:"velke",
   nacviceno:{}, krizovyRezim:null, casovyLimit:null }; }
 export function nacvic(stav, situaceId, volba){ const s=najdiSituaci(situaceId);
   if(!s) throw new Error("Neznámá situace: "+situaceId);

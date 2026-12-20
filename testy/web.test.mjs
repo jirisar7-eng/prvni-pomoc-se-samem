@@ -3,8 +3,8 @@ import { readFileSync, existsSync } from "node:fs";
 const web = readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
 const data = JSON.parse(readFileSync(new URL("../web/data/obsah.json", import.meta.url), "utf8"));
 
-test("web: noindex, žádný service worker, manifest ani sledování", () => {
-  assert.match(web, /name="robots" content="noindex,nofollow"/);
+test("web: veřejná prezentace bez noindex, žádný service worker, manifest ani sledování", () => {
+  assert.ok(!web.includes("noindex"));
   for (const zakaz of ["serviceWorker", 'rel="manifest"', "google-analytics", "gtag(", "fetch("])
     assert.ok(!web.includes(zakaz), zakaz);
 });
@@ -13,7 +13,7 @@ test("web: 155 primárně, KPR první situace v datech", () => {
   assert.equal(data.situace.length, 11);
   assert.equal(data.situace[0].id, "kpr");
   assert.equal(data.tisnovaCisla[0].cislo, "155");
-  assert.equal(data.projekt.revize.stav, "NOT_VERIFIED");
+  assert.ok(!("revize" in data.projekt));
 });
 test("web: žádný offline/PIN/účet slib, jen localStorage se smazáním", () => {
   for (const zakaz of ["offline:true", "Krizová stránka (offline)", "i bez internetu. Řiďte",
@@ -28,8 +28,11 @@ test("web: obrázky existují jako soubory", () => {
                    "pomoc-lekarnicka-scena.webp", "pomoc-senior-scena.webp"])
     assert.ok(existsSync(new URL("../web/assets/" + f, import.meta.url)), f);
 });
-test("web 0.6.1: zdroje odborných znalostí s odkazy, banner bez NOT_VERIFIED", () => {
-  assert.match(web, /Lokální verze 0\.6\.1/);
+test("web 0.7.1: veřejná prezentace, zdroje s odkazy, bez interních textů", () => {
+  assert.ok(!/Lokální verze|Lokálna verzia|prototyp|NOT_VERIFIED|pro Jiřího ke schválení/.test(web));
+  assert.match(web, /Verze webu 0\.7\.1/);
+  assert.match(web, /og:title/);
+  assert.match(web, /tatovacesta\.cz\/projekty/);
   assert.match(web, /obsah sestavený podle odborných zdrojů/);
   assert.match(web, /Zdroje odborných znalostí/);
   for (const u of ["erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf",
@@ -40,7 +43,7 @@ test("web 0.6.1: zdroje odborných znalostí s odkazy, banner bez NOT_VERIFIED",
     assert.ok(web.includes(u), u);
   assert.ok(!web.includes("(NOT_VERIFIED)"));
   assert.equal(data.zdroje.length, 11);
-  assert.equal(data.projekt.verze, "0.6.1");
+  assert.equal(data.projekt.verze, "0.7.1");
   for (const k of ["Poslední obsahová revize: 20. 12. 2026",
     "Posledná obsahová revízia: 20. 12. 2026",
     "nejde o individuální zdravotnické doporučení ani o schválení odborným recenzentem",
@@ -61,7 +64,7 @@ test("revize: klíčové korekce GPT v obsahu CZ+SK", () => {
     assert.ok(t.includes(k), k);
   assert.ok(!t.includes("zraněnou část pokud možno zvedněte"));
 });
-test("web 0.6.1: stránka Mapa AED, oficiální odkazy a návod CZ+SK", () => {
+test("web 0.7.1: stránka Mapa AED, oficiální odkazy a návod CZ+SK", () => {
   assert.match(web, /route==='aed'\?pageAed\(\)/);
   assert.match(web, /#\/aed/);
   for (const u of ["https://www.zachrankaapp.cz/cs/aed", "https://aed.155.sk/"])
