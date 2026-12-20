@@ -1,10 +1,10 @@
-// První pomoc se Samem pro dospělé a seniory — web 0.8.0, vlastní obsah CZ+SK.
+// První pomoc se Samem pro dospělé a seniory — web 0.9.0, vlastní obsah CZ+SK.
 // Obsah sestavený podle odborných zdrojů (ZDROJE níže); revize Sofie + GPT + Gemini 20. 12. 2026.
 // Interně dál NOT_VERIFIED: AI revize podle zdrojů není schválení kvalifikovaným recenzentem,
 // odborná a právní revize před veřejným vydáním dál nutná. Na webu se uvádějí zdroje (rozhodnutí Jiřího).
 // Web nenahrazuje tísňové volání ani odbornou péči. Při ohrožení zdraví volejte 155 (alternativně 112).
 // Nikdy netvrdíme, že je pomoc na cestě — to ví jen operátor tísňové linky.
-export const PROJEKT = { id:"prvni-pomoc-se-samem", verze:"0.8.0",
+export const PROJEKT = { id:"prvni-pomoc-se-samem", verze:"0.9.0",
   nazev:{cs:"První pomoc se Samem",sk:"Prvá pomoc so Samom"},
   proKoho:{cs:"Dospělí, senioři a pečující. Bez horní věkové hranice. Postupy jsou pro dospělého; u dětí se liší.",sk:"Dospelí, seniori a opatrovatelia. Bez hornej vekovej hranice. Postupy sú pre dospelého; u detí sa líšia."},
   revize:{stav:"NOT_VERIFIED",
@@ -92,24 +92,28 @@ export const SITUACE = [
   ],
   "nacvik": {
    "otazka": {
-    "cs": "Člověk nereaguje a nedýchá normálně. Co uděláte?",
-    "sk": "Človek nereaguje a nedýcha normálne. Čo urobíte?"
+    "cs": "Soused leží na chodbě a na volání neodpovídá. Co uděláte jako první?",
+    "sk": "Sused leží na chodbe a na volanie neodpovedá. Čo urobíte ako prvé?"
    },
    "odpovedi": [
     {
-     "cs": "Hned volejte 155 a stlačujte hrudník podle pokynů operátora",
-     "sk": "Hneď volajte 155 a stláčajte hrudník podľa pokynov operátora"
+     "cs": "Nejdřív se podívám, jestli je kolem bezpečno. Pak na něj nahlas zavolám a jemně s ním zatřesu za ramena.",
+     "sk": "Najprv sa pozriem, či je okolo bezpečne. Potom na neho nahlas zavolám a jemne ním zatrasim za ramená."
     },
     {
-     "cs": "Počkejte, jestli se sám probere",
-     "sk": "Počkajte, či sa sám preberie"
+     "cs": "Hned mu naliju vodu do úst.",
+     "sk": "Hneď mu nalejem vodu do úst."
     },
     {
-     "cs": "Dejte mu napít",
-     "sk": "Dajte mu napiť"
+     "cs": "Nechám ho ležet a odejdu pryč.",
+     "sk": "Nechám ho ležať a odídem preč."
     }
    ],
-   "spravna": 0
+   "spravna": 0,
+   "vysvetleni": {
+    "cs": "Nejdřív bezpečí a oslovení. Tak poznáte, jestli opravdu nereaguje.",
+    "sk": "Najprv bezpečie a oslovenie. Tak spoznáte, či naozaj nereaguje."
+   }
   }
  },
  {
@@ -142,24 +146,28 @@ export const SITUACE = [
   ],
   "nacvik": {
    "otazka": {
-    "cs": "Člověk nereaguje, ale dýchá normálně a nemá známé trauma. Co uděláte?",
-    "sk": "Človek nereaguje, ale dýcha normálne a nemá známu traumu. Čo urobíte?"
+    "cs": "Teta sedí v křesle, oči zavřené a na volání nic. Co jako první?",
+    "sk": "Teta sedí v kresle, oči zatvorené a na volanie nič. Čo ako prvé?"
    },
    "odpovedi": [
     {
-     "cs": "Volejte 155, uložte ho na bok a sledujte dýchání",
-     "sk": "Volajte 155, uložte ho na bok a sledujte dýchanie"
+     "cs": "Podívám se, jestli je kolem bezpečno, nahlas na něj zavolám a jemně zatřesu rameny.",
+     "sk": "Pozriem sa, či je okolo bezpečne, nahlas na neho zavolám a jemne zatrasim ramenami."
     },
     {
-     "cs": "Dejte mu napít",
-     "sk": "Dajte mu napiť"
+     "cs": "Hned ho posadím na židli.",
+     "sk": "Hneď ho posadím na stoličku."
     },
     {
-     "cs": "Nechte ho a odejděte",
-     "sk": "Nechajte ho a odíďte"
+     "cs": "Poliju ho studenou vodou.",
+     "sk": "Polejem ho studenou vodou."
     }
    ],
-   "spravna": 0
+   "spravna": 0,
+   "vysvetleni": {
+    "cs": "Nejdřív bezpečí a oslovení, ať víte, jestli reaguje.",
+    "sk": "Najprv bezpečie a oslovenie, nech viete, či reaguje."
+   }
   }
  },
  {
@@ -192,24 +200,28 @@ export const SITUACE = [
   ],
   "nacvik": {
    "otazka": {
-    "cs": "Člověka bolí na hrudi a špatně se mu dýchá. Co je správné?",
-    "sk": "Človeka bolí na hrudi a zle sa mu dýcha. Čo je správne?"
+    "cs": "Souseda tlačí na hrudi a potí se. Říká, že to přejde. Co uděláte?",
+    "sk": "Suseda tlačí na hrudi a potí sa. Hovorí, že to prejde. Čo urobíte?"
    },
    "odpovedi": [
     {
-     "cs": "Hned volat 155 a posadit do klidu",
-     "sk": "Hneď volať 155 a posadiť do pokoja"
+     "cs": "Hned volám 155. Čekat, jestli to přejde, nebudu.",
+     "sk": "Hneď volám 155. Čakať, či to prejde, nebudem."
     },
     {
-     "cs": "Nechat ho dojít domů pěšky",
-     "sk": "Nechať ho dôjsť domov pešo"
+     "cs": "Počkám do večera, třeba to přejde.",
+     "sk": "Počkám do večera, možno to prejde."
     },
     {
-     "cs": "Dát mu kávu",
-     "sk": "Dať mu kávu"
+     "cs": "Dám si prášek na pálení žáhy a půjdu spát.",
+     "sk": "Dám si liek na pálenie záhy a pôjdem spať."
     }
    ],
-   "spravna": 0
+   "spravna": 0,
+   "vysvetleni": {
+    "cs": "Bolest nebo tlak na hrudi, dušnost a pocení znamenají volat 155 hned.",
+    "sk": "Bolesť alebo tlak na hrudi, dýchavičnosť a potenie znamenajú volať 155 hneď."
+   }
   }
  },
  {
@@ -242,24 +254,28 @@ export const SITUACE = [
   ],
   "nacvik": {
    "otazka": {
-    "cs": "Člověku poklesl koutek úst a špatně mluví. Co uděláte?",
-    "sk": "Človeku poklesol kútik úst a zle hovorí. Čo urobíte?"
+    "cs": "Babičce poklesl koutek úst. Co rychle zkusíte?",
+    "sk": "Babke poklesol kútik úst. Čo rýchlo skúsite?"
    },
    "odpovedi": [
     {
-     "cs": "Počkáte do rána",
-     "sk": "Počkáte do rána"
+     "cs": "Zkusím úsměv, zvednutí obou rukou a jednoduchou větu. Když něco nejde, volám 155.",
+     "sk": "Skúsim úsmev, zdvihnutie oboch rúk a jednoduchú vetu. Keď niečo nejde, volám 155."
     },
     {
-     "cs": "Hned volejte 155 a řekněte, kdy byl naposledy v pořádku",
-     "sk": "Hneď volajte 155 a povedzte, kedy bol naposledy v poriadku"
+     "cs": "Počkám do rána, jestli to zmizí.",
+     "sk": "Počkám do rána, či to zmizne."
     },
     {
-     "cs": "Dáte mu najíst",
-     "sk": "Dáte mu najesť"
+     "cs": "Dám mu najíst a uvidím.",
+     "sk": "Dám mu najesť a uvidím."
     }
    ],
-   "spravna": 1
+   "spravna": 0,
+   "vysvetleni": {
+    "cs": "Křivý úsměv, slabá ruka a špatná řeč jsou varování. Pak se hned volá 155.",
+    "sk": "Krivý úsmev, slabá ruka a zlá reč sú varovanie. Potom sa hneď volá 155."
+   }
   }
  },
  {
@@ -292,24 +308,28 @@ export const SITUACE = [
   ],
   "nacvik": {
    "otazka": {
-    "cs": "Rána silně krvácí. Co uděláte jako první?",
-    "sk": "Rana silno krváca. Čo urobíte ako prvé?"
+    "cs": "Soused se řízl do ruky a krev teče proudem. Co jako první?",
+    "sk": "Sused sa porezal do ruky a krv tečie prúdom. Čo ako prvé?"
    },
    "odpovedi": [
     {
-     "cs": "Pevně tlačíte na ránu a voláte 155",
-     "sk": "Pevne tlačíte na ranu a voláte 155"
+     "cs": "Pevně tlačím čistou látkou přímo na ránu a hned volám 155.",
+     "sk": "Pevne tlačím čistou látkou priamo na ranu a hneď volám 155."
     },
     {
-     "cs": "Ránu necháte volně krvácet",
-     "sk": "Ranu necháte voľne krvácať"
+     "cs": "Ránu nechám volně krvácet a jdu pro náplast.",
+     "sk": "Ranu nechám voľne krvácať a idem po náplasť."
     },
     {
-     "cs": "Ránu polijete vodou a odejdete",
-     "sk": "Ranu polejete vodou a odídete"
+     "cs": "Nejdřív ránu dlouho oplachuju vodou.",
+     "sk": "Najprv ranu dlho oplachujem vodou."
     }
    ],
-   "spravna": 0
+   "spravna": 0,
+   "vysvetleni": {
+    "cs": "Přímý tlak na ránu a volání 155 je první krok.",
+    "sk": "Priamy tlak na ranu a volanie 155 je prvý krok."
+   }
   }
  },
  {
@@ -342,24 +362,28 @@ export const SITUACE = [
   ],
   "nacvik": {
    "otazka": {
-    "cs": "Člověk se dusí, ale kašle účinně. Co uděláte?",
-    "sk": "Človek sa dusí, ale kašle účinne. Čo urobíte?"
+    "cs": "U oběda se soused zakuckal, ale kašle silně. Co uděláte?",
+    "sk": "Pri obede sa sused zakuckal, ale kašle silno. Čo urobíte?"
    },
    "odpovedi": [
     {
-     "cs": "Povzbudíte ho ke kašli a sledujete ho",
-     "sk": "Povzbudíte ho ku kašľu a sledujete ho"
+     "cs": "Povzbudím ho, ať kašle dál, a budu ho hlídat.",
+     "sk": "Povzbudím ho, nech kašle ďalej, a budem ho strážiť."
     },
     {
-     "cs": "Dáte mu napít vody",
-     "sk": "Dáte mu napiť vody"
+     "cs": "Hned mu dám napít vody.",
+     "sk": "Hneď mu dám napiť vody."
     },
     {
-     "cs": "Sáhnete mu prsty do úst",
-     "sk": "Siahnete mu prstami do úst"
+     "cs": "Sáhnu mu prsty do úst.",
+     "sk": "Siahnem mu prstami do úst."
     }
    ],
-   "spravna": 0
+   "spravna": 0,
+   "vysvetleni": {
+    "cs": "Když kašle silně a účinně, kašel pomáhá. Povzbuďte ho a sledujte.",
+    "sk": "Keď kašle silno a účinne, kašeľ pomáha. Povzbuďte ho a sledujte."
+   }
   }
  },
  {
@@ -392,24 +416,28 @@ export const SITUACE = [
   ],
   "nacvik": {
    "otazka": {
-    "cs": "Čím popáleninu ošetříte jako první?",
-    "sk": "Čím popáleninu ošetríte ako prvé?"
+    "cs": "Polili jste si ruku horkou vodou. Co jako první?",
+    "sk": "Poliali ste si ruku horúcou vodou. Čo ako prvé?"
    },
    "odpovedi": [
     {
-     "cs": "Tekoucí chladnou vodou 20 minut",
-     "sk": "Tečúcou chladnou vodou 20 minút"
+     "cs": "Chladím tekoucí chladnou nebo vlažnou vodou celých 20 minut.",
+     "sk": "Chladím tečúcou chladnou alebo vlažnou vodou celých 20 minút."
     },
     {
-     "cs": "Máslem",
-     "sk": "Maslom"
+     "cs": "Chladím jen chvilku a pak namažu máslem.",
+     "sk": "Chladím len chvíľku a potom namažem maslom."
     },
     {
-     "cs": "Ledem přímo na ránu",
-     "sk": "Ľadom priamo na ranu"
+     "cs": "Přiložím led přímo na ránu.",
+     "sk": "Priložím ľad priamo na ranu."
     }
    ],
-   "spravna": 0
+   "spravna": 0,
+   "vysvetleni": {
+    "cs": "Popálenina se chladí tekoucí chladnou či vlažnou vodou 20 minut.",
+    "sk": "Popálenina sa chladí tečúcou chladnou či vlažnou vodou 20 minút."
+   }
   }
  },
  {
@@ -442,24 +470,28 @@ export const SITUACE = [
   ],
   "nacvik": {
    "otazka": {
-    "cs": "Senior upadl a bolí ho kyčel. Co je správné?",
-    "sk": "Senior spadol a bolí ho bedrový kĺb. Čo je správne?"
+    "cs": "Babička upadla v kuchyni a sedí na zemi. Co jako první?",
+    "sk": "Babka upadla v kuchyni a sedí na zemi. Čo ako prvé?"
    },
    "odpovedi": [
     {
-     "cs": "Rychle ho postavíte",
-     "sk": "Rýchlo ho postavíte"
+     "cs": "Nespěchám. Zeptám se, kde to bolí a jestli se uhodil do hlavy, a zkontroluju vědomí a dýchání.",
+     "sk": "Neponáhľam sa. Opýtam sa, kde to bolí a či sa udrel do hlavy, a skontrolujem vedomie a dýchanie."
     },
     {
-     "cs": "Nezvedáte ho násilím a voláte 155",
-     "sk": "Nedvíhate ho násilím a voláte 155"
+     "cs": "Hned ho rychle postavím.",
+     "sk": "Hneď ho rýchlo postavím."
     },
     {
-     "cs": "Necháte ho ležet a odejdete",
-     "sk": "Necháte ho ležať a odídete"
+     "cs": "Nechám ho ležet a odejdu.",
+     "sk": "Nechám ho ležať a odídem."
     }
    ],
-   "spravna": 1
+   "spravna": 0,
+   "vysvetleni": {
+    "cs": "Po pádu se nejdřív ptá na bolest a úder do hlavy a kontroluje vědomí a dýchání.",
+    "sk": "Po páde sa najprv pýta na bolesť a úder do hlavy a kontroluje vedomie a dýchanie."
+   }
   }
  },
  {
@@ -492,24 +524,28 @@ export const SITUACE = [
   ],
   "nacvik": {
    "otazka": {
-    "cs": "Po jídle člověku otékají rty a špatně se mu dýchá. Co uděláte?",
-    "sk": "Po jedle človeku opúchajú pery a zle sa mu dýcha. Čo urobíte?"
+    "cs": "Po ořechách sousedce otékají rty a špatně dýchá. Co jako první?",
+    "sk": "Po orechoch susedke opúchajú pery a zle dýcha. Čo ako prvé?"
    },
    "odpovedi": [
     {
-     "cs": "Volejte 155 a hned použijte jeho adrenalinové pero, pokud ho má",
-     "sk": "Volajte 155 a hneď použite jeho adrenalínové pero, ak ho má"
+     "cs": "Volám 155 a řeknu, že jde o těžkou alergickou reakci.",
+     "sk": "Volám 155 a poviem, že ide o ťažkú alergickú reakciu."
     },
     {
-     "cs": "Počkáte hodinu",
-     "sk": "Počkáte hodinu"
+     "cs": "Počkám hodinu, jestli otok zmizí.",
+     "sk": "Počkám hodinu, či opuch zmizne."
     },
     {
-     "cs": "Dáte mu jen antihistaminikum a počkáte",
-     "sk": "Dáte mu len antihistaminikum a počkáte"
+     "cs": "Zavolám jen rodině.",
+     "sk": "Zavolám len rodine."
     }
    ],
-   "spravna": 0
+   "spravna": 0,
+   "vysvetleni": {
+    "cs": "Otok rtů či jazyka, dušnost, slabost nebo kolaps znamenají volat 155 hned.",
+    "sk": "Opuch pier či jazyka, dýchavičnosť, slabosť alebo kolaps znamenajú volať 155 hneď."
+   }
   }
  },
  {
@@ -542,24 +578,28 @@ export const SITUACE = [
   ],
   "nacvik": {
    "otazka": {
-    "cs": "Člověk je po horku zmatený a zvrací. Co uděláte?",
-    "sk": "Človek je po horúčave zmätený a vracia. Čo urobíte?"
+    "cs": "Na zahradě v horku je děda zmatený a zvrací. Co jako první?",
+    "sk": "V záhrade v horúčave je dedko zmätený a zvracia. Čo ako prvé?"
    },
    "odpovedi": [
     {
-     "cs": "Volejte 155 a současně ho chlaďte ve stínu",
-     "sk": "Volajte 155 a súčasne ho chlaďte v tieni"
+     "cs": "Hned volám 155 a současně začínám chladit.",
+     "sk": "Hneď volám 155 a súčasne začínam chladiť."
     },
     {
-     "cs": "Necháte ho na slunci",
-     "sk": "Necháte ho na slnku"
+     "cs": "Nejdřív hodinu chladím a pak možná volám.",
+     "sk": "Najprv hodinu chladím a potom možno volám."
     },
     {
-     "cs": "Dáte mu horký čaj",
-     "sk": "Dáte mu horúci čaj"
+     "cs": "Nechám ho na slunci, ať se vzpamatuje.",
+     "sk": "Nechám ho na slnku, nech sa spamätá."
     }
    ],
-   "spravna": 0
+   "spravna": 0,
+   "vysvetleni": {
+    "cs": "Zmatenost, zvracení nebo porucha vědomí po horku znamenají volat a chladit současně.",
+    "sk": "Zmätenosť, zvracanie alebo porucha vedomia po horúčave znamenajú volať a chladiť súčasne."
+   }
   }
  },
  {
@@ -592,24 +632,28 @@ export const SITUACE = [
   ],
   "nacvik": {
    "otazka": {
-    "cs": "Diabetik je zpocený, třese se a je při vědomí. Co pomůže?",
-    "sk": "Diabetik je spotený, trasie sa a je pri vedomí. Čo pomôže?"
+    "cs": "Soused s cukrovkou je zpocený a třese se, ale mluví. Co pomůže?",
+    "sk": "Sused s cukrovkou je spotený a trasie sa, ale hovorí. Čo pomôže?"
    },
    "odpovedi": [
     {
-     "cs": "15–20 g hroznového cukru nebo sladký nápoj",
-     "sk": "15–20 g hroznového cukru alebo sladký nápoj"
+     "cs": "Dám mu hroznový cukr nebo sladký nápoj, asi 15 až 20 gramů cukru.",
+     "sk": "Dám mu hroznový cukor alebo sladký nápoj, asi 15 až 20 gramov cukru."
     },
     {
-     "cs": "Inzulín navíc",
-     "sk": "Inzulín navyše"
+     "cs": "Dám mu inzulín navíc.",
+     "sk": "Dám mu inzulín navyše."
     },
     {
-     "cs": "Nic, počkat",
-     "sk": "Nič, počkať"
+     "cs": "Nic nedám a počkám.",
+     "sk": "Nič nedám a počkám."
     }
    ],
-   "spravna": 0
+   "spravna": 0,
+   "vysvetleni": {
+    "cs": "Při vědomí a bezpečném polykání pomáhá 15–20 g hroznového cukru nebo 50–100 ml sladkého nápoje.",
+    "sk": "Pri vedomí a bezpečnom prehĺtaní pomáha 15–20 g hroznového cukru alebo 50–100 ml sladkého nápoja."
+   }
   }
  }
 ];

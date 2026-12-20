@@ -28,14 +28,14 @@ test("krizový rozcestník webu bez offline slibu, 155 první, jde ukončit",()=
   s=ukonciKrizovyRezim(s); assert.equal(s.krizovyRezim,null); });
 test("nácvik bez časového limitu, pokrok",()=>{ const s0=vytvorStav();
   assert.equal(s0.casovyLimit,null); assert.equal(s0.velikostPisma,"velke");
-  const r=nacvic(s0,"mrtvice",1); assert.equal(r.spravne,true);
+  const r=nacvic(s0,"mrtvice",SITUACE.find(s=>s.id==="mrtvice").nacvik.spravna); assert.equal(r.spravne,true);
   assert.equal(pokrok(r.stav).celkem,11); });
 test("trvale bez účtu a PINu: registrace nemá synthesisId ani registraci",()=>{ const c=JSON.parse(
   readFileSync(new URL("../control-registrace.json",import.meta.url),"utf8"));
   assert.ok(!("synthesisId" in c));
   for(const k of ["verejnaRegistrace","synthesisIdPrihlaseni","synchronizace"])
     assert.ok(!(k in c.prepinace),k); });
-test("Control prepared/visible/off (veřejná prezentace 0.8.0)",()=>{ const c=JSON.parse(
+test("Control prepared/visible/off (veřejná prezentace 0.9.0)",()=>{ const c=JSON.parse(
   readFileSync(new URL("../control-registrace.json",import.meta.url),"utf8"));
   assert.equal(c.stav,"prepared"); assert.equal(c.rozcestnik.viditelnost,"visible");
   assert.ok(Object.values(c.prepinace).every(v=>v===false)); });

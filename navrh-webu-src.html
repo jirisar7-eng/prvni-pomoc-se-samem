@@ -94,6 +94,7 @@ footer a{color:#fff;display:block;margin:.35rem 0;font-weight:600}
 <a class="mobilecall" href="tel:155" id="mobilecall"></a>
 <script>
 const SITUACE=__DATA__;
+const OTAZKY=__OTAZKY__;
 const IMG={hero:"__IMG_HERO__",telefon:"__IMG_TELEFON__",lekarnicka:"__IMG_LEKARNICKA__",senior:"__IMG_SENIOR__"};
 let lang=localStorage.getItem('pomoc-lang');if(lang!=='cs'&&lang!=='sk')lang='cs';
 const T={
@@ -112,8 +113,8 @@ tedH:"Co dělat teď",tedP:"Vyberte, co právě vidíte. Nejde o diagnózu — j
 sitH:"Situace",sitP:"Hledejte podle názvu, nebo si vyberte okruh. Vše je česky i slovensky.",search:"Hledat situaci… např. krvácení, pád, cukr",
 cats:[["vse","Všechny"],["zivot","Ohrožení života"],["doma","Doma a u seniorů"],["venku","Venku a v horku"]],
 kdy:"Kdy volat",kroky:"Kroky",read:"🔊 Přečíst nahlas",trainThis:"Nacvičit tuto situaci",back:"← Zpět na situace",
-nacH:"Klidný nácvik se Samem",nacP:"Jedna otázka najednou. Bez časového limitu, bez známek a bez trestu za chybu — Sam vysvětlí a můžete to zkusit znovu. Pokrok se ukládá jen v tomto prohlížeči.",
-done:"Nacvičeno",of:"z",next:"Další situace",again:"Zkusit znovu",good:"Správně. Přesně takhle klidně a v tomto pořadí.",bad:"Tohle není nejlepší volba. Správná odpověď je zvýrazněná — přečtěte si ji a zkuste další situaci.",
+nacH:"Klidný nácvik se Samem",nacP:"Krátké příběhy jako ze života, prostými slovy. V jednom kole 11 otázek, každá jiná, vybrané náhodně ze 150. Bez časového limitu a bez známek — po správné odpovědi se sami posunete dál, po špatné Sam vysvětlí a zkusíte to znovu.",
+done:"Nacvičeno situací",of:"z",qOf:"Otázka",again:"Zkuste to znovu.",good:"Správně, přesně tak.",bad:"Tohle není nejlepší volba.",nextAuto:"Hned vám ukážu další otázku…",finishH:"Hotovo, prošli jste celé kolo",finishP:"Všech 11 otázek je za vámi. Kdykoli si můžete dát nové kolo — otázky se vyberou znovu náhodně ze 150.",restart:"Nové kolo, jiné otázky",
 kartaH:"Moje krizová karta",kartaP:"Vyplňte si kartu a vytiskněte ji — na ledničku, ke vchodu nebo do peněženky. Údaje zůstávají jen v tomto prohlížeči, nikam se neodesílají ani nesynchronizují. Na sdíleném počítači kartu po vytištění smažte.",
 fName:"Jméno",fContact:"Blízká osoba (jméno a telefon)",fMeds:"Léky a alergie (vašimi slovy)",fNote:"Další poznámka pro záchranáře",
 save:"Uložit jen v tomto prohlížeči",print:"🖨 Vytisknout kartu",del:"Smazat kartu z prohlížeče",saved:"Uloženo jen v tomto prohlížeči.",deleted:"Karta byla z prohlížeče smazána.",
@@ -135,7 +136,7 @@ aedNote:"Mapy mají informativní charakter: nemusí obsahovat všechny přístr
 aedUseH:"Jak AED vyndat a použít",aedSteps:["Skříňku otevřete — pokud je uzamčená, operátor na 155 podle dostupných informací sdělí dostupný způsob otevření. Přístroj vyndejte a přineste k člověku; sami neodcházejte na úkor stlačování.","Přístroj zapněte a od té chvíle se řiďte jeho hlasem. Mluví česky nebo slovensky a vede vás krok za krokem.","Elektrody nalepte na holý hrudník přesně podle obrázku na nich. Stlačování přerušte jen na nezbytnou chvíli.","Při analýze a výboji se člověka nikdo nedotýká. Přístroj vás na to sám upozorní.","Hned po výboji pokračujte ve stlačování hrudníku podle přístroje a operátora.","Přístroj nevypínejte a elektrody nesundávejte, dokud pomoc nepřevezme záchranná služba."],
 aedHomeH:"Připravte se v klidu doma",aedHome:"Najděte si na mapě nejbližší AED u domu, u práce a u rodičů. Řekněte o něm rodině a sousedům — v krizi pak nikdo nemusí hledat. Když AED ve vaší obci chybí na mapě, může ho majitel zaregistrovat u Záchranky (Česko) nebo v registru OS ZZS SR (Slovensko).",
 aedSrcH:"Zdroje této stránky",aedSrc:"Mapy a databáze: <a href='https://www.zachrankaapp.cz/cs/aed' target='_blank' rel='noopener'>Aplikace Záchranka — AED</a> a <a href='https://aed.155.sk/' target='_blank' rel='noopener'>Operačné stredisko ZZS SR — mapa AED</a>. Postup použití podle <a href='https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines' target='_blank' rel='noopener'>ERC Guidelines 2025 — Adult Basic Life Support</a>.",
-foot1:"První pomoc se Samem",footP:"Bez instalace · bez účtu · velké písmo. Při ohrožení zdraví volejte 155, alternativně 112.",footVer:"Verze webu 0.8.0",footSyn:"Projekt studia Synthesis · autor a majitel Jiří Šár",footLic:"Licence MIT",foot2:"Web",foot3:"Důvěra",foot4:"Rodina Sama",
+foot1:"První pomoc se Samem",footP:"Bez instalace · bez účtu · velké písmo. Při ohrožení zdraví volejte 155, alternativně 112.",footVer:"Verze webu 0.9.0",footSyn:"Projekt studia Synthesis · autor a majitel Jiří Šár",footLic:"Licence MIT",foot2:"Web",foot3:"Důvěra",foot4:"Rodina Sama",
 footLinks:[["ted","Co dělat teď"],["situace","Situace"],["nacvik","Nácvik"],["karta","Krizová karta"],["aed","Mapa AED"],["pecujici","Pro pečující"]],
 footTrust:[["vice","O projektu a revize"],["vice","Soukromí a podmínky"],["vice","Přístupnost"],["vice","Kontakt a časté otázky"]],
 footSam:[["Rozcestník projektů Synthesis","https://tatovacesta.cz/projekty"],["Táta má právo","https://tatovacesta.cz"],["Matematika se Samem","https://matematika.tatovacesta.cz"],["Stav služeb Synthesis","https://status.tatovacesta.cz"]],
@@ -155,8 +156,8 @@ tedH:"Čo robiť teraz",tedP:"Vyberte, čo práve vidíte. Nejde o diagnózu —
 sitH:"Situácie",sitP:"Hľadajte podľa názvu, alebo si vyberte okruh. Všetko je česky aj slovensky.",search:"Hľadať situáciu… napr. krvácanie, pád, cukor",
 cats:[["vse","Všetky"],["zivot","Ohrozenie života"],["doma","Doma a u seniorov"],["venku","Vonku a v horúčave"]],
 kdy:"Kedy volať",kroky:"Kroky",read:"🔊 Prečítať nahlas",trainThis:"Nacvičiť túto situáciu",back:"← Späť na situácie",
-nacH:"Pokojný nácvik so Samom",nacP:"Jedna otázka naraz. Bez časového limitu, bez známok a bez trestu za chybu — Sam vysvetlí a môžete to skúsiť znova. Pokrok sa ukladá len v tomto prehliadači.",
-done:"Nacvičené",of:"z",next:"Ďalšia situácia",again:"Skúsiť znova",good:"Správne. Presne takto pokojne a v tomto poradí.",bad:"Toto nie je najlepšia voľba. Správna odpoveď je zvýraznená — prečítajte si ju a skúste ďalšiu situáciu.",
+nacH:"Pokojný nácvik so Samom",nacP:"Krátke príbehy ako zo života, prostými slovami. V jednom kole 11 otázok, každá iná, vybrané náhodne zo 150. Bez časového limitu a bez známok — po správnej odpovedi sa sami posuniete ďalej, po zlej Sam vysvetlí a skúsite to znova.",
+done:"Nacvičených situácií",of:"z",qOf:"Otázka",again:"Skúste to znova.",good:"Správne, presne tak.",bad:"Toto nie je najlepšia voľba.",nextAuto:"Hneď vám ukážem ďalšiu otázku…",finishH:"Hotovo, prešli ste celé kolo",finishP:"Všetkých 11 otázok je za vami. Kedykoľvek si môžete dať nové kolo — otázky sa vyberú znova náhodne zo 150.",restart:"Nové kolo, iné otázky",
 kartaH:"Moja krízová karta",kartaP:"Vyplňte si kartu a vytlačte ju — na chladničku, ku vchodu alebo do peňaženky. Údaje zostávajú len v tomto prehliadači, nikam sa neodosielajú ani nesynchronizujú. Na zdieľanom počítači kartu po vytlačení zmažte.",
 fName:"Meno",fContact:"Blízka osoba (meno a telefón)",fMeds:"Lieky a alergie (vašimi slovami)",fNote:"Ďalšia poznámka pre záchranárov",
 save:"Uložiť len v tomto prehliadači",print:"🖨 Vytlačiť kartu",del:"Zmazať kartu z prehliadača",saved:"Uložené len v tomto prehliadači.",deleted:"Karta bola z prehliadača zmazaná.",
@@ -178,7 +179,7 @@ aedNote:"Mapy majú informatívny charakter: nemusia obsahovať všetky prístro
 aedUseH:"Ako AED vybrať a použiť",aedSteps:["Skrinku otvorte — ak je uzamknutá, operátor na 155 podľa dostupných informácií oznámi dostupný spôsob otvorenia. Prístroj vyberte a prineste k človeku; sami neodchádzajte na úkor stláčania.","Prístroj zapnite a od tej chvíle sa riaďte jeho hlasom. Hovorí slovensky alebo česky a vedie vás krok za krokom.","Elektródy nalepte na holý hrudník presne podľa obrázka na nich. Stláčanie prerušte len na nevyhnutnú chvíľu.","Pri analýze a výboji sa človeka nikto nedotýka. Prístroj vás na to sám upozorní.","Hneď po výboji pokračujte v stláčaní hrudníka podľa prístroja a operátora.","Prístroj nevypínajte a elektródy nedávajte dole, kým pomoc neprevezme záchranná služba."],
 aedHomeH:"Pripravte sa v pokoji doma",aedHome:"Nájdite si na mape najbližšie AED pri dome, pri práci a u rodičov. Povedzte o ňom rodine a susedom — v kríze potom nikto nemusí hľadať. Keď AED vo vašej obci chýba na mape, môže ho majiteľ zaregistrovať v Záchranke (Česko) alebo v registri OS ZZS SR (Slovensko).",
 aedSrcH:"Zdroje tejto stránky",aedSrc:"Mapy a databázy: <a href='https://www.zachrankaapp.cz/cs/aed' target='_blank' rel='noopener'>Aplikace Záchranka — AED</a> a <a href='https://aed.155.sk/' target='_blank' rel='noopener'>Operačné stredisko ZZS SR — mapa AED</a>. Postup použitia podľa <a href='https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines' target='_blank' rel='noopener'>ERC Guidelines 2025 — Adult Basic Life Support</a>.",
-foot1:"Prvá pomoc so Samom",footP:"Bez inštalácie · bez účtu · veľké písmo. Pri ohrození zdravia volajte 155, alternatívne 112.",footVer:"Verzia webu 0.8.0",footSyn:"Projekt štúdia Synthesis · autor a majiteľ Jiří Šár",footLic:"Licencia MIT",foot2:"Web",foot3:"Dôvera",foot4:"Rodina Sama",
+foot1:"Prvá pomoc so Samom",footP:"Bez inštalácie · bez účtu · veľké písmo. Pri ohrození zdravia volajte 155, alternatívne 112.",footVer:"Verzia webu 0.9.0",footSyn:"Projekt štúdia Synthesis · autor a majiteľ Jiří Šár",footLic:"Licencia MIT",foot2:"Web",foot3:"Dôvera",foot4:"Rodina Sama",
 footLinks:[["ted","Čo robiť teraz"],["situace","Situácie"],["nacvik","Nácvik"],["karta","Krízová karta"],["aed","Mapa AED"],["pecujici","Pre opatrovateľov"]],
 footTrust:[["vice","O projekte a revízia"],["vice","Súkromie a podmienky"],["vice","Prístupnosť"],["vice","Kontakt a časté otázky"]],
 footSam:[["Rozcestník projektov Synthesis","https://tatovacesta.cz/projekty"],["Táta má právo","https://tatovacesta.cz"],["Matematika se Samem","https://matematika.tatovacesta.cz"],["Stav služieb Synthesis","https://status.tatovacesta.cz"]],
@@ -227,20 +228,45 @@ return `<p><a href="#/situace">${x.back}</a></p><span class="ic" style="font-siz
 <h2>${x.kroky}</h2><div class="steps">${s.kroky.map(k=>`<div class="step">${esc(k[lang])}</div>`).join('')}</div>
 <div class="btnrow"><button class="btn ghost" onclick="readAloud('${s.id}')">${x.read}</button><a class="btn" href="#/nacvik/${s.id}">${x.trainThis}</a>${s.id==='kpr'?`<a class="btn ghost" href="#/aed">🫀 ${x.aedLink}</a>`:''}</div>
 <div class="notice">${x.warn}</div>`}
-let quizIdx=0,quizDone=JSON.parse(localStorage.getItem('pomoc-done')||'[]');
-function pageNacvik(id){const x=t();if(id){const i=SITUACE.findIndex(s=>s.id===id);if(i>=0)quizIdx=i}
-const s=SITUACE[quizIdx%SITUACE.length];const pct=Math.round(quizDone.length/SITUACE.length*100);
-return `<h1>${x.nacH}</h1><p class="lead">${x.nacP}</p>
+let quizDone=JSON.parse(localStorage.getItem('pomoc-done')||'[]');
+let quizOrder=[],quizPos=0,quizArg='__none__',quizTimer=null,quizLocked=false;
+function quizShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+// Jedno kolo = 11 otázek bez opakování: z každé situace jedna, náhodně
+// vybraná z banky 150 a náhodně seřazená. Začátek u konkrétní situace
+// (#/nacvik/kpr) dá její otázku první, zbytek kola se neopakuje.
+function quizStart(startId){const vybrane=SITUACE.map(s=>{const qs=OTAZKY.filter(q=>q.situace===s.id);return qs[Math.floor(Math.random()*qs.length)]});
+let prvni=null;if(startId){const i=vybrane.findIndex(q=>q.situace===startId);if(i>=0)prvni=vybrane.splice(i,1)[0]}
+quizOrder=quizShuffle(vybrane);if(prvni)quizOrder.unshift(prvni);quizPos=0;quizLocked=false}
+function quizScroll(){const q=document.getElementById('otazka');if(q)q.scrollIntoView({behavior:'smooth',block:'start'})}
+function quizRestart(){clearTimeout(quizTimer);quizStart(quizArg||undefined);render();quizScroll()}
+function pageNacvik(id){const x=t();const arg=id||'';
+if(arg!==quizArg||!quizOrder.length){quizArg=arg;quizStart(id)}
+const celkem=quizOrder.length;const pct=Math.round(Math.min(quizPos,celkem)/celkem*100);
+const hlavicka=`<h1>${x.nacH}</h1><p class="lead">${x.nacP}</p>
 <img class="imgcard" src="${IMG.telefon}" alt="${x.altTelefon}" style="max-height:260px">
-<p><b>${x.done}: ${quizDone.length} ${x.of} ${SITUACE.length}</b></p><div class="progress"><i style="width:${pct}%"></i></div>
-<div class="card" id="otazka" style="margin-top:1.4rem;scroll-margin-top:9rem"><span class="tag">${esc(s.nazev[lang])}</span><h2 style="margin:.6rem 0">${esc(s.nacvik.otazka[lang])}</h2>
-${s.nacvik.odpovedi.map((a,i)=>`<button class="answer" id="ans${i}" onclick="answer(${i},${s.nacvik.spravna},'${s.id}')">${esc(a[lang])}</button>`).join('')}
-<div class="feedback" id="fb"></div>
-<div class="btnrow"><button class="btn" onclick="quizNext()">${x.next} →</button><a class="btn ghost" href="#/situace/${s.id}">${x.kroky}</a></div></div>`}
-function quizNext(){quizIdx++;render();const q=document.getElementById('otazka');if(q)q.scrollIntoView({behavior:'smooth',block:'start'})}
-function answer(i,good,id){const x=t();document.querySelectorAll('.answer').forEach((b,j)=>{b.classList.toggle('good',j===good);b.classList.toggle('bad',j===i&&i!==good)});
-const fb=document.getElementById('fb');fb.className='feedback show '+(i===good?'ok':'no');fb.textContent=i===good?x.good:x.bad;
-if(i===good&&!quizDone.includes(id)){quizDone.push(id);localStorage.setItem('pomoc-done',JSON.stringify(quizDone))}}
+<p><b>${x.qOf} ${Math.min(quizPos+1,celkem)} ${x.of} ${celkem}</b> · ${x.done}: ${quizDone.length} ${x.of} ${SITUACE.length}</p>
+<div class="progress"><i style="width:${pct}%"></i></div>`;
+if(quizPos>=celkem)return hlavicka+`
+<div class="card" id="otazka" style="margin-top:1.4rem;scroll-margin-top:9rem"><h2 style="margin:.6rem 0">🐕 ${x.finishH}</h2>
+<p>${x.finishP}</p><p><b>${x.done}: ${quizDone.length} ${x.of} ${SITUACE.length}</b></p>
+<div class="btnrow"><button class="btn" onclick="quizRestart()">${x.restart}</button><a class="btn ghost" href="#/situace">${x.sitH}</a></div></div>`;
+const q=quizOrder[quizPos];
+return hlavicka+`
+<div class="card" id="otazka" style="margin-top:1.4rem;scroll-margin-top:9rem"><span class="tag">${esc(q.tema[lang])}</span>
+<p class="small" style="margin:.6rem 0 0"><b>${x.qOf} ${quizPos+1} ${x.of} ${celkem}</b></p>
+<h2 style="margin:.4rem 0">${esc(q.otazka[lang])}</h2>
+${q.odpovedi.map((a,i)=>`<button class="answer" id="ans${i}" onclick="answer(${i})">${esc(a[lang])}</button>`).join('')}
+<div class="feedback" id="fb" aria-live="polite"></div>
+<div class="btnrow"><a class="btn ghost" href="#/situace/${q.situace}">${x.kroky}</a><button class="btn ghost" onclick="quizRestart()">${x.restart}</button></div></div>`}
+function answer(i){if(quizLocked)return;const x=t();const q=quizOrder[quizPos];if(!q)return;
+const fb=document.getElementById('fb');
+if(i===q.spravna){quizLocked=true;
+document.querySelectorAll('.answer').forEach((b,j)=>{b.disabled=true;b.classList.toggle('good',j===q.spravna)});
+fb.className='feedback show ok';fb.textContent=x.good+' '+q.vysvetleni[lang]+' '+x.nextAuto;
+if(!quizDone.includes(q.situace)){quizDone.push(q.situace);localStorage.setItem('pomoc-done',JSON.stringify(quizDone))}
+clearTimeout(quizTimer);quizTimer=setTimeout(()=>{quizPos++;quizLocked=false;render();quizScroll()},1800)}
+else{const b=document.getElementById('ans'+i);if(b){b.classList.add('bad');b.disabled=true}
+fb.className='feedback show no';fb.textContent=x.bad+' '+q.vysvetleni[lang]+' '+x.again}}
 function cardData(){try{return JSON.parse(localStorage.getItem('pomoc-karta')||'{}')}catch(e){return{}}}
 function pageKarta(msg){const x=t();const d=cardData();const v=k=>esc(d[k]||'');
 return `<h1>${x.kartaH}</h1><p class="lead">${x.kartaP}</p>${msg?`<div class="notice">${msg}</div>`:''}
@@ -287,6 +313,7 @@ function pageAed(){const x=t();return `<h1>🫀 ${x.aedH}</h1><p class="lead">${
 <div class="btnrow"><a class="btn" href="#/situace/kpr">${x.kroky} — KPR</a><a class="btn ghost" href="#/nacvik/kpr">${x.trainThis}</a></div>
 <h2>${x.aedSrcH}</h2><p>${x.aedSrc}</p>`}
 function render(keepFocus){const h=(location.hash||'#/domov').replace('#/','');const[route,arg]=h.split('/');
+if(route!=='nacvik'){clearTimeout(quizTimer);quizLocked=false}
 chrome(route);const app=document.getElementById('app');
 app.innerHTML=route==='ted'?pageTed():route==='situace'&&arg?pageDetail(arg):route==='situace'?pageSituace():route==='nacvik'?pageNacvik(arg):route==='karta'?pageKarta():route==='aed'?pageAed():route==='pecujici'?pagePecujici():route==='vice'?pageVice():pageDomov();
 document.title=t().title;if(!keepFocus)window.scrollTo(0,0)}

@@ -193,3 +193,48 @@ JS chyb, menu 6 položek 117×52 px, scrollWidth = šířka viewportu.
 Balíček pomoc-web-0.8.0.tar.gz SHA-256
 67afcc164a27a25f524cb55f2b5cab3c4d0e30168853ac68cf68a3e70320727f.
 Nenasazeno — nasazení dělá Sofie přes Cockpit.
+
+## Oprava 0.9.0 — Nácvik: banka 150 otázek prostým jazykem (20. 12. 2026 večer, jen lokálně)
+
+Jiří po screenshotu z mobilu: otázky se opakují, číslo otázky se
+nezvedá, po kliknutí na správnou odpověď se má přepnout na další,
+otázky znějí příliš odborně — psát prostě pro běžné lidi. Doplnil:
+vytvořit třeba 150 náhodných otázek dle ověřených zdrojů.
+
+Příčina opakování: `quizIdx` cyklil modulo 11, tlačítko Další situace
+šlo dokola a vstup přes `#/nacvik/<situace>` při každém renderu
+resetoval pozici na stejnou situaci; správná odpověď sama neposouvala
+a číslo otázky se nikde neukazovalo.
+
+Nová banka `src/otazky.mjs`: přesně 150 otázek CZ+SK prostým jazykem
+(krátké příběhy jako ze života, žádné odborné výrazy bez vysvětlení),
+rozložených do 11 situací (7×14 + 4×13). Každá otázka je navázaná na
+konkrétní krok situace (nebo kdy volat) a nese přesný text kroku jako
+podklad; správná odpověď je jeho prosté přeřeknutí. Žádné nové
+zdravotnické tvrzení mimo kroky sestavené podle zdrojů na webu
+(ERC 2025, ČRR, HZS ČR, slovensko.sk, NHS). Programově ověřeno testy:
+150 otázek, každá 3 odpovědi a právě 1 správná, žádné duplicity textu
+CZ ani SK, podklad přepočítaný z kroků situací, klíčová slova správných
+odpovědí sedí s kroky, prostý jazyk bez zakázaných odborných výrazů.
+
+Kolo: 11 otázek bez opakování — z každé situace jedna, náhodně
+vybraná z banky a náhodně seřazená; začátek u konkrétní situace dá
+její otázku první. Viditelné „Otázka X z 11“ se zvedá, pokrok
+„Nacvičeno situací“ zvlášť. Po správné odpovědi krátká pochvala
+s vysvětlením a automatický posun na další otázku (1,8 s, posun na
+kartu otázky). Po špatné vysvětlení prostě, špatná odpověď se zakáže
+a jde zkusit znovu. Po poslední dokončovací obrazovka a tlačítko
+Nové kolo. Původní otázky v `src/obsah.mjs` srovnané na prostý jazyk
+z banky. Verze 0.9.0 sjednocená (web, obsah, stav, package, Control
+registrace, README).
+
+Ověření: web přesestavený, testy 36/36 PASS (5 nových v
+`testy/nacvik-150.test.mjs`). V headless prohlížeči (mobil 390×844)
+ověřené celé kolo: pořadí 11/11 bez opakování, špatná odpověď zůstává
+na otázce s vysvětlením, správná pochválí a sama posune na Otázku 2
+z 11, po 11. dokončovací obrazovka, SK nové kolo slovensky.
+Screenshoty screenshoty/web090-mobil-nacvik-cz.png a
+web090-mobil-nacvik-sk.png prohlédnuté vlastníma očima.
+Balíček pomoc-web-0.9.0.tar.gz SHA-256
+2b66d25a6224e5a8672734fd01602d30b9e73c4f4b93b940c3bddf4e1ab38df6.
+Nenasazeno — nasazení dělá Sofie přes Cockpit.

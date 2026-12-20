@@ -4,6 +4,7 @@
 // ze Synthesis Controlu, stránka sama data nese vložená (funguje i z disku).
 import { readFileSync, writeFileSync, copyFileSync, mkdirSync } from "node:fs";
 import { SITUACE, TISNOVA_CISLA, PROJEKT, ZDROJE } from "../src/obsah.mjs";
+import { OTAZKY } from "../src/otazky.mjs";
 
 const koren = new URL("../", import.meta.url);
 let h = readFileSync(new URL("navrh-webu-src.html", koren), "utf8");
@@ -14,6 +15,7 @@ const nahrad = (a, b) => {
 
 // Data z obsahu (KPR už je první situace v datech, návrh ji vkládal zvlášť)
 nahrad("__DATA__", JSON.stringify(SITUACE));
+nahrad("__OTAZKY__", JSON.stringify(OTAZKY));
 const unshift = h.match(/SITUACE\.unshift\(\{id:"kpr"[\s\S]*?\}\);\n/);
 if (!unshift) throw new Error("Nenalezeno vložení KPR v návrhu");
 h = h.replace(unshift[0], "");
@@ -42,7 +44,7 @@ nahrad("<h2 id=\"contact\">${x.contactH}</h2>",
   `<p><button class="btn ghost" onclick="clearAll()">\${lang==='cs'?'Smazat kartu, pokrok i nastavení z tohoto prohlížeče':'Zmazať kartu, pokrok aj nastavenia z tohto prehliadača'}</button></p>
 <h2 id="contact">\${x.contactH}</h2>`);
 nahrad("function render(keepFocus)",
-  "function clearAll(){['pomoc-karta','pomoc-done','pomoc-lang','pomoc-big','pomoc-contrast'].forEach(k=>localStorage.removeItem(k));quizDone=[];document.body.classList.remove('big','contrast');render()}\nfunction render(keepFocus)");
+  "function clearAll(){['pomoc-karta','pomoc-done','pomoc-lang','pomoc-big','pomoc-contrast'].forEach(k=>localStorage.removeItem(k));quizDone=[];quizOrder=[];quizPos=0;quizArg='__none__';clearTimeout(quizTimer);document.body.classList.remove('big','contrast');render()}\nfunction render(keepFocus)");
 
 mkdirSync(new URL("web/assets/", koren), { recursive: true });
 mkdirSync(new URL("web/data/", koren), { recursive: true });
@@ -50,7 +52,7 @@ for (const f of ["pomoc-hero.webp", "pomoc-telefon-scena.webp", "pomoc-lekarnick
   copyFileSync(new URL("assets/" + f, koren), new URL("web/assets/" + f, koren));
 writeFileSync(new URL("web/index.html", koren), h);
 writeFileSync(new URL("web/data/obsah.json", koren), JSON.stringify({
-  projekt: { ...PROJEKT, revize: undefined }, tisnovaCisla: TISNOVA_CISLA, situace: SITUACE, zdroje: ZDROJE,
+  projekt: { ...PROJEKT, revize: undefined }, tisnovaCisla: TISNOVA_CISLA, situace: SITUACE, otazky: OTAZKY, zdroje: ZDROJE,
   zivotniCyklus: { stavy: ["DRAFT", "EXPERT_REVIEW", "APPROVED", "PUBLISHED", "REVIEW_DUE"],
     poznamka: "Obsah sestavený podle odborných zdrojů uvedených výše; poslední obsahová revize 20. 12. 2026. Informační pomůcka, nejde o schválení odborným recenzentem." },
 }, null, 2) + "\n");

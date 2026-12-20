@@ -28,9 +28,9 @@ test("web: obrázky existují jako soubory", () => {
                    "pomoc-lekarnicka-scena.webp", "pomoc-senior-scena.webp"])
     assert.ok(existsSync(new URL("../web/assets/" + f, import.meta.url)), f);
 });
-test("web 0.8.0: veřejná prezentace, zdroje s odkazy, bez interních textů", () => {
+test("web 0.9.0: veřejná prezentace, zdroje s odkazy, bez interních textů", () => {
   assert.ok(!/Lokální verze|Lokálna verzia|prototyp|NOT_VERIFIED|pro Jiřího ke schválení/.test(web));
-  assert.match(web, /Verze webu 0\.8\.0/);
+  assert.match(web, /Verze webu 0\.9\.0/);
   assert.match(web, /og:title/);
   assert.match(web, /tatovacesta\.cz\/projekty/);
   assert.match(web, /obsah sestavený podle odborných zdrojů/);
@@ -43,7 +43,7 @@ test("web 0.8.0: veřejná prezentace, zdroje s odkazy, bez interních textů", 
     assert.ok(web.includes(u), u);
   assert.ok(!web.includes("(NOT_VERIFIED)"));
   assert.equal(data.zdroje.length, 11);
-  assert.equal(data.projekt.verze, "0.8.0");
+  assert.equal(data.projekt.verze, "0.9.0");
   for (const k of ["Poslední obsahová revize: 20. 12. 2026",
     "Posledná obsahová revízia: 20. 12. 2026",
     "nejde o individuální zdravotnické doporučení ani o schválení odborným recenzentem",
@@ -64,7 +64,7 @@ test("revize: klíčové korekce GPT v obsahu CZ+SK", () => {
     assert.ok(t.includes(k), k);
   assert.ok(!t.includes("zraněnou část pokud možno zvedněte"));
 });
-test("web 0.8.0: stránka Mapa AED, oficiální odkazy a návod CZ+SK", () => {
+test("web 0.9.0: stránka Mapa AED, oficiální odkazy a návod CZ+SK", () => {
   assert.match(web, /route==='aed'\?pageAed\(\)/);
   assert.match(web, /#\/aed/);
   for (const u of ["https://www.zachrankaapp.cz/cs/aed", "https://aed.155.sk/"])
@@ -92,21 +92,21 @@ test("web 0.8.0: stránka Mapa AED, oficiální odkazy a návod CZ+SK", () => {
   assert.ok(!web.includes('["aed","Mapa AED"],["vice"'));
 });
 
-test("web 0.8.0: SK slovník je sourozenec CZ, přepnutí jazyka funguje", () => {
+test("web 0.9.0: SK slovník je sourozenec CZ, přepnutí jazyka funguje", () => {
   // Regrese: sk bylo vnořené uvnitř cs, T.sk neexistovalo a setLang('sk') shodilo render.
   assert.ok(!web.includes('postupy pro dospělého."]},\n},'), "cs nesmí pohltit sk");
   assert.match(web, /postupy pro dospělého\."\]\},\nsk:\{title:"Prvá pomoc so Samom"/);
   assert.match(web, /if\(lang!=='cs'&&lang!=='sk'\)lang='cs'/);
   assert.match(web, /function setLang\(l\)\{if\(l!=='cs'&&l!=='sk'\)return;/);
   for (const k of ["Prvá pomoc so Samom", "Čo robiť teraz", "Krízová karta",
-    "Mapa AED — kde je najbližší defibrilátor", "Verzia webu 0.8.0",
+    "Mapa AED — kde je najbližší defibrilátor", "Verzia webu 0.9.0",
     "altHero:\"Sam, zlatý psík"])
     assert.ok(web.includes(k), k);
   // obě jazykové sady mají všech 6 položek menu
   assert.equal((web.match(/nav:\[\["domov"/g) || []).length, 2);
 });
 
-test("web 0.8.0: mobilní menu celé ve dvou řadách, bez vodorovného ořezu", () => {
+test("web 0.9.0: mobilní menu celé ve dvou řadách, bez vodorovného ořezu", () => {
   assert.ok(!web.includes("overflow-x:auto"), "menu se nesmí vodorovně posouvat");
   assert.match(web, /nav\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(web, /grid-template-areas:"logo" "tools" "nav"/);
@@ -114,7 +114,7 @@ test("web 0.8.0: mobilní menu celé ve dvou řadách, bez vodorovného ořezu",
   assert.match(web, /id="langsk" aria-pressed=/);
 });
 
-test("web 0.8.0: vložený skript má platnou syntaxi", async () => {
+test("web 0.9.0: vložený skript má platnou syntaxi", async () => {
   const { Script } = await import("node:vm");
   const js = web.match(/<script>([\s\S]*)<\/script>/)[1];
   assert.doesNotThrow(() => new Script(js));
