@@ -1,0 +1,90 @@
+import { test } from "node:test"; import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+const web = readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
+const data = JSON.parse(readFileSync(new URL("../web/data/obsah.json", import.meta.url), "utf8"));
+
+test("web: noindex, žádný service worker, manifest ani sledování", () => {
+  assert.match(web, /name="robots" content="noindex,nofollow"/);
+  for (const zakaz of ["serviceWorker", 'rel="manifest"', "google-analytics", "gtag(", "fetch("])
+    assert.ok(!web.includes(zakaz), zakaz);
+});
+test("web: 155 primárně, KPR první situace v datech", () => {
+  assert.ok(web.indexOf("tel:155") < web.indexOf("tel:112"));
+  assert.equal(data.situace.length, 11);
+  assert.equal(data.situace[0].id, "kpr");
+  assert.equal(data.tisnovaCisla[0].cislo, "155");
+  assert.equal(data.projekt.revize.stav, "NOT_VERIFIED");
+});
+test("web: žádný offline/PIN/účet slib, jen localStorage se smazáním", () => {
+  for (const zakaz of ["offline:true", "Krizová stránka (offline)", "i bez internetu. Řiďte",
+                       "Účet rodiče", "Synthesis ID prepared"])
+    assert.ok(!web.includes(zakaz), zakaz);
+  assert.match(web, /localStorage/);
+  assert.match(web, /clearAll/);
+  assert.match(web, /cardDate/);
+});
+test("web: obrázky existují jako soubory", () => {
+  for (const f of ["pomoc-hero.webp", "pomoc-telefon-scena.webp",
+                   "pomoc-lekarnicka-scena.webp", "pomoc-senior-scena.webp"])
+    assert.ok(existsSync(new URL("../web/assets/" + f, import.meta.url)), f);
+});
+test("web 0.6.1: zdroje odborných znalostí s odkazy, banner bez NOT_VERIFIED", () => {
+  assert.match(web, /Lokální verze 0\.6\.1/);
+  assert.match(web, /obsah sestavený podle odborných zdrojů/);
+  assert.match(web, /Zdroje odborných znalostí/);
+  for (const u of ["erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf",
+    "resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+    "resuscitace.cz/ke-stazeni", "hzscr.gov.cz", "slovensko.sk",
+    "nhs.uk/conditions/falls", "nhs.uk/conditions/blisters",
+    "nhsinform.scot/tests-and-treatments/first-aid/stroke-first-aid"])
+    assert.ok(web.includes(u), u);
+  assert.ok(!web.includes("(NOT_VERIFIED)"));
+  assert.equal(data.zdroje.length, 11);
+  assert.equal(data.projekt.verze, "0.6.1");
+  for (const k of ["Poslední obsahová revize: 20. 12. 2026",
+    "Posledná obsahová revízia: 20. 12. 2026",
+    "nejde o individuální zdravotnické doporučení ani o schválení odborným recenzentem",
+    "nejde o individuálne zdravotnícke odporúčanie ani o schválenie odborným recenzentom",
+    "V akutní situaci volejte 155 a řiďte se pokyny operátora",
+    "V akútnej situácii volajte 155 a riaďte sa pokynmi operátora"])
+    assert.ok(web.includes(k), k);
+  assert.ok(!web.includes("řekne kód")); assert.ok(!web.includes("povie kód"));
+});
+test("revize: klíčové korekce GPT v obsahu CZ+SK", () => {
+  const t = JSON.stringify(data.situace);
+  for (const k of ["100–120", "5–6 cm", "lapavé dechy nejsou normální dýchání",
+    "zotavovací polohy", "150–500 mg aspirinu", "FAST", "naposledy v pořádku",
+    "turniket 5–7 cm nad ránu", "až 5 stlačení nadbřišku", "20 minut",
+    "Puchýře nepropichujte", "druhé pero", "Antihistaminikum adrenalin nenahrazuje",
+    "Nečekejte na naměření 40 °C", "15–20 g hroznového cukru", "Postup pro dospělého",
+    "100–120", "zotavovacej polohy", "Postup pre dospelého"])
+    assert.ok(t.includes(k), k);
+  assert.ok(!t.includes("zraněnou část pokud možno zvedněte"));
+});
+test("web 0.6.1: stránka Mapa AED, oficiální odkazy a návod CZ+SK", () => {
+  assert.match(web, /route==='aed'\?pageAed\(\)/);
+  assert.match(web, /#\/aed/);
+  for (const u of ["https://www.zachrankaapp.cz/cs/aed", "https://aed.155.sk/"])
+    assert.ok(web.includes(u), u);
+  for (const k of ["Mapa AED — kde je nejbližší defibrilátor",
+    "Mapa AED — kde je najbližší defibrilátor",
+    "podle dostupných informací poradí, kde je nejbližší AED",
+    "sdělí dostupný způsob otevření", "sami neodcházejte na úkor stlačování",
+    "podľa dostupných informácií poradí, kde je najbližšie AED",
+    "sami neodchádzajte na úkor stláčania",
+    "Skříňku otevřete", "Skrinku otvorte",
+    "Elektrody nalepte na holý hrudník", "Elektródy nalepte na holý hrudník",
+    "Při analýze a výboji se člověka nikdo nedotýká",
+    "Pri analýze a výboji sa človeka nikto nedotýka",
+    "Přístroj nevypínejte a elektrody nesundávejte",
+    "Prístroj nevypínajte a elektródy nedávajte dole",
+    "informativní charakter", "informatívny charakter",
+    "skoro 6 000 přístrojů", "takmer 6 000 prístrojov"])
+    assert.ok(web.includes(k), k);
+  assert.equal(data.zdroje.length, 11);
+  assert.ok(data.zdroje.some(z => z.url === "https://www.zachrankaapp.cz/cs/aed"));
+  assert.ok(data.zdroje.some(z => z.url === "https://aed.155.sk/"));
+  // navigace dál 6 položek
+  assert.match(web, /nav:\[\["domov"/);
+  assert.ok(!web.includes('["aed","Mapa AED"],["vice"'));
+});

@@ -1,21 +1,54 @@
-# První pomoc se Samem pro dospělé a seniory — kostra 0.1.0
+# První pomoc se Samem pro dospělé a seniory — web 0.6.1 (jen lokálně)
 
 Schválená Jiřím 18. 12. 2026, zdroj v tomto repu; žádný deploy ani publikování, odborná a právní revize nutná.
 
-Klidný nácvik první pomoci pro dospělé, seniory a pečující, bez horní věkové hranice.
-10 situací CZ+SK, krizový režim s offline krizovou stránkou (kroky a tísňová čísla
-přímo v zařízení), velké písmo, důstojný tón, bez časových limitů.
+**Rozhodnutí Jiřího 20. 12. 2026: pouze web — žádná PWA ani APK.**
+Návrh celého webu: `NAVRH-WEBU.md` + klikací `navrh-webu.html`; po AUDIT 01
+(GPT i Gemini CONDITIONAL PASS) Jiří 20. 12. 2026 schválil stavbu lokálně.
+**Web je postavený v `web/` (verze 0.6.1, jen lokálně, nic nasazené)** —
+shrnutí `STAVBA-WEBU-2026-12-20.md`, inventura `INVENTURA-PRED-STAVBOU.md`.
+Důsledky: bez instalace, účtu a PINu (trvale), bez offline slibu;
+místo něj tištěná krizová karta a velké tlačítko Volat 155 (112 alternativa). Starší zmínky
+o Web + APK a offline krizové stránce níže jsou tímto překonané.
 
-**Obsah není odborně ani právně ověřený (NOT_VERIFIED). Před jakýmkoli vydáním je nutná
-odborná a právní revize.** Aplikace nenahrazuje tísňové volání — v ohrožení života volejte 112.
+Klidný nácvik první pomoci pro dospělé, seniory a pečující, bez horní věkové hranice.
+11 situací CZ+SK (včetně zástavy oběhu a KPR jako první cesty), stránka Mapa AED (`#/aed`) s odkazy na oficiální mapy CZ/SK a návodem, jak AED vyndat a použít, webový krizový
+rozcestník „Co dělat teď“ s velkým tlačítkem Volat 155 (112 alternativa) a tištěná krizová karta místo offline slibu, velké písmo, důstojný tón,
+bez časových limitů.
+
+**Obsah sestavený podle odborných zdrojů** (ERC Guidelines 2025, Česká resuscitační rada,
+HZS ČR, slovensko.sk, NHS — odkazy ve Více na webu), revize Sofie + GPT + Gemini 20. 12. 2026,
+záznam `REVIZE-ZAPRACOVANI-2026-12-20.md`. Interně dál **NOT_VERIFIED**: AI revize podle zdrojů
+není schválení kvalifikovaným recenzentem, odborná a právní revize před veřejným vydáním nutná. Aplikace nenahrazuje tísňové volání — při ohrožení zdraví volejte 155 (alternativně 112).
 Nikdy netvrdíme, že je pomoc na cestě; to ví jen operátor tísňové linky.
 Nic není pushnuté, nasazené ani publikované.
 
+## Nové v 0.2.0
+- **Osobní krizová karta jen lokálně** (`src/krizova-karta.mjs`): kontakt na blízkou
+  osobu (jméno + telefon) a volný text uživatele o lécích a alergiích. Karta zůstává
+  jen v tomto zařízení — nic se neposílá, nesynchronizuje ani nesdílí (synchronizace
+  i sdílení jsou vždy odmítnuté, přepínače off). Validace polí (telefon 9–15 číslic,
+  limity délky, neznámá pole odmítnutá), uložení/načtení/smazání jen v lokálním
+  úložišti. Textový export k tisku CZ+SK vzniká jen po vědomé akci uživatele.
+  Aplikace žádná zdravotnická tvrzení nepřidává; karta není zdravotnický záznam.
+- **Přehled nácviku** (`prehledNacviku` v `src/aplikace.mjs`): které z 11 situací už
+  jsou nacvičené a které ještě ne (názvy CZ+SK), jen z lokálního stavu, bez známek
+  a bez časových limitů.
+
 ## Struktura
-- `src/obsah.mjs` — 10 situací (kroky, kdy volat, nácvik) CZ+SK, tísňová čísla
-- `src/aplikace.mjs` — nácvik, krizový režim (offline), lokální pokrok
-- `src/rodice.mjs` — jednotná sekce pro rodiče/pečující (5 kategorií, PIN jen na chráněné,
-  aktualizace bez PINu, Účet rodiče / Synthesis ID prepared a vypnutý)
-- `control-registrace.json` — prepared, hidden, přepínače off
-- `nahled.html` — mobilní náhled 390 px, velké písmo (noindex); `screenshoty/`
-- `testy/` — `node --test "testy/*.test.mjs"`
+- `web/` — postavený statický web 0.6.1 (`index.html`, `assets/*.webp`,
+  `data/obsah.json` pro budoucí editaci z Controlu); sestavení
+  `node nastroje/sestav-web.mjs` ze schváleného návrhu a dat obsahu
+- `src/obsah.mjs` — 11 situací (kroky, kdy volat, nácvik) CZ+SK, tísňová čísla 155 primárně
+- `src/aplikace.mjs` — nácvik, krizový rozcestník webu (bez offline příznaku),
+  lokální pokrok, přehled nácviku
+- `src/krizova-karta.mjs` — osobní krizová karta jen lokálně, validace, export k tisku
+- `control-registrace.json` — prepared, hidden, bez synthesisId, přepínače off
+- `screenshoty/` — vč. `web-*.png` (mobil 390×844, desktop 1280×900)
+- `testy/` — `node --test "testy/*.test.mjs"` (28 testů)
+
+## Audit P5–P9 (18. 12. 2026 večer, jen lokálně)
+Neplatná volba nácviku se nezapočítá, poškozený uložený stav aplikaci neshodí, formulace o příjezdu pomoci nahrazená pokyny operátora (CZ+SK), přepínač krizové karty přejmenovaný na `krizovaKartaSdileni`. **Zdravotnický obsah dál NOT_VERIFIED — odborná a právní revize nutná před vydáním.** Testy `testy/audit-p5.test.mjs` (celkem 19).
+
+## Vrstva 0.3.0 (jen lokálně)
+Klidný opakovací plán (`src/opakovaci-plan.mjs`): doporučení další situace bez limitu a známek, CZ+SK, žádný nový zdravotnický obsah, revize NOT_VERIFIED. Testy `testy/opakovaci-plan.test.mjs`.

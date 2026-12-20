@@ -4,7 +4,7 @@
     "cs": "První pomoc se Samem",
     "sk": "Prvá pomoc so Samom"
   },
-  "verze": "0.1.0",
+  "verze": "0.6.1",
   "stav": "prepared",
   "rozcestnik": {
     "viditelnost": "hidden",
@@ -13,16 +13,9 @@
       "sk": "Pripravujeme"
     }
   },
-  "synthesisId": {
-    "stav": "prepared",
-    "zapnuto": false
-  },
   "prepinace": {
-    "verejnaRegistrace": false,
-    "synthesisIdPrihlaseni": false,
-    "synchronizace": false,
     "volnyAiHovor": false,
-    "krizovaKartaSdilenia": false
+    "krizovaKartaSdileni": false
   },
-  "poznamka": "Lokální kostra 0.1.0. Nic není pushnuté, nasazené ani publikované. Přepínače fail-closed (off)."
+  "poznamka": "Lokální web 0.6.1 postavený 20. 12. 2026 podle schváleného návrhu po AUDIT 01 (pouze web, žádná PWA ani APK, trvale bez účtu a PINu). Nic není nasazené ani publikované, obsah NOT_VERIFIED. Přepínače fail-closed (off)."
 }

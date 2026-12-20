@@ -1,10 +1,11 @@
 {
   "name": "prvni-pomoc-se-samem",
-  "version": "0.1.0",
+  "version": "0.6.1",
   "private": true,
   "type": "module",
-  "description": "První pomoc se Samem pro dospělé a seniory, kostra 0.1.0",
+  "description": "První pomoc se Samem pro dospělé a seniory — pouze web (lokální 0.6.1)",
   "scripts": {
-    "test": "node --test testy/*.test.mjs"
+    "test": "node --test testy/*.test.mjs",
+    "sestav-web": "node nastroje/sestav-web.mjs"
   }
 }
