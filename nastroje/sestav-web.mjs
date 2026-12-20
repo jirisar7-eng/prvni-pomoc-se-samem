@@ -28,12 +28,12 @@ nahrad("__IMG_SENIOR__", "assets/pomoc-senior-scena.webp");
 
 // Veřejná prezentace webu
 nahrad("<title>První pomoc se Samem — návrh webu</title>",
-  "<title>První pomoc se Samem — klidný web první pomoci pro dospělé a seniory</title>\n"
-  + "<meta name=\"description\" content=\"První pomoc se Samem: klidné kroky, nácvik a mapa AED pro dospělé, seniory a pečující. Bez instalace a bez účtu, obsah sestavený podle odborných zdrojů. Při ohrožení zdraví volejte 155.\">\n"
+  "<title>První pomoc se Samem — klidný web první pomoci od miminek po seniory</title>\n"
+  + "<meta name=\"description\" content=\"První pomoc se Samem: klidné kroky, nácvik a mapa AED podle kategorií věku: miminka, děti, dospělí, senioři a pečující. Bez instalace a bez účtu, obsah sestavený podle odborných zdrojů. Při ohrožení zdraví volejte 155.\">\n"
   + "<meta property=\"og:type\" content=\"website\">\n"
   + "<meta property=\"og:site_name\" content=\"První pomoc se Samem\">\n"
   + "<meta property=\"og:title\" content=\"První pomoc se Samem — když se něco stane, budete vědět, co dělat\">\n"
-  + "<meta property=\"og:description\" content=\"Klidný web první pomoci pro dospělé, seniory a pečující: situace krok za krokem, nácvik, krizová karta k vytištění a mapa AED. Bez instalace a bez účtu.\">\n"
+  + "<meta property=\"og:description\" content=\"Klidný web první pomoci od miminek po seniory: kategorie podle věku, situace krok za krokem, nácvik, krizová karta k vytištění a mapa AED. Bez instalace a bez účtu.\">\n"
   + "<meta property=\"og:url\" content=\"https://pomoc.tatovacesta.cz/\">\n"
   + "<meta property=\"og:image\" content=\"https://pomoc.tatovacesta.cz/assets/pomoc-hero.webp\">\n"
   + "<meta property=\"og:locale\" content=\"cs_CZ\">\n"

@@ -1,12 +1,12 @@
-// První pomoc se Samem pro dospělé a seniory — web 0.9.0, vlastní obsah CZ+SK.
+// První pomoc se Samem pro dospělé a seniory — web 0.11.0, vlastní obsah CZ+SK.
 // Obsah sestavený podle odborných zdrojů (ZDROJE níže); revize Sofie + GPT + Gemini 20. 12. 2026.
 // Interně dál NOT_VERIFIED: AI revize podle zdrojů není schválení kvalifikovaným recenzentem,
 // odborná a právní revize před veřejným vydáním dál nutná. Na webu se uvádějí zdroje (rozhodnutí Jiřího).
 // Web nenahrazuje tísňové volání ani odbornou péči. Při ohrožení zdraví volejte 155 (alternativně 112).
 // Nikdy netvrdíme, že je pomoc na cestě — to ví jen operátor tísňové linky.
-export const PROJEKT = { id:"prvni-pomoc-se-samem", verze:"0.9.0",
+export const PROJEKT = { id:"prvni-pomoc-se-samem", verze:"0.11.0",
   nazev:{cs:"První pomoc se Samem",sk:"Prvá pomoc so Samom"},
-  proKoho:{cs:"Dospělí, senioři a pečující. Bez horní věkové hranice. Postupy jsou pro dospělého; u dětí se liší.",sk:"Dospelí, seniori a opatrovatelia. Bez hornej vekovej hranice. Postupy sú pre dospelého; u detí sa líšia."},
+  proKoho:{cs:"Miminka, děti, dospělí, senioři a pečující. Každá kategorie má vlastní postup podle věku.",sk:"Bábätká, deti, dospelí, seniori a opatrovatelia. Každá kategória má vlastný postup podľa veku."},
   revize:{stav:"NOT_VERIFIED",
     cs:"Obsah sestavený podle odborných zdrojů uvedených na webu. Interně dál bez schválení kvalifikovaným recenzentem; odborná a právní revize před veřejným vydáním nutná.",
     sk:"Obsah zostavený podľa odborných zdrojov uvedených na webe. Interne ďalej bez schválenia kvalifikovaným recenzentom; odborná a právna revízia pred verejným vydaním nutná."},
@@ -56,6 +56,34 @@ export const ZDROJE = [
  {
   "nazev": "Operačné stredisko ZZS SR — mapa AED na Slovensku",
   "url": "https://aed.155.sk/"
+ } ,
+ {
+  "nazev": "ERC Guidelines 2025 — Paediatric Life Support",
+  "url": "https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf"
+ },
+ {
+  "nazev": "NHS — How to resuscitate a child",
+  "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/"
+ },
+ {
+  "nazev": "NHS — How to stop a child from choking",
+  "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/"
+ },
+ {
+  "nazev": "NHS — What to do if your child has an accident",
+  "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/what-to-do-if-your-child-has-an-accident/"
+ },
+ {
+  "nazev": "NHS 111 Wales — Fever in children",
+  "url": "https://111.wales.nhs.uk/feverinchildren/"
+ },
+ {
+  "nazev": "NHS — Safe sleep advice for babies",
+  "url": "https://www.nhs.uk/best-start-in-life/baby/baby-basics/newborn-and-baby-sleeping-advice-for-parents/safe-sleep-advice-for-babies/"
+ },
+ {
+  "nazev": "NHS Highland — Managing anaphylaxis in children",
+  "url": "https://www.nhshighland.scot.nhs.uk/your-services/all-services-a-z/paediatrics/managing-anaphylaxis-in-children/"
  }
 ];
 export const TISNOVA_CISLA = [{cislo:"155",cs:"Zdravotnická záchranná služba — při ohrožení zdraví",sk:"Záchranná zdravotná služba — pri ohrození zdravia"},
@@ -655,6 +683,540 @@ export const SITUACE = [
     "sk": "Pri vedomí a bezpečnom prehĺtaní pomáha 15–20 g hroznového cukru alebo 50–100 ml sladkého nápoja."
    }
   }
- }
+ },
+{
+ "id": "kpr-miminka",
+ "kategorie": "miminka",
+ "nazev": {
+  "cs": "Miminko nereaguje a nedýchá — KPR miminka",
+  "sk": "Bábätko nereaguje a nedýcha — KPR bábätka"
+ },
+ "kdyVolat": {
+  "cs": "Miminko do 1 roku. Volejte 155 (alternativně 112) hned, když miminko nereaguje. Lapavé dechy nejsou normální dýchání.",
+  "sk": "Bábätko do 1 roka. Volajte 155 (alternatívne 112) hneď, keď bábätko nereaguje. Lapavé dychy nie sú normálne dýchanie."
+ },
+ "kroky": [
+  {
+   "cs": "Zkontrolujte bezpečí, nahlas miminko oslovte a jemně ho poplácejte. Hned volejte 155 (alternativně 112) na hlasitý odposlech, nebo o volání někoho požádejte. Položte miminko na záda na pevnou rovnou plochu, hlavu nechte v neutrální poloze, zvedněte bradičku a nejvýš 10 sekund sledujte dýchání.",
+   "sk": "Skontrolujte bezpečie, nahlas bábätko oslovte a jemne ho potľapkajte. Hneď volajte 155 (alternatívne 112) na hlasitý odposluch, alebo o volanie niekoho požiadajte. Položte bábätko na chrbát na pevnú rovnú plochu, hlavu nechajte v neutrálnej polohe, zdvihnite bradičku a najviac 10 sekúnd sledujte dýchanie."
+  },
+  {
+   "cs": "Když nedýchá normálně, dejte 5 úvodních vdechů: ústa přiložte přes ústa i nos miminka a foukněte asi 1 sekundu, jen aby se hrudník zvedl. Po každém vdechu sledujte, jak hrudník klesá.",
+   "sk": "Keď nedýcha normálne, dajte 5 úvodných vdychov: ústa priložte cez ústa aj nos bábätka a fúknite asi 1 sekundu, len aby sa hrudník zdvihol. Po každom vdychnutí sledujte, ako hrudník klesá."
+  },
+  {
+   "cs": "Když nejsou známky života, stlačujte dolní polovinu hrudní kosti dvěma palci kolem hrudníku asi 4 cm hluboko, 100–120× za minutu. Střídejte 30 stlačení a 2 vdechy; vycvičený v dětské resuscitaci 15 stlačení a 2 vdechy. Jakákoli resuscitace je lepší než žádná.",
+   "sk": "Keď nie sú známky života, stláčajte dolnú polovicu hrudnej kosti dvoma palcami okolo hrudníka asi 4 cm hlboko, 100–120× za minútu. Striedajte 30 stlačení a 2 vdychy; vycvičený v detskej resuscitácii 15 stlačení a 2 vdychy. Akákoľvek resuscitácia je lepšia než žiadna."
+  },
+  {
+   "cs": "AED použijte co nejdřív, jakmile je k dispozici, a řiďte se jeho pokyny; dětské elektrody jsou vhodné, ale čekáním na ně resuscitaci neodkládejte. Pokračujte do předání záchranářům nebo dokud miminko nezačne normálně dýchat; pak ho otočte na bok a dýchání dál hlídejte.",
+   "sk": "AED použite čo najskôr, ako je k dispozícii, a riaďte sa jeho pokynmi; detské elektródy sú vhodné, ale čakaním na ne resuscitáciu neodkladajte. Pokračujte do odovzdania záchranárom alebo kým bábätko nezačne normálne dýchať; potom ho otočte na bok a dýchanie ďalej strážte."
+  }
+ ],
+ "nacvik": {
+  "otazka": {
+   "cs": "Miminko nereaguje a jen občas lapavě zalapá po dechu. Co uděláte?",
+   "sk": "Bábätko nereaguje a len občas lapavo zalapá po dychu. Čo urobíte?"
+  },
+  "odpovedi": [
+   {
+    "cs": "Hned volám 155 na hlasitý odposlech a začínám podle kroků pro miminko.",
+    "sk": "Hneď volám 155 na hlasitý odposluch a začínam podľa krokov pre bábätko."
+   },
+   {
+    "cs": "Počkám, lapavé dechy stačí.",
+    "sk": "Počkám, lapavé dychy stačia."
+   },
+   {
+    "cs": "Dám mu napít.",
+    "sk": "Dám mu napiť."
+   }
+  ],
+  "spravna": 0,
+  "vysvetleni": {
+   "cs": "Lapavé dechy nejsou normální dýchání. Volá se 155 hned a postupuje se jako u miminka.",
+   "sk": "Lapavé dychy nie sú normálne dýchanie. Volá sa 155 hneď a postupuje sa ako pri bábätku."
+  }
+ },
+ "zdroje": [
+  "https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf",
+  "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/"
+ ]
+},
+{
+ "id": "duseni-miminka",
+ "kategorie": "miminka",
+ "nazev": {
+  "cs": "Miminko se dusí",
+  "sk": "Bábätko sa dusí"
+ },
+ "kdyVolat": {
+  "cs": "Miminko do 1 roku. Volejte 155 (alternativně 112), když miminko nemůže účinně kašlat, plakat ani dýchat, nebo když se předmět po úderu a stlačeních neuvolní.",
+  "sk": "Bábätko do 1 roka. Volajte 155 (alternatívne 112), keď bábätko nemôže účinne kašľať, plakať ani dýchať, alebo keď sa predmet po úderoch a stlačeniach neuvoľní."
+ },
+ "kroky": [
+  {
+   "cs": "Když miminko kašle silně a účinně, povzbuzujte kašel a hlídejte ho. Když kašel není účinný, volejte o pomoc a 155 (alternativně 112) na hlasitý odposlech.",
+   "sk": "Keď bábätko kašle silno a účinne, povzbudzujte kašeľ a strážte ho. Keď kašeľ nie je účinný, volajte o pomoc a 155 (alternatívne 112) na hlasitý odposluch."
+  },
+  {
+   "cs": "Položte miminko obličejem dolů na předloktí nebo stehno, hlavu níž než hrudník a krk podepřete. Dejte až 5 úderů patou dlaně mezi lopatky a po každém zkontrolujte ústa.",
+   "sk": "Položte bábätko tvárou dolu na predlaktie alebo stehno, hlavu nižšie než hrudník a krk podoprite. Dajte až 5 úderov pätou dlane medzi lopatky a po každom skontrolujte ústa."
+  },
+  {
+   "cs": "Když to nepomůže, otočte miminko obličejem nahoru a dejte až 5 stlačení hrudníku dvěma palci na dolní polovinu hrudní kosti, ostřeji a pomaleji než při KPR. Nikdy nedělejte stlačení nadbřišku, prsty do úst naslepo nesahejte a miminko netřeste ani nedržte za nohy hlavou dolů.",
+   "sk": "Keď to nepomôže, otočte bábätko tvárou nahor a dajte až 5 stlačení hrudníka dvoma palcami na dolnú polovicu hrudnej kosti, ostrejšie a pomalšie než pri KPR. Nikdy nerobte stlačenia nadbruška, prsty do úst naslepo nesiahajte a bábätko netraste ani nedržte za nohy hlavou dolu."
+  },
+  {
+   "cs": "Střídejte 5 úderů do zad a 5 stlačení hrudníku. Když miminko ztratí vědomí, položte ho na pevnou plochu, volejte 155 a začněte KPR miminka 5 úvodními vdechy. I když předmět vyjde, zajistěte lékařskou kontrolu.",
+   "sk": "Striedajte 5 úderov do chrbta a 5 stlačení hrudníka. Keď bábätko stratí vedomie, položte ho na pevnú plochu, volajte 155 a začnite KPR bábätka 5 úvodnými vdychmi. Aj keď predmet vyjde, zabezpečte lekársku kontrolu."
+  }
+ ],
+ "nacvik": {
+  "otazka": {
+   "cs": "Miminko nemůže plakat ani účinně kašlat. Co jako první?",
+   "sk": "Bábätko nemôže plakať ani účinne kašľať. Čo ako prvé?"
+  },
+  "odpovedi": [
+   {
+    "cs": "Volám o pomoc a 155 a položím ho obličejem dolů na předloktí.",
+    "sk": "Volám o pomoc a 155 a položím ho tvárou dolu na predlaktie."
+   },
+   {
+    "cs": "Stlačím mu břicho jako dospělému.",
+    "sk": "Stlačím mu brucho ako dospelému."
+   },
+   {
+    "cs": "Sáhnu mu prsty naslepo do úst.",
+    "sk": "Siahnem mu prstami naslepo do úst."
+   }
+  ],
+  "spravna": 0,
+  "vysvetleni": {
+   "cs": "U miminka se dělají údery do zad a stlačení hrudníku, nikdy stlačení břicha.",
+   "sk": "Pri bábätku sa robia údery do chrbta a stlačenia hrudníka, nikdy stlačenia brucha."
+  }
+ },
+ "zdroje": [
+  "https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf",
+  "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/"
+ ]
+},
+{
+ "id": "horecka-miminka",
+ "kategorie": "miminka",
+ "nazev": {
+  "cs": "Horečka miminka",
+  "sk": "Horúčka bábätka"
+ },
+ "kdyVolat": {
+  "cs": "Miminko do 3 měsíců s teplotou 38 °C a víc, nebo i jen s podezřením na horečku, potřebuje hned lékařské posouzení. Miminko 3–6 měsíců s 39 °C a víc také. Při potížích s dýcháním, modré či šedé kůži, křečích nebo neobvyklé ospalosti volejte 155 (alternativně 112).",
+  "sk": "Bábätko do 3 mesiacov s teplotou 38 °C a viac, alebo aj len s podozrením na horúčku, potrebuje hneď lekárske posúdenie. Bábätko 3–6 mesiacov s 39 °C a viac tiež. Pri ťažkostiach s dýchaním, modrej či sivej koži, kŕčoch alebo nezvyčajnej ospalosti volajte 155 (alternatívne 112)."
+ },
+ "kroky": [
+  {
+   "cs": "Teplotu změřte digitálním teploměrem v podpaží podle návodu. U miminka do 3 měsíců při 38 °C a víc nečekejte doma, hned vyhledejte lékaře; při varovných příznacích volejte 155 (alternativně 112).",
+   "sk": "Teplotu zmerajte digitálnym teplomerom v podpazuší podľa návodu. Pri bábätku do 3 mesiacov pri 38 °C a viac nečakajte doma, hneď vyhľadajte lekára; pri varovných príznakoch volajte 155 (alternatívne 112)."
+  },
+  {
+   "cs": "Nabízejte kojení nebo tekutiny jako obvykle, sledujte mokré pleny a známky odvodnění: míň močení, suchá ústa, zapadlé oči, neobvyklá ospalost. Miminko nepřehřívejte ani příliš nebalte.",
+   "sk": "Ponúkajte dojčenie alebo tekutiny ako zvyčajne, sledujte mokré plienky a známky odvodnenia: menej močenia, suché ústa, zapadnuté oči, nezvyčajná ospalosť. Bábätko neprehrievajte ani príliš nebaľte."
+  },
+  {
+   "cs": "Lék na horečku dávejte jen podle věku, hmotnosti a příbalové informace. Paracetamol nedávejte pod 2 měsíce, ibuprofen pod 3 měsíce nebo pod 5 kg a aspirin dětem pod 16 let jen na předpis lékaře. Snížení teploty nenahrazuje lékařské posouzení malého miminka.",
+   "sk": "Liek na horúčku dávajte len podľa veku, hmotnosti a príbalovej informácie. Paracetamol nedávajte pod 2 mesiace, ibuprofen pod 3 mesiace alebo pod 5 kg a aspirín deťom pod 16 rokov len na predpis lekára. Zníženie teploty nenahrádza lekárske posúdenie malého bábätka."
+  },
+  {
+   "cs": "Volejte 155 hned při potížích s dýcháním, modré, šedé nebo velmi bledé kůži, vyrážce nemizející pod tlakem skleničky, ztuhlém krku, citlivosti na světlo, křečích, ochablosti nebo když miminko nejde probudit.",
+   "sk": "Volajte 155 hneď pri ťažkostiach s dýchaním, modrej, sivej alebo veľmi bledej koži, vyrážke nemiznúcej pod tlakom pohára, stuhnutom krku, citlivosti na svetlo, kŕčoch, ochabnutosti alebo keď bábätko nejde prebudiť."
+  }
+ ],
+ "nacvik": {
+  "otazka": {
+   "cs": "Dvouměsíční miminko má 38,2 °C. Co uděláte?",
+   "sk": "Dvojmesačné bábätko má 38,2 °C. Čo urobíte?"
+  },
+  "odpovedi": [
+   {
+    "cs": "Hned vyhledám lékaře, doma nečekám.",
+    "sk": "Hneď vyhľadám lekára, doma nečakám."
+   },
+   {
+    "cs": "Počkám do zítra, horečka je běžná.",
+    "sk": "Počkám do zajtra, horúčka je bežná."
+   },
+   {
+    "cs": "Dám aspirin.",
+    "sk": "Dám aspirín."
+   }
+  ],
+  "spravna": 0,
+  "vysvetleni": {
+   "cs": "Do 3 měsíců je 38 °C a víc důvod k okamžitému lékařskému posouzení.",
+   "sk": "Do 3 mesiacov je 38 °C a viac dôvod na okamžité lekárske posúdenie."
+  }
+ },
+ "zdroje": [
+  "https://111.wales.nhs.uk/feverinchildren/"
+ ]
+},
+{
+ "id": "pad-miminka",
+ "kategorie": "miminka",
+ "nazev": {
+  "cs": "Pád miminka a úder do hlavy",
+  "sk": "Pád bábätka a úder do hlavy"
+ },
+ "kdyVolat": {
+  "cs": "Volejte 155 (alternativně 112) hned, když miminko nereaguje, nedýchá normálně, má křeče, opakovaně zvrací, je neobvykle ospalé nebo ho nejde probudit. Miminko do 1 roku po pádu z výšky větší než jeho vlastní délka, při zvracení nebo velké bouli potřebuje urgentní lékařské posouzení.",
+  "sk": "Volajte 155 (alternatívne 112) hneď, keď bábätko nereaguje, nedýcha normálne, má kŕče, opakovane zvracia, je nezvyčajne ospalé alebo ho nejde prebudiť. Bábätko do 1 roka po páde z výšky väčšej než jeho vlastná dĺžka, pri zvracaní alebo veľkej hrči potrebuje urgentné lekárske posúdenie."
+ },
+ "kroky": [
+  {
+   "cs": "Miminko netřeste. Zkontrolujte reakci, dýchání a krvácení. Když nereaguje nebo nedýchá normálně, volejte 155 (alternativně 112) a začněte KPR miminka. Při podezření na vážný úraz miminkem zbytečně nehýbejte a řiďte se operátorem.",
+   "sk": "Bábätko netraste. Skontrolujte reakciu, dýchanie a krvácanie. Keď nereaguje alebo nedýcha normálne, volajte 155 (alternatívne 112) a začnite KPR bábätka. Pri podozrení na vážny úraz bábätkom zbytočne nehýbte a riaďte sa operátorom."
+  },
+  {
+   "cs": "Když je miminko při vědomí a dýchá, uklidněte ho, udržujte v teple a na bouli můžete přiložit chladný obklad přes látku. Silné krvácení tlačte čistou látkou a volejte 155.",
+   "sk": "Keď je bábätko pri vedomí a dýcha, upokojte ho, udržujte v teple a na hrču môžete priložiť chladný obklad cez látku. Silné krvácanie tlačte čistou látkou a volajte 155."
+  },
+  {
+   "cs": "Urgentně vyhledejte lékaře po pádu z výšky větší než délka miminka, při zvracení, velké bouli, modřině nebo ráně nad 5 cm, neustálém pláči, odmítání krmení nebo neobvyklém chování.",
+   "sk": "Urgentne vyhľadajte lekára po páde z výšky väčšej než dĺžka bábätka, pri zvracaní, veľkej hrči, modrine alebo rane nad 5 cm, neustálom plači, odmietaní kŕmenia alebo nezvyčajnom správaní."
+  },
+  {
+   "cs": "Dalších 24–48 hodin miminko hlídejte. Volejte 155 při opakovaném zvracení, křečích, ospalosti a obtížném probouzení, slabosti, poruše rovnováhy nebo krvi či čiré tekutině z nosu nebo ucha.",
+   "sk": "Ďalších 24–48 hodín bábätko strážte. Volajte 155 pri opakovanom zvracaní, kŕčoch, ospalosti a ťažkom prebúdzaní, slabosti, poruche rovnováhy alebo krvi či čírej tekutine z nosa alebo ucha."
+  }
+ ],
+ "nacvik": {
+  "otazka": {
+   "cs": "Miminko spadlo z přebalovacího pultu a zvrací. Co uděláte?",
+   "sk": "Bábätko spadlo z prebaľovacieho pultu a zvracia. Čo urobíte?"
+  },
+  "odpovedi": [
+   {
+    "cs": "Urgentně vyhledám lékaře, při varovných příznacích volám 155.",
+    "sk": "Urgentne vyhľadám lekára, pri varovných príznakoch volám 155."
+   },
+   {
+    "cs": "Počkám týden, jestli to přejde.",
+    "sk": "Počkám týždeň, či to prejde."
+   },
+   {
+    "cs": "Miminkem zatřesu, aby se probralo.",
+    "sk": "Bábätkom zatrasim, aby sa prebralo."
+   }
+  ],
+  "spravna": 0,
+  "vysvetleni": {
+   "cs": "Pád z výšky a zvracení u miminka do roka patří k urgentnímu posouzení.",
+   "sk": "Pád z výšky a zvracanie pri bábätku do roka patrí k urgentnému posúdeniu."
+  }
+ },
+ "zdroje": [
+  "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/what-to-do-if-your-child-has-an-accident/"
+ ]
+},
+{
+ "id": "popalenina-miminka",
+ "kategorie": "miminka",
+ "nazev": {
+  "cs": "Popálenina miminka",
+  "sk": "Popálenina bábätka"
+ },
+ "kdyVolat": {
+  "cs": "Volejte 155 (alternativně 112) při velké nebo hluboké popálenině, popálenině obličeje, rukou, nohou, genitálií, zadečku či kloubů, chemické nebo elektrické popálenině a při potížích s dýcháním. U miminka při nejistotě vždy vyhledejte urgentní radu.",
+  "sk": "Volajte 155 (alternatívne 112) pri veľkej alebo hlbokej popálenine, popálenine tváre, rúk, nôh, genitálií, zadočka či kĺbov, chemickej alebo elektrickej popálenine a pri ťažkostiach s dýchaním. Pri bábätku pri neistote vždy vyhľadajte urgentnú radu."
+ },
+ "kroky": [
+  {
+   "cs": "Odveďte miminko od zdroje tepla a popálené místo hned chlaďte tekoucí chladnou nebo vlažnou vodou 20 minut. Zbytek těla udržujte v teple. U chemikálie a elektřiny nejdřív zajistěte bezpečí a řiďte se operátorem.",
+   "sk": "Odveďte bábätko od zdroja tepla a popálené miesto hneď chlaďte tečúcou chladnou alebo vlažnou vodou 20 minút. Zvyšok tela udržujte v teple. Pri chemikálii a elektrine najprv zabezpečte bezpečie a riaďte sa operátorom."
+  },
+  {
+   "cs": "Sundejte oblečení a plenu blízko popáleniny, přilepené neodtrhávejte. Puchýře nepropichujte.",
+   "sk": "Zložte oblečenie a plienku blízko popáleniny, prilepené neodtrhávajte. Pľuzgiere neprepichujte."
+  },
+  {
+   "cs": "Po zchlazení popáleninu volně zakryjte potravinářskou fólií položenou naplocho, ne obtáčenou kolem těla, nebo čistou nelepivou látkou. Nepoužívejte led, máslo, masti ani náplasti na ránu.",
+   "sk": "Po schladení popáleninu voľne zakryte potravinárskou fóliou položenou naplocho, nie obtáčanou okolo tela, alebo čistou nelepivou látkou. Nepoužívajte ľad, maslo, masti ani náplasti na ranu."
+  },
+  {
+   "cs": "Volejte 155 při velké, hluboké nebo bílé či zuhelnatělé popálenině, na citlivých místech, po chemikálii či elektřině, při bledosti, ospalosti nebo potížích s dýcháním. Miminko dál udržujte v teple.",
+   "sk": "Volajte 155 pri veľkej, hlbokej alebo bielej či zuhoľnatenej popálenine, na citlivých miestach, po chemikálii či elektrine, pri bledosti, ospalosti alebo ťažkostiach s dýchaním. Bábätko ďalej udržujte v teple."
+  }
+ ],
+ "nacvik": {
+  "otazka": {
+   "cs": "Miminko si polilo nožičku horkým čajem. Co jako první?",
+   "sk": "Bábätko si polialo nožičku horúcim čajom. Čo ako prvé?"
+  },
+  "odpovedi": [
+   {
+    "cs": "Chladím tekoucí chladnou vodou 20 minut a zbytek těla držím v teple.",
+    "sk": "Chladím tečúcou chladnou vodou 20 minút a zvyšok tela držím v teple."
+   },
+   {
+    "cs": "Namažu máslem.",
+    "sk": "Namažem maslom."
+   },
+   {
+    "cs": "Přiložím led.",
+    "sk": "Priložím ľad."
+   }
+  ],
+  "spravna": 0,
+  "vysvetleni": {
+   "cs": "Popálenina miminka se chladí 20 minut a miminko se nesmí prochladit.",
+   "sk": "Popálenina bábätka sa chladí 20 minút a bábätko nesmie prechladnúť."
+  }
+ },
+ "zdroje": [
+  "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/what-to-do-if-your-child-has-an-accident/"
+ ]
+},
+{
+ "id": "alergie-miminka",
+ "kategorie": "miminka",
+ "nazev": {
+  "cs": "Těžká alergická reakce miminka",
+  "sk": "Ťažká alergická reakcia bábätka"
+ },
+ "kdyVolat": {
+  "cs": "Volejte 155 (alternativně 112) hned při otoku rtů, jazyka či obličeje, potížích s dýcháním, pískání, bledosti, ochablosti nebo kolapsu. Předepsané adrenalinové pero použijte bez odkladu.",
+  "sk": "Volajte 155 (alternatívne 112) hneď pri opuchu pier, jazyka či tváre, ťažkostiach s dýchaním, pískaní, bledosti, ochabnutosti alebo kolapse. Predpísané adrenalínové pero použite bez meškania."
+ },
+ "kroky": [
+  {
+   "cs": "Když má miminko předepsané adrenalinové pero a jsou známky těžké reakce, hned ho použijte do vnější strany stehna podle návodu na peru. Současně volejte 155 (alternativně 112) a řekněte, že jde o těžkou alergickou reakci. Spouštěč odstraňte, pokud to jde bezpečně.",
+   "sk": "Keď má bábätko predpísané adrenalínové pero a sú známky ťažkej reakcie, hneď ho použite do vonkajšej strany stehna podľa návodu na pere. Súčasne volajte 155 (alternatívne 112) a povedzte, že ide o ťažkú alergickú reakciu. Spúšťač odstráňte, ak to ide bezpečne."
+  },
+  {
+   "cs": "Miminko nenechte stát ani chodit. Nechte ho vleže; když se mu špatně dýchá, může být vsedě v náručí. Antihistaminikum adrenalin nenahrazuje.",
+   "sk": "Bábätko nenechajte stáť ani chodiť. Nechajte ho v ľahu; keď sa mu zle dýcha, môže byť v sede v náručí. Antihistaminikum adrenalín nenahrádza."
+  },
+  {
+   "cs": "Když se stav po 5 minutách jasně nelepší a máte druhé pero, použijte ho podle pokynů operátora. Zapamatujte si čas podání.",
+   "sk": "Keď sa stav po 5 minútach jasne nelepší a máte druhé pero, použite ho podľa pokynov operátora. Zapamätajte si čas podania."
+  },
+  {
+   "cs": "I když se miminku uleví, musí do nemocnice. Když přestane normálně dýchat, začněte KPR miminka.",
+   "sk": "Aj keď sa bábätku uľaví, musí do nemocnice. Keď prestane normálne dýchať, začnite KPR bábätka."
+  }
+ ],
+ "nacvik": {
+  "otazka": {
+   "cs": "Po jídle miminku otékají rty a špatně dýchá, pero má předepsané. Co jako první?",
+   "sk": "Po jedle bábätku opúchajú pery a zle dýcha, pero má predpísané. Čo ako prvé?"
+  },
+  "odpovedi": [
+   {
+    "cs": "Hned použiju pero do stehna a volám 155.",
+    "sk": "Hneď použijem pero do stehna a volám 155."
+   },
+   {
+    "cs": "Počkám hodinu.",
+    "sk": "Počkám hodinu."
+   },
+   {
+    "cs": "Dám jen lék na alergii a počkám.",
+    "sk": "Dám len liek na alergiu a počkám."
+   }
+  ],
+  "spravna": 0,
+  "vysvetleni": {
+   "cs": "Adrenalin bez odkladu a volání 155. Lék na alergii adrenalin nenahrazuje.",
+   "sk": "Adrenalín bez meškania a volanie 155. Liek na alergiu adrenalín nenahrádza."
+  }
+ },
+ "zdroje": [
+  "https://www.nhshighland.scot.nhs.uk/your-services/all-services-a-z/paediatrics/managing-anaphylaxis-in-children/"
+ ]
+},
+{
+ "id": "bezpecny-spanek-miminka",
+ "kategorie": "miminka",
+ "nazev": {
+  "cs": "Bezpečný spánek miminka",
+  "sk": "Bezpečný spánok bábätka"
+ },
+ "kdyVolat": {
+  "cs": "Tohle je příprava, ne nouzový postup. Když miminko nereaguje nebo nedýchá normálně, volejte 155 (alternativně 112) a začněte KPR miminka.",
+  "sk": "Toto je príprava, nie núdzový postup. Keď bábätko nereaguje alebo nedýcha normálne, volajte 155 (alternatívne 112) a začnite KPR bábätka."
+ },
+ "kroky": [
+  {
+   "cs": "Miminko pokládejte ke spánku vždy na záda, ve vlastní postýlce nebo košíku. Prvních 6 měsíců má spát ve stejné místnosti jako vy.",
+   "sk": "Bábätko ukladajte na spánok vždy na chrbát, vo vlastnej postieľke alebo košíku. Prvých 6 mesiacov má spať v rovnakej miestnosti ako vy."
+  },
+  {
+   "cs": "Matrace má být pevná, rovná, voděodolná a dobře sedět v postýlce. Postýlka má být prázdná: bez polštáře, hraček, mantinelů, volných dek, hnízd a klínů.",
+   "sk": "Matrac má byť pevný, rovný, vodoodolný a dobre sedieť v postieľke. Postieľka má byť prázdna: bez vankúša, hračiek, mantinelov, voľných diek, hniezd a klinov."
+  },
+  {
+   "cs": "Když používáte deku, položte miminko nohama k dolnímu konci postýlky a deku pevně zastrčte nejvýš k ramenům. Hlava má zůstat odkrytá. Vhodný je i dobře padnoucí spací pytel podle teploty.",
+   "sk": "Keď používate deku, položte bábätko nohami k dolnému koncu postieľky a deku pevne zastrčte najvyššie k ramenám. Hlava má zostať odkrytá. Vhodný je aj dobre sediaci spací vak podľa teploty."
+  },
+  {
+   "cs": "Místnost udržujte asi 16–20 °C a miminko nepřehřívejte. Nikdy s miminkem nespěte na pohovce nebo v křesle a chraňte ho před kouřem. Když miminko nereaguje nebo nedýchá normálně, volejte 155 a začněte KPR miminka.",
+   "sk": "Miestnosť udržujte asi 16–20 °C a bábätko neprehrievajte. Nikdy s bábätkom nespite na pohovke alebo v kresle a chráňte ho pred dymom. Keď bábätko nereaguje alebo nedýcha normálne, volajte 155 a začnite KPR bábätka."
+  }
+ ],
+ "nacvik": {
+  "otazka": {
+   "cs": "Jak má miminko bezpečně spát?",
+   "sk": "Ako má bábätko bezpečne spať?"
+  },
+  "odpovedi": [
+   {
+    "cs": "Na zádech ve vlastní prázdné postýlce.",
+    "sk": "Na chrbte vo vlastnej prázdnej postieľke."
+   },
+   {
+    "cs": "Na břiše mezi polštáři.",
+    "sk": "Na bruchu medzi vankúšmi."
+   },
+   {
+    "cs": "Na pohovce s dospělým.",
+    "sk": "Na pohovke s dospelým."
+   }
+  ],
+  "spravna": 0,
+  "vysvetleni": {
+   "cs": "Na zádech, vlastní postýlka, prázdný prostor a žádný spánek na pohovce.",
+   "sk": "Na chrbte, vlastná postieľka, prázdny priestor a žiadny spánok na pohovke."
+  }
+ },
+ "zdroje": [
+  "https://www.nhs.uk/best-start-in-life/baby/baby-basics/newborn-and-baby-sleeping-advice-for-parents/safe-sleep-advice-for-babies/"
+ ]
+},
+{
+ "id": "kpr-dite",
+ "kategorie": "deti",
+ "nazev": {
+  "cs": "Dítě nereaguje a nedýchá — KPR dítěte",
+  "sk": "Dieťa nereaguje a nedýcha — KPR dieťaťa"
+ },
+ "kdyVolat": {
+  "cs": "Dítě od 1 roku do puberty. Volejte 155 (alternativně 112) hned, když dítě nereaguje. Lapavé dechy nejsou normální dýchání.",
+  "sk": "Dieťa od 1 roka do puberty. Volajte 155 (alternatívne 112) hneď, keď dieťa nereaguje. Lapavé dychy nie sú normálne dýchanie."
+ },
+ "kroky": [
+  {
+   "cs": "Zkontrolujte bezpečí, dítě nahlas oslovte a jemně s ním zatřeste. Hned volejte 155 (alternativně 112) na hlasitý odposlech. Položte dítě na záda na pevnou plochu, zakloňte hlavu a zvedněte bradu, nejvýš 10 sekund sledujte dýchání.",
+   "sk": "Skontrolujte bezpečie, dieťa nahlas oslovte a jemne ním zatraste. Hneď volajte 155 (alternatívne 112) na hlasitý odposluch. Položte dieťa na chrbát na pevnú plochu, zakloňte hlavu a zdvihnite bradu, najviac 10 sekúnd sledujte dýchanie."
+  },
+  {
+   "cs": "Když nedýchá normálně, dejte 5 úvodních vdechů: stiskněte nos, ústa přiložte na ústa dítěte a foukněte asi 1 sekundu, jen aby se hrudník zvedl.",
+   "sk": "Keď nedýcha normálne, dajte 5 úvodných vdychov: stlačte nos, ústa priložte na ústa dieťaťa a fúknite asi 1 sekundu, len aby sa hrudník zdvihol."
+  },
+  {
+   "cs": "Když nejsou známky života, stlačujte dolní polovinu hrudní kosti jednou nebo oběma rukama asi 5 cm hluboko, 100–120× za minutu. Střídejte 30 stlačení a 2 vdechy; vycvičený v dětské resuscitaci 15 stlačení a 2 vdechy.",
+   "sk": "Keď nie sú známky života, stláčajte dolnú polovicu hrudnej kosti jednou alebo oboma rukami asi 5 cm hlboko, 100–120× za minútu. Striedajte 30 stlačení a 2 vdychy; vycvičený v detskej resuscitácii 15 stlačení a 2 vdychy."
+  },
+  {
+   "cs": "AED použijte co nejdřív a řiďte se jeho pokyny; dětské elektrody jsou vhodné, ale čekáním na ně resuscitaci neodkládejte. Pokračujte do předání záchranářům nebo dokud dítě nezačne normálně dýchat; pak ho otočte na bok a dýchání hlídejte.",
+   "sk": "AED použite čo najskôr a riaďte sa jeho pokynmi; detské elektródy sú vhodné, ale čakaním na ne resuscitáciu neodkladajte. Pokračujte do odovzdania záchranárom alebo kým dieťa nezačne normálne dýchať; potom ho otočte na bok a dýchanie strážte."
+  }
+ ],
+ "nacvik": {
+  "otazka": {
+   "cs": "Pětileté dítě nereaguje a nedýchá normálně. Čím začnete po volání 155?",
+   "sk": "Päťročné dieťa nereaguje a nedýcha normálne. Čím začnete po volaní 155?"
+  },
+  "odpovedi": [
+   {
+    "cs": "Pěti úvodními vdechy, pak stlačováním hrudníku.",
+    "sk": "Piatimi úvodnými vdychmi, potom stláčaním hrudníka."
+   },
+   {
+    "cs": "Jen čekáním.",
+    "sk": "Len čakaním."
+   },
+   {
+    "cs": "Vodou do úst.",
+    "sk": "Vodou do úst."
+   }
+  ],
+  "spravna": 0,
+  "vysvetleni": {
+   "cs": "U dítěte se začíná 5 úvodními vdechy, pak stlačováním.",
+   "sk": "Pri dieťati sa začína 5 úvodnými vdychmi, potom stláčaním."
+  }
+ },
+ "zdroje": [
+  "https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf",
+  "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/"
+ ]
+},
+{
+ "id": "duseni-dite",
+ "kategorie": "deti",
+ "nazev": {
+  "cs": "Dítě se dusí",
+  "sk": "Dieťa sa dusí"
+ },
+ "kdyVolat": {
+  "cs": "Dítě od 1 roku do puberty. Volejte 155 (alternativně 112), když dítě nemůže účinně kašlat, mluvit ani dýchat, nebo když se předmět neuvolní.",
+  "sk": "Dieťa od 1 roka do puberty. Volajte 155 (alternatívne 112), keď dieťa nemôže účinne kašľať, hovoriť ani dýchať, alebo keď sa predmet neuvoľní."
+ },
+ "kroky": [
+  {
+   "cs": "Když dítě kašle silně a účinně, povzbuzujte kašel a hlídejte ho. Když kašel není účinný, volejte o pomoc a 155 (alternativně 112) na hlasitý odposlech.",
+   "sk": "Keď dieťa kašle silno a účinne, povzbudzujte kašeľ a strážte ho. Keď kašeľ nie je účinný, volajte o pomoc a 155 (alternatívne 112) na hlasitý odposluch."
+  },
+  {
+   "cs": "Dítě podepřete v předklonu a dejte až 5 úderů patou dlaně mezi lopatky. Po každém úderu zkontrolujte ústa; viditelný předmět vyjměte jen když ho lze snadno uchopit, prsty naslepo nesahejte.",
+   "sk": "Dieťa podoprite v predklone a dajte až 5 úderov pätou dlane medzi lopatky. Po každom údere skontrolujte ústa; viditeľný predmet vyberte len keď ho možno ľahko uchopiť, prsty naslepo nesiahajte."
+  },
+  {
+   "cs": "Když to nepomůže, stoupněte nebo klekněte si za dítě, pěst položte mezi pupek a dolní konec hrudní kosti, druhou rukou ji chyťte a až 5× prudce zatáhněte dovnitř a nahoru. Netlačte na spodní žebra.",
+   "sk": "Keď to nepomôže, postavte alebo kľaknite si za dieťa, päsť položte medzi pupok a dolný koniec hrudnej kosti, druhou rukou ju chyťte a až 5× prudko zatiahnite dovnútra a nahor. Netlačte na spodné rebrá."
+  },
+  {
+   "cs": "Střídejte 5 úderů do zad a 5 stlačení nadbřišku. Když dítě ztratí vědomí, položte ho na pevnou plochu, volejte 155 a začněte KPR dítěte 5 úvodními vdechy. Po stlačeních nadbřišku zajistěte lékařské vyšetření, i když předmět vyjde.",
+   "sk": "Striedajte 5 úderov do chrbta a 5 stlačení nadbruška. Keď dieťa stratí vedomie, položte ho na pevnú plochu, volajte 155 a začnite KPR dieťaťa 5 úvodnými vdychmi. Po stlačeniach nadbruška zabezpečte lekárske vyšetrenie, aj keď predmet vyjde."
+  }
+ ],
+ "nacvik": {
+  "otazka": {
+   "cs": "Dítě nemůže mluvit ani účinně kašlat. Co jako první?",
+   "sk": "Dieťa nemôže hovoriť ani účinne kašľať. Čo ako prvé?"
+  },
+  "odpovedi": [
+   {
+    "cs": "Volám o pomoc a 155, dítě předkloním a dám údery mezi lopatky.",
+    "sk": "Volám o pomoc a 155, dieťa predkloním a dám údery medzi lopatky."
+   },
+   {
+    "cs": "Dám mu napít.",
+    "sk": "Dám mu napiť."
+   },
+   {
+    "cs": "Sáhnu prsty naslepo do úst.",
+    "sk": "Siahnem prstami naslepo do úst."
+   }
+  ],
+  "spravna": 0,
+  "vysvetleni": {
+   "cs": "Nejdřív údery mezi lopatky, pak stlačení nadbřišku.",
+   "sk": "Najprv údery medzi lopatky, potom stlačenia nadbruška."
+  }
+ },
+ "zdroje": [
+  "https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf",
+  "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/"
+ ]
+}
 ];
+export const KATEGORIE = [
+ {id:"miminka",nazev:{cs:"Miminka (0–1 rok)",sk:"Bábätká (0–1 rok)"}},
+ {id:"deti",nazev:{cs:"Děti",sk:"Deti"}},
+ {id:"dospeli",nazev:{cs:"Dospělí",sk:"Dospelí"}},
+ {id:"seniori",nazev:{cs:"Senioři a pečující",sk:"Seniori a opatrovatelia"}}
+];
+const KATEGORIE_SITUACI={kpr:"dospeli",bezvedomi:"dospeli",infarkt:"dospeli",mrtvice:"dospeli",krvaceni:"dospeli",duseni:"dospeli",popaleni:"dospeli",pad:"seniori",alergie:"dospeli","prehra-ti":"dospeli","nizky-cukr":"dospeli"};
+for(const s of SITUACE) if(!s.kategorie) s.kategorie=KATEGORIE_SITUACI[s.id];
 export function najdiSituaci(id){ return SITUACE.find(s=>s.id===id) ?? null; }

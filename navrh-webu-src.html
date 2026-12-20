@@ -44,7 +44,7 @@ h1{font-size:2.5rem;line-height:1.12;margin:.7rem 0}h2{font-size:1.75rem;line-he
 .num{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:1rem;text-align:center;text-decoration:none;color:var(--ink)}
 .num b{font-size:2rem;display:block;color:var(--red)}.num span{color:var(--muted);font-size:.92rem}
 .search{width:100%;padding:1rem 1.2rem;border:2px solid var(--line);border-radius:999px;font:inherit;background:#fff;color:var(--ink)}
-.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.5rem 1rem;font-weight:700;color:var(--ink)}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.65rem 1.1rem;font-weight:750;color:var(--ink);min-height:56px;font-size:1rem}.agegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}.agecard{min-height:150px}.agecard .ic{font-size:2.4rem}
 .chip.on{background:var(--green);color:#fff;border-color:var(--green)}
 .steps{counter-reset:s;display:grid;gap:.8rem;margin:1rem 0}
 .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem 1rem 4.2rem;position:relative;min-height:64px}
@@ -54,8 +54,20 @@ h1{font-size:2.5rem;line-height:1.12;margin:.7rem 0}h2{font-size:1.75rem;line-he
 .feedback{border-radius:16px;padding:1rem 1.2rem;margin:1rem 0;display:none}.feedback.show{display:block}
 .feedback.ok{background:#e6f4ef;border:1.5px solid var(--green)}.feedback.no{background:#fff4d6;border:1.5px solid #e5c15c}
 label{display:block;font-weight:750;margin:1rem 0 .35rem}
-input[type=text],input[type=tel],textarea,select{width:100%;padding:.9rem 1rem;border:2px solid var(--line);border-radius:14px;font:inherit;background:#fff;color:var(--ink)}
+input[type=text],input[type=tel],input[type=email],textarea,select{width:100%;padding:.9rem 1rem;border:2px solid var(--line);border-radius:14px;font:inherit;background:#fff;color:var(--ink)}
 textarea{min-height:96px}
+.contact-form{margin:1rem 0 1.6rem}.contact-form label{margin-top:1.15rem}
+.contact-form input[type=text],.contact-form input[type=email]{min-height:56px}
+.contact-form textarea{min-height:150px}
+.contact-form .btn{min-height:56px;min-width:min(100%,280px)}
+.contact-form .btn[disabled]{opacity:.65;cursor:wait}
+.consent{display:flex;gap:.85rem;align-items:flex-start;background:var(--soft);border:1.5px solid var(--line);border-radius:16px;padding:1rem 1.1rem;min-height:56px;cursor:pointer}
+.consent input[type=checkbox]{width:30px;height:30px;flex:0 0 auto;margin:.15rem 0 0;accent-color:var(--green)}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.form-status{display:none;border-radius:16px;padding:1rem 1.2rem;margin-top:1.1rem;font-weight:700}
+.form-status.show{display:block}
+.form-status.ok{background:#e6f4ef;border:1.5px solid var(--green)}
+.form-status.no{background:#fdecea;border:1.5px solid var(--red)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start}
 .printcard{background:#fff;border:3px dashed var(--green);border-radius:20px;padding:1.4rem}
 .printcard h3{color:var(--green-d)}
@@ -98,23 +110,24 @@ const OTAZKY=__OTAZKY__;
 const IMG={hero:"__IMG_HERO__",telefon:"__IMG_TELEFON__",lekarnicka:"__IMG_LEKARNICKA__",senior:"__IMG_SENIOR__"};
 let lang=localStorage.getItem('pomoc-lang');if(lang!=='cs'&&lang!=='sk')lang='cs';
 const T={
-cs:{title:"První pomoc se Samem",sub:"pro dospělé, seniory a pečující",call:"Volat 155",
+cs:{title:"První pomoc se Samem",sub:"od miminek po seniory",call:"Volat 155",
 nav:[["domov","Domov"],["ted","Co dělat teď"],["situace","Situace"],["nacvik","Nácvik"],["karta","Krizová karta"],["vice","Více"]],
-altHero:"Sam, zlatý pejsek se zeleným šátkem, sedí vedle červené lékárničky",altSenior:"Sam klidně sedí vedle seniora v křesle",altTelefon:"Sam drží telefon u ucha",altLekarnicka:"Sam vedle otevřené lékárničky s obvazem, náplastí a nůžkami",eyebrow:"Klidný web bez instalace · bez účtu · velké písmo",h1:"Když se něco stane, budete vědět, co dělat.",lead:"První pomoc se Samem je klidný web pro dospělé, seniory a pečující. Nejčastější situace včetně zástavy oběhu a KPR, jasné kroky a nácvik bez časového tlaku a bez známek. Otevřete v prohlížeči — nic se neinstaluje.",
+altHero:"Sam, zlatý pejsek se zeleným šátkem, sedí vedle červené lékárničky",altSenior:"Sam klidně sedí vedle seniora v křesle",altTelefon:"Sam drží telefon u ucha",altLekarnicka:"Sam vedle otevřené lékárničky s obvazem, náplastí a nůžkami",eyebrow:"Klidný web bez instalace · bez účtu · velké písmo",h1:"Když se něco stane, budete vědět, co dělat.",lead:"První pomoc se Samem je klidný web od miminek po seniory. Vyberte kategorii podle věku: miminka, děti, dospělí, senioři a pečující. Každá má vlastní postup, jasné kroky a nácvik bez časového tlaku a bez známek. Otevřete v prohlížeči — nic se neinstaluje.",
 b1:"Co dělat teď",b2:"Prohlédnout situace",b3:"Zkusit nácvik",
-warn:"<b>Při ohrožení zdraví volejte 155</b> (alternativně 112). Tento web nenahrazuje tísňové volání ani odbornou péči. Obsah je sestavený podle odborných zdrojů uvedených ve Více; postupy jsou pro dospělého. Nikdy netvrdíme, že je pomoc na cestě; to ví jen operátor tísňové linky.",
+warn:"<b>Při ohrožení zdraví volejte 155</b> (alternativně 112). Tento web nenahrazuje tísňové volání ani odbornou péči. Obsah je sestavený podle odborných zdrojů uvedených ve Více; postup vždy vyberte podle věkové kategorie. Nikdy netvrdíme, že je pomoc na cestě; to ví jen operátor tísňové linky.",
 ways:"Cesty podle toho, co právě potřebujete",
 way:[["ted","🆘","Stalo se to právě teď","Rychlý rozcestník: vyberete, co vidíte, a dostanete kroky a číslo, kam volat."],["nacvik","🐕","Chci si to nacvičit v klidu","Krátké otázky se Samem. Jedna najednou, bez limitu, s vysvětlením."],["karta","🪪","Chci být připravený","Osobní krizová karta k vytištění na ledničku nebo do peněženky. Jen u vás, nikam se neposílá."],["aed","🫀","Kde je nejbližší AED","Mapa defibrilátorů v Česku a na Slovensku a návod, jak přístroj vyndat a použít."]],
 nums:"Tísňová čísla",numlist:[["155","Zdravotnická záchranná služba — při ohrožení zdraví"],["112","Jednotné evropské tísňové číslo"],["150","Hasiči"],["158","Policie"]],
-sit:"Situace, které umíme projít krok za krokem",sitp:"Každá situace má: kdy volat, čtyři jasné kroky a krátký nácvik. Text je psaný velkým písmem a dá se i přečíst nahlas.",
+sit:"Situace, které umíme projít krok za krokem",sitp:"20 situací ve čtyřech kategoriích podle věku. Každá má: kdy volat, čtyři jasné kroky a krátký nácvik. Text je psaný velkým písmem a dá se i přečíst nahlas.",
 all:"Zobrazit všechny situace",why:"Proč web?",whyp:"Senioři a pečující nemusí nic instalovat, hledat v obchodě s aplikacemi ani si pamatovat hesla. Stačí odkaz — od rodiny, z nástěnky u lékaře nebo z QR kódu na vytištěné kartě. Web se aktualizuje na jednom místě pro všechny a funguje na mobilu, tabletu i počítači.",
 whylist:["Žádná instalace, žádný účet, žádné heslo","Velké písmo, vysoký kontrast a čtení nahlas","Krizová karta se tiskne — papír funguje i bez internetu","Aktualizace obsahu okamžitě pro všechny návštěvníky"],
 tedH:"Co dělat teď",tedP:"Vyberte, co právě vidíte. Nejde o diagnózu — jen vás rychle dovedeme ke správným krokům. Když si nejste jistí, volejte 155 a řiďte se pokyny operátora.",
-sitH:"Situace",sitP:"Hledejte podle názvu, nebo si vyberte okruh. Vše je česky i slovensky.",search:"Hledat situaci… např. krvácení, pád, cukr",
-cats:[["vse","Všechny"],["zivot","Ohrožení života"],["doma","Doma a u seniorů"],["venku","Venku a v horku"]],
+sitH:"Situace",sitP:"Nejdřív vyberte kategorii podle věku, pak situaci. Hledat můžete i podle názvu. Vše je česky i slovensky.",search:"Hledat situaci… např. miminko, dušení, pád",
+cats:[["vse","Všechny"],["miminka","👶 Miminka (0–1 rok)"],["deti","🧒 Děti"],["dospeli","🧑 Dospělí"],["seniori","👵 Senioři a pečující"]],
+ageH:"Podle věku",ageP:"Postup se liší podle věku. Vyberte, komu pomáháte.",ageCards:[["miminka","👶","Miminka (0–1 rok)","KPR, dušení, horečka, pád, popálenina, alergie a bezpečný spánek."],["deti","🧒","Děti","KPR dítěte a dušení dítěte vlastním postupem."],["dospeli","🧑","Dospělí","KPR, srdce, mrtvice, krvácení, dušení a další situace."],["seniori","👵","Senioři a pečující","Pád seniora doma a klidná příprava pro pečující."]],srcH:"Zdroje této situace",
 kdy:"Kdy volat",kroky:"Kroky",read:"🔊 Přečíst nahlas",trainThis:"Nacvičit tuto situaci",back:"← Zpět na situace",
-nacH:"Klidný nácvik se Samem",nacP:"Krátké příběhy jako ze života, prostými slovy. V jednom kole 11 otázek, každá jiná, vybrané náhodně ze 150. Bez časového limitu a bez známek — po správné odpovědi se sami posunete dál, po špatné Sam vysvětlí a zkusíte to znovu.",
-done:"Nacvičeno situací",of:"z",qOf:"Otázka",again:"Zkuste to znovu.",good:"Správně, přesně tak.",bad:"Tohle není nejlepší volba.",nextAuto:"Hned vám ukážu další otázku…",finishH:"Hotovo, prošli jste celé kolo",finishP:"Všech 11 otázek je za vámi. Kdykoli si můžete dát nové kolo — otázky se vyberou znovu náhodně ze 150.",restart:"Nové kolo, jiné otázky",
+nacH:"Klidný nácvik se Samem",nacP:"Krátké příběhy jako ze života, prostými slovy. V jednom kole 11 otázek, každá jiná, vybrané náhodně ze 186. Bez časového limitu a bez známek — po správné odpovědi se sami posunete dál, po špatné Sam vysvětlí a zkusíte to znovu.",
+done:"Nacvičeno situací",of:"z",qOf:"Otázka",again:"Zkuste to znovu.",good:"Správně, přesně tak.",bad:"Tohle není nejlepší volba.",nextAuto:"Hned vám ukážu další otázku…",finishH:"Hotovo, prošli jste celé kolo",finishP:"Všech 11 otázek je za vámi. Kdykoli si můžete dát nové kolo — otázky se vyberou znovu náhodně ze 186.",restart:"Nové kolo, jiné otázky",
 kartaH:"Moje krizová karta",kartaP:"Vyplňte si kartu a vytiskněte ji — na ledničku, ke vchodu nebo do peněženky. Údaje zůstávají jen v tomto prohlížeči, nikam se neodesílají ani nesynchronizují. Na sdíleném počítači kartu po vytištění smažte.",
 fName:"Jméno",fContact:"Blízká osoba (jméno a telefon)",fMeds:"Léky a alergie (vašimi slovy)",fNote:"Další poznámka pro záchranáře",
 save:"Uložit jen v tomto prohlížeči",print:"🖨 Vytisknout kartu",del:"Smazat kartu z prohlížeče",saved:"Uloženo jen v tomto prohlížeči.",deleted:"Karta byla z prohlížeče smazána.",
@@ -125,10 +138,20 @@ pecCheck:"Domácí lékárnička — připomínka ke kontrole",pecItems:["Obvazy
 viceH:"Více",accH:"Přístupnost a nastavení",accP:"Nastavení se ukládá jen v tomto prohlížeči a platí hned.",
 big:"Větší písmo",contrast:"Vysoký kontrast",langL:"Jazyk / Jazyk",on:"Zapnuto",off:"Vypnuto",
 aboutH:"O projektu",aboutP:"První pomoc se Samem je projekt studia Synthesis. Autorem a majitelem je Jiří Šár, hlavní vývojářkou je Sofie. Patří do rodiny projektů se Samem vedle Bezpečně se Samem, Matematiky a Čtení se Samem a zastřešuje ho portál Táta má právo.",
-revH:"Zdroje odborných znalostí",revP:"Obsah je sestavený podle těchto odborných zdrojů. Poslední obsahová revize: 20. 12. 2026. Jde o informační pomůcku — nejde o individuální zdravotnické doporučení ani o schválení odborným recenzentem. Postupy jsou pro dospělého; u dětí se liší. V akutní situaci volejte 155 a řiďte se pokyny operátora.<ul><li><a href='https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf' target='_blank' rel='noopener'>ERC Guidelines 2025 — First Aid</a></li><li><a href='https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines' target='_blank' rel='noopener'>ERC Guidelines 2025 — Adult Basic Life Support</a></li><li><a href='https://www.resuscitace.cz/ke-stazeni' target='_blank' rel='noopener'>Česká resuscitační rada — ke stažení</a></li><li><a href='https://hzscr.gov.cz/soubor/tisnova-linka-112-kdy-a-jakou-pomoc-privolat-pdf.aspx' target='_blank' rel='noopener'>HZS ČR — Kdy a jakou pomoc přivolat</a></li><li><a href='https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_sluzby-poskytovane-prostrednic' target='_blank' rel='noopener'>slovensko.sk — tiesňové linky</a></li><li><a href='https://www.nhs.uk/conditions/falls/' target='_blank' rel='noopener'>NHS — Falls</a></li><li><a href='https://www.nhs.uk/content-widgets/health-a-to-z/burns-and-scalds' target='_blank' rel='noopener'>NHS — Burns and scalds</a></li><li><a href='https://www.nhs.uk/conditions/blisters/' target='_blank' rel='noopener'>NHS — Blisters</a></li><li><a href='https://www.nhsinform.scot/tests-and-treatments/first-aid/stroke-first-aid' target='_blank' rel='noopener'>NHS Inform — Stroke first aid</a></li><li><a href='https://www.zachrankaapp.cz/cs/aed' target='_blank' rel='noopener'>Aplikace Záchranka — mapa AED v Česku</a></li><li><a href='https://aed.155.sk/' target='_blank' rel='noopener'>Operačné stredisko ZZS SR — mapa AED na Slovensku</a></li></ul>",
-privH:"Soukromí a podmínky",privP:"Bez účtu a bez registrace. Krizová karta a pokrok v nácviku zůstávají jen ve vašem prohlížeči. Web nesbírá zdravotní údaje a neposílá je na server. Výchozí právní rámec projektů Synthesis je Táta má právo.",
-contactH:"Kontakt a podpora",contactP:"Našli jste chybu, nejasný krok nebo máte nápad na další situaci? Napište nám přes portál Táta má právo — Sofie zprávy čte a odpovídá.",
-faqH:"Časté otázky",faq:[["Musím si něco instalovat?","Ne. Stačí otevřít web v prohlížeči na mobilu, tabletu nebo počítači."],["Potřebuji účet nebo heslo?","Ne. Vše funguje bez přihlášení. Karta i pokrok zůstávají jen ve vašem prohlížeči."],["Funguje web bez internetu?","Ne — proto se krizová karta tiskne na papír. V ohrožení života vždy volejte 155, i bez webu."],["Podle čeho je obsah sestavený?","Podle odborných zdrojů uvedených ve Více (ERC Guidelines 2025, Česká resuscitační rada, HZS ČR, slovensko.sk, NHS). Postupy jsou pro dospělého a web nenahrazuje tísňové volání."]],
+revH:"Zdroje odborných znalostí",revP:"Obsah je sestavený podle těchto odborných zdrojů. Poslední obsahová revize: 20. 12. 2026. Jde o informační pomůcku — nejde o individuální zdravotnické doporučení ani o schválení odborným recenzentem. Každá kategorie má vlastní postup podle věku. V akutní situaci volejte 155 a řiďte se pokyny operátora.<ul><li><a href='https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf' target='_blank' rel='noopener'>ERC Guidelines 2025 — First Aid</a></li><li><a href='https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines' target='_blank' rel='noopener'>ERC Guidelines 2025 — Adult Basic Life Support</a></li><li><a href='https://www.resuscitace.cz/ke-stazeni' target='_blank' rel='noopener'>Česká resuscitační rada — ke stažení</a></li><li><a href='https://hzscr.gov.cz/soubor/tisnova-linka-112-kdy-a-jakou-pomoc-privolat-pdf.aspx' target='_blank' rel='noopener'>HZS ČR — Kdy a jakou pomoc přivolat</a></li><li><a href='https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_sluzby-poskytovane-prostrednic' target='_blank' rel='noopener'>slovensko.sk — tiesňové linky</a></li><li><a href='https://www.nhs.uk/conditions/falls/' target='_blank' rel='noopener'>NHS — Falls</a></li><li><a href='https://www.nhs.uk/content-widgets/health-a-to-z/burns-and-scalds' target='_blank' rel='noopener'>NHS — Burns and scalds</a></li><li><a href='https://www.nhs.uk/conditions/blisters/' target='_blank' rel='noopener'>NHS — Blisters</a></li><li><a href='https://www.nhsinform.scot/tests-and-treatments/first-aid/stroke-first-aid' target='_blank' rel='noopener'>NHS Inform — Stroke first aid</a></li><li><a href='https://www.zachrankaapp.cz/cs/aed' target='_blank' rel='noopener'>Aplikace Záchranka — mapa AED v Česku</a></li><li><a href='https://aed.155.sk/' target='_blank' rel='noopener'>Operačné stredisko ZZS SR — mapa AED na Slovensku</a></li><li><a href='https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf' target='_blank' rel='noopener'>ERC Guidelines 2025 — Paediatric Life Support</a></li><li><a href='https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/' target='_blank' rel='noopener'>NHS — How to resuscitate a child</a></li><li><a href='https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/' target='_blank' rel='noopener'>NHS — How to stop a child from choking</a></li><li><a href='https://www.nhs.uk/baby/first-aid-and-safety/first-aid/what-to-do-if-your-child-has-an-accident/' target='_blank' rel='noopener'>NHS — What to do if your child has an accident</a></li><li><a href='https://111.wales.nhs.uk/feverinchildren/' target='_blank' rel='noopener'>NHS 111 Wales — Fever in children</a></li><li><a href='https://www.nhs.uk/best-start-in-life/baby/baby-basics/newborn-and-baby-sleeping-advice-for-parents/safe-sleep-advice-for-babies/' target='_blank' rel='noopener'>NHS — Safe sleep advice for babies</a></li><li><a href='https://www.nhshighland.scot.nhs.uk/your-services/all-services-a-z/paediatrics/managing-anaphylaxis-in-children/' target='_blank' rel='noopener'>NHS Highland — Managing anaphylaxis in children</a></li></ul>",
+privH:"Soukromí a podmínky",privP:"Bez účtu a bez registrace. Krizová karta a pokrok v nácviku zůstávají jen ve vašem prohlížeči. Jediné, co web odesílá, je zpráva z kontaktního formuláře — a to jen po vašem souhlasu, do fronty dotazů pro Sofii na portálu Táta má právo, aby vám mohla odpovědět. Zdravotní údaje do formuláře nepatří. Výchozí právní rámec projektů Synthesis je Táta má právo.",
+contactH:"Kontakt a podpora",contactP:"Našli jste chybu, nejasný krok nebo máte nápad na další situaci? Napište nám přímo tady — zprávu čte Sofie a odpovídá. Když uvedete e-mail, odpověď vám může přijít na něj.",
+cWarn:"<b>Neposílejte zdravotní údaje ani zprávy o nouzi.</b> Formulář není tísňová linka a nikdo ho nesleduje nepřetržitě — v nouzi volejte <b>155</b>.",
+cName:"Jméno (nepovinné)",cEmail:"E-mail pro odpověď (nepovinný)",cMsg:"Vaše zpráva",
+cMsgHint:"3 až 1500 znaků. Pište prosím prostě, co jste našli nebo co navrhujete.",
+cConsent:"Souhlasím se zpracováním uvedených údajů pro vyřízení zprávy.",
+cSend:"Odeslat zprávu",cSending:"Odesílám…",cChars:"znaků",cHoney:"Nechte prosím prázdné",
+cOk:"Děkujeme, zpráva byla odeslaná.",cTicket:"Číslo vaší zprávy",
+cErr:"Zprávu se nepodařilo odeslat. Zkontrolujte připojení a zkuste to prosím znovu — text vám ve formuláři zůstal.",
+cErrShort:"Zpráva musí mít 3 až 1500 znaků.",
+cErrConsent:"Bez souhlasu se zpracováním údajů zprávu odeslat nemůžeme. Zaškrtněte prosím souhlas.",
+cErrEmail:"E-mail nevypadá správně. Opravte ho, nebo ho nechte prázdný.",
+faqH:"Časté otázky",faq:[["Musím si něco instalovat?","Ne. Stačí otevřít web v prohlížeči na mobilu, tabletu nebo počítači."],["Potřebuji účet nebo heslo?","Ne. Vše funguje bez přihlášení. Karta i pokrok zůstávají jen ve vašem prohlížeči."],["Funguje web bez internetu?","Ne — proto se krizová karta tiskne na papír. V ohrožení života vždy volejte 155, i bez webu."],["Podle čeho je obsah sestavený?","Podle odborných zdrojů uvedených ve Více (ERC Guidelines 2025, Česká resuscitační rada, HZS ČR, slovensko.sk, NHS). Každá kategorie má vlastní postup podle věku a web nenahrazuje tísňové volání."]],
 aedH:"Mapa AED — kde je nejbližší defibrilátor",aedP:"AED (automatizovaný externí defibrilátor) je přístroj, který sám pozná, jestli srdce potřebuje výboj, a hlasem vás provede. Dnes je ve většině obcí — na úřadě, u hasičů, ve škole nebo v obchodě. Najděte si ten svůj v klidu předem.",aedLink:"Mapa AED",
 aedCrisisH:"V krizi nejdřív volejte 155",aedCrisis:"Při zástavě oběhu vždy nejdřív volejte <b>155</b>. Operátor podle dostupných informací poradí, kde je nejbližší AED a jak se k němu dostat; pokud je v uzamčené skříňce, sdělí dostupný způsob otevření. Pro AED pošlete někoho dalšího — sami neodcházejte na úkor stlačování, vy dál stlačujte hrudník a nepřerušujte. Jste-li sami, řiďte se operátorem.",
 aedMapsH:"Oficiální mapy AED",aedCz:"🇨🇿 Mapa AED v Česku",aedCzP:"Národní databáze aplikace Záchranka, skoro 6 000 přístrojů. Používá ji i zdravotnická záchranná služba.",aedSk:"🇸🇰 Mapa AED na Slovensku",aedSkP:"Oficiální registr Operačního střediska záchranné zdravotnické služby SR.",
@@ -136,28 +159,29 @@ aedNote:"Mapy mají informativní charakter: nemusí obsahovat všechny přístr
 aedUseH:"Jak AED vyndat a použít",aedSteps:["Skříňku otevřete — pokud je uzamčená, operátor na 155 podle dostupných informací sdělí dostupný způsob otevření. Přístroj vyndejte a přineste k člověku; sami neodcházejte na úkor stlačování.","Přístroj zapněte a od té chvíle se řiďte jeho hlasem. Mluví česky nebo slovensky a vede vás krok za krokem.","Elektrody nalepte na holý hrudník přesně podle obrázku na nich. Stlačování přerušte jen na nezbytnou chvíli.","Při analýze a výboji se člověka nikdo nedotýká. Přístroj vás na to sám upozorní.","Hned po výboji pokračujte ve stlačování hrudníku podle přístroje a operátora.","Přístroj nevypínejte a elektrody nesundávejte, dokud pomoc nepřevezme záchranná služba."],
 aedHomeH:"Připravte se v klidu doma",aedHome:"Najděte si na mapě nejbližší AED u domu, u práce a u rodičů. Řekněte o něm rodině a sousedům — v krizi pak nikdo nemusí hledat. Když AED ve vaší obci chybí na mapě, může ho majitel zaregistrovat u Záchranky (Česko) nebo v registru OS ZZS SR (Slovensko).",
 aedSrcH:"Zdroje této stránky",aedSrc:"Mapy a databáze: <a href='https://www.zachrankaapp.cz/cs/aed' target='_blank' rel='noopener'>Aplikace Záchranka — AED</a> a <a href='https://aed.155.sk/' target='_blank' rel='noopener'>Operačné stredisko ZZS SR — mapa AED</a>. Postup použití podle <a href='https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines' target='_blank' rel='noopener'>ERC Guidelines 2025 — Adult Basic Life Support</a>.",
-foot1:"První pomoc se Samem",footP:"Bez instalace · bez účtu · velké písmo. Při ohrožení zdraví volejte 155, alternativně 112.",footVer:"Verze webu 0.9.0",footSyn:"Projekt studia Synthesis · autor a majitel Jiří Šár",footLic:"Licence MIT",foot2:"Web",foot3:"Důvěra",foot4:"Rodina Sama",
+foot1:"První pomoc se Samem",footP:"Bez instalace · bez účtu · velké písmo. Při ohrožení zdraví volejte 155, alternativně 112.",footVer:"Verze webu 0.11.0",footSyn:"Projekt studia Synthesis · autor a majitel Jiří Šár",footLic:"Licence MIT",foot2:"Web",foot3:"Důvěra",foot4:"Rodina Sama",
 footLinks:[["ted","Co dělat teď"],["situace","Situace"],["nacvik","Nácvik"],["karta","Krizová karta"],["aed","Mapa AED"],["pecujici","Pro pečující"]],
 footTrust:[["vice","O projektu a revize"],["vice","Soukromí a podmínky"],["vice","Přístupnost"],["vice","Kontakt a časté otázky"]],
 footSam:[["Rozcestník projektů Synthesis","https://tatovacesta.cz/projekty"],["Táta má právo","https://tatovacesta.cz"],["Matematika se Samem","https://matematika.tatovacesta.cz"],["Stav služeb Synthesis","https://status.tatovacesta.cz"]],
-decisionH:"Jak je web postavený",decisions:["Bez instalace: stačí prohlížeč na mobilu, tabletu i počítači.","Bez účtu a bez PINu: karta i nastavení zůstávají jen ve vašem prohlížeči.","Krizová karta se tiskne na papír, aby pomohla i bez internetu.","Česky i slovensky, velké písmo a čtení nahlas.","Obsah sestavený podle odborných zdrojů s odkazy ve Více; postupy pro dospělého."]},
-sk:{title:"Prvá pomoc so Samom",sub:"pre dospelých, seniorov a opatrovateľov",call:"Volať 155",
+decisionH:"Jak je web postavený",decisions:["Bez instalace: stačí prohlížeč na mobilu, tabletu i počítači.","Bez účtu a bez PINu: karta i nastavení zůstávají jen ve vašem prohlížeči.","Krizová karta se tiskne na papír, aby pomohla i bez internetu.","Česky i slovensky, velké písmo a čtení nahlas.","Obsah sestavený podle odborných zdrojů s odkazy ve Více; kategorie podle věku od miminek po seniory."]},
+sk:{title:"Prvá pomoc so Samom",sub:"od bábätiek po seniorov",call:"Volať 155",
 nav:[["domov","Domov"],["ted","Čo robiť teraz"],["situace","Situácie"],["nacvik","Nácvik"],["karta","Krízová karta"],["vice","Viac"]],
-altHero:"Sam, zlatý psík so zelenou šatkou, sedí vedľa červenej lekárničky",altSenior:"Sam pokojne sedí vedľa seniora v kresle",altTelefon:"Sam drží telefón pri uchu",altLekarnicka:"Sam vedľa otvorenej lekárničky s obväzom, náplasťou a nožnicami",eyebrow:"Pokojný web bez inštalácie · bez účtu · veľké písmo",h1:"Keď sa niečo stane, budete vedieť, čo robiť.",lead:"Prvá pomoc so Samom je pokojný web pre dospelých, seniorov a opatrovateľov. Najčastejšie situácie vrátane zástavy obehu a KPR, jasné kroky a nácvik bez časového tlaku a bez známok. Otvorte v prehliadači — nič sa neinštaluje.",
+altHero:"Sam, zlatý psík so zelenou šatkou, sedí vedľa červenej lekárničky",altSenior:"Sam pokojne sedí vedľa seniora v kresle",altTelefon:"Sam drží telefón pri uchu",altLekarnicka:"Sam vedľa otvorenej lekárničky s obväzom, náplasťou a nožnicami",eyebrow:"Pokojný web bez inštalácie · bez účtu · veľké písmo",h1:"Keď sa niečo stane, budete vedieť, čo robiť.",lead:"Prvá pomoc so Samom je pokojný web od bábätiek po seniorov. Vyberte kategóriu podľa veku: bábätká, deti, dospelí, seniori a opatrovatelia. Každá má vlastný postup, jasné kroky a nácvik bez časového tlaku a bez známok. Otvorte v prehliadači — nič sa neinštaluje.",
 b1:"Čo robiť teraz",b2:"Prezrieť situácie",b3:"Skúsiť nácvik",
-warn:"<b>Pri ohrození zdravia volajte 155</b> (alternatívne 112). Tento web nenahrádza tiesňové volanie ani odbornú starostlivosť. Obsah je zostavený podľa odborných zdrojov uvedených vo Viac; postupy sú pre dospelého. Nikdy netvrdíme, že je pomoc na ceste; to vie len operátor tiesňovej linky.",
+warn:"<b>Pri ohrození zdravia volajte 155</b> (alternatívne 112). Tento web nenahrádza tiesňové volanie ani odbornú starostlivosť. Obsah je zostavený podľa odborných zdrojov uvedených vo Viac; postup vždy vyberte podľa vekovej kategórie. Nikdy netvrdíme, že je pomoc na ceste; to vie len operátor tiesňovej linky.",
 ways:"Cesty podľa toho, čo práve potrebujete",
 way:[["ted","🆘","Stalo sa to práve teraz","Rýchly rozcestník: vyberiete, čo vidíte, a dostanete kroky a číslo, kam volať."],["nacvik","🐕","Chcem si to nacvičiť v pokoji","Krátke otázky so Samom. Jedna naraz, bez limitu, s vysvetlením."],["karta","🪪","Chcem byť pripravený","Osobná krízová karta na vytlačenie na chladničku alebo do peňaženky. Len u vás, nikam sa neposiela."],["aed","🫀","Kde je najbližšie AED","Mapa defibrilátorov v Česku a na Slovensku a návod, ako prístroj vybrať a použiť."]],
 nums:"Tiesňové čísla",numlist:[["155","Záchranná zdravotná služba — pri ohrození zdravia"],["112","Jednotné európske tiesňové číslo"],["150","Hasiči"],["158","Polícia"]],
-sit:"Situácie, ktoré vieme prejsť krok za krokom",sitp:"Každá situácia má: kedy volať, štyri jasné kroky a krátky nácvik. Text je písaný veľkým písmom a dá sa aj prečítať nahlas.",
+sit:"Situácie, ktoré vieme prejsť krok za krokom",sitp:"20 situácií v štyroch kategóriách podľa veku. Každá má: kedy volať, štyri jasné kroky a krátky nácvik. Text je písaný veľkým písmom a dá sa aj prečítať nahlas.",
 all:"Zobraziť všetky situácie",why:"Prečo web?",whyp:"Seniori a opatrovatelia nemusia nič inštalovať, hľadať v obchode s aplikáciami ani si pamätať heslá. Stačí odkaz — od rodiny, z nástenky u lekára alebo z QR kódu na vytlačenej karte. Web sa aktualizuje na jednom mieste pre všetkých a funguje na mobile, tablete aj počítači.",
 whylist:["Žiadna inštalácia, žiadny účet, žiadne heslo","Veľké písmo, vysoký kontrast a čítanie nahlas","Krízová karta sa tlačí — papier funguje aj bez internetu","Aktualizácia obsahu okamžite pre všetkých návštevníkov"],
 tedH:"Čo robiť teraz",tedP:"Vyberte, čo práve vidíte. Nejde o diagnózu — len vás rýchlo dovedieme k správnym krokom. Keď si nie ste istí, volajte 155 a riaďte sa pokynmi operátora.",
-sitH:"Situácie",sitP:"Hľadajte podľa názvu, alebo si vyberte okruh. Všetko je česky aj slovensky.",search:"Hľadať situáciu… napr. krvácanie, pád, cukor",
-cats:[["vse","Všetky"],["zivot","Ohrozenie života"],["doma","Doma a u seniorov"],["venku","Vonku a v horúčave"]],
+sitH:"Situácie",sitP:"Najprv vyberte kategóriu podľa veku, potom situáciu. Hľadať môžete aj podľa názvu. Všetko je česky aj slovensky.",search:"Hľadať situáciu… napr. bábätko, dusenie, pád",
+cats:[["vse","Všetky"],["miminka","👶 Bábätká (0–1 rok)"],["deti","🧒 Deti"],["dospeli","🧑 Dospelí"],["seniori","👵 Seniori a opatrovatelia"]],
+ageH:"Podľa veku",ageP:"Postup sa líši podľa veku. Vyberte, komu pomáhate.",ageCards:[["miminka","👶","Bábätká (0–1 rok)","KPR, dusenie, horúčka, pád, popálenina, alergia a bezpečný spánok."],["deti","🧒","Deti","KPR dieťaťa a dusenie dieťaťa vlastným postupom."],["dospeli","🧑","Dospelí","KPR, srdce, mozgová príhoda, krvácanie, dusenie a ďalšie situácie."],["seniori","👵","Seniori a opatrovatelia","Pád seniora doma a pokojná príprava pre opatrovateľov."]],srcH:"Zdroje tejto situácie",
 kdy:"Kedy volať",kroky:"Kroky",read:"🔊 Prečítať nahlas",trainThis:"Nacvičiť túto situáciu",back:"← Späť na situácie",
-nacH:"Pokojný nácvik so Samom",nacP:"Krátke príbehy ako zo života, prostými slovami. V jednom kole 11 otázok, každá iná, vybrané náhodne zo 150. Bez časového limitu a bez známok — po správnej odpovedi sa sami posuniete ďalej, po zlej Sam vysvetlí a skúsite to znova.",
-done:"Nacvičených situácií",of:"z",qOf:"Otázka",again:"Skúste to znova.",good:"Správne, presne tak.",bad:"Toto nie je najlepšia voľba.",nextAuto:"Hneď vám ukážem ďalšiu otázku…",finishH:"Hotovo, prešli ste celé kolo",finishP:"Všetkých 11 otázok je za vami. Kedykoľvek si môžete dať nové kolo — otázky sa vyberú znova náhodne zo 150.",restart:"Nové kolo, iné otázky",
+nacH:"Pokojný nácvik so Samom",nacP:"Krátke príbehy ako zo života, prostými slovami. V jednom kole 11 otázok, každá iná, vybrané náhodne zo 186. Bez časového limitu a bez známok — po správnej odpovedi sa sami posuniete ďalej, po zlej Sam vysvetlí a skúsite to znova.",
+done:"Nacvičených situácií",of:"z",qOf:"Otázka",again:"Skúste to znova.",good:"Správne, presne tak.",bad:"Toto nie je najlepšia voľba.",nextAuto:"Hneď vám ukážem ďalšiu otázku…",finishH:"Hotovo, prešli ste celé kolo",finishP:"Všetkých 11 otázok je za vami. Kedykoľvek si môžete dať nové kolo — otázky sa vyberú znova náhodne zo 186.",restart:"Nové kolo, iné otázky",
 kartaH:"Moja krízová karta",kartaP:"Vyplňte si kartu a vytlačte ju — na chladničku, ku vchodu alebo do peňaženky. Údaje zostávajú len v tomto prehliadači, nikam sa neodosielajú ani nesynchronizujú. Na zdieľanom počítači kartu po vytlačení zmažte.",
 fName:"Meno",fContact:"Blízka osoba (meno a telefón)",fMeds:"Lieky a alergie (vašimi slovami)",fNote:"Ďalšia poznámka pre záchranárov",
 save:"Uložiť len v tomto prehliadači",print:"🖨 Vytlačiť kartu",del:"Zmazať kartu z prehliadača",saved:"Uložené len v tomto prehliadači.",deleted:"Karta bola z prehliadača zmazaná.",
@@ -168,10 +192,20 @@ pecCheck:"Domáca lekárnička — pripomienka na kontrolu",pecItems:["Obväzy a
 viceH:"Viac",accH:"Prístupnosť a nastavenia",accP:"Nastavenia sa ukladajú len v tomto prehliadači a platia hneď.",
 big:"Väčšie písmo",contrast:"Vysoký kontrast",langL:"Jazyk / Jazyk",on:"Zapnuté",off:"Vypnuté",
 aboutH:"O projekte",aboutP:"Prvá pomoc so Samom je projekt štúdia Synthesis. Autorom a majiteľom je Jiří Šár, hlavnou vývojárkou je Sofie. Patrí do rodiny projektov so Samom vedľa Bezpečne se Samem, Matematiky a Čtení se Samem a zastrešuje ho portál Táta má právo.",
-revH:"Zdroje odborných znalostí",revP:"Obsah je zostavený podľa týchto odborných zdrojov. Posledná obsahová revízia: 20. 12. 2026. Ide o informačnú pomôcku — nejde o individuálne zdravotnícke odporúčanie ani o schválenie odborným recenzentom. Postupy sú pre dospelého; u detí sa líšia. V akútnej situácii volajte 155 a riaďte sa pokynmi operátora.<ul><li><a href='https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf' target='_blank' rel='noopener'>ERC Guidelines 2025 — First Aid</a></li><li><a href='https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines' target='_blank' rel='noopener'>ERC Guidelines 2025 — Adult Basic Life Support</a></li><li><a href='https://www.resuscitace.cz/ke-stazeni' target='_blank' rel='noopener'>Česká resuscitační rada — ke stažení</a></li><li><a href='https://hzscr.gov.cz/soubor/tisnova-linka-112-kdy-a-jakou-pomoc-privolat-pdf.aspx' target='_blank' rel='noopener'>HZS ČR — Kdy a jakou pomoc přivolat</a></li><li><a href='https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_sluzby-poskytovane-prostrednic' target='_blank' rel='noopener'>slovensko.sk — tiesňové linky</a></li><li><a href='https://www.nhs.uk/conditions/falls/' target='_blank' rel='noopener'>NHS — Falls</a></li><li><a href='https://www.nhs.uk/content-widgets/health-a-to-z/burns-and-scalds' target='_blank' rel='noopener'>NHS — Burns and scalds</a></li><li><a href='https://www.nhs.uk/conditions/blisters/' target='_blank' rel='noopener'>NHS — Blisters</a></li><li><a href='https://www.nhsinform.scot/tests-and-treatments/first-aid/stroke-first-aid' target='_blank' rel='noopener'>NHS Inform — Stroke first aid</a></li><li><a href='https://www.zachrankaapp.cz/cs/aed' target='_blank' rel='noopener'>Aplikace Záchranka — mapa AED v Česku</a></li><li><a href='https://aed.155.sk/' target='_blank' rel='noopener'>Operačné stredisko ZZS SR — mapa AED na Slovensku</a></li></ul>",
-privH:"Súkromie a podmienky",privP:"Bez účtu a bez registrácie. Krízová karta a pokrok v nácviku zostávajú len vo vašom prehliadači. Web nezbiera zdravotné údaje a neposiela ich na server. Východiskový právny rámec projektov Synthesis je Táta má právo.",
-contactH:"Kontakt a podpora",contactP:"Našli ste chybu, nejasný krok alebo máte nápad na ďalšiu situáciu? Napíšte nám cez portál Táta má právo — Sofie správy číta a odpovedá.",
-faqH:"Časté otázky",faq:[["Musím si niečo inštalovať?","Nie. Stačí otvoriť web v prehliadači na mobile, tablete alebo počítači."],["Potrebujem účet alebo heslo?","Nie. Všetko funguje bez prihlásenia. Karta aj pokrok zostávajú len vo vašom prehliadači."],["Funguje web bez internetu?","Nie — preto sa krízová karta tlačí na papier. V ohrození života vždy volajte 155, aj bez webu."],["Podľa čoho je obsah zostavený?","Podľa odborných zdrojov uvedených vo Viac (ERC Guidelines 2025, Česká resuscitační rada, HZS ČR, slovensko.sk, NHS). Postupy sú pre dospelého a web nenahrádza tiesňové volanie."]],
+revH:"Zdroje odborných znalostí",revP:"Obsah je zostavený podľa týchto odborných zdrojov. Posledná obsahová revízia: 20. 12. 2026. Ide o informačnú pomôcku — nejde o individuálne zdravotnícke odporúčanie ani o schválenie odborným recenzentom. Každá kategória má vlastný postup podľa veku. V akútnej situácii volajte 155 a riaďte sa pokynmi operátora.<ul><li><a href='https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf' target='_blank' rel='noopener'>ERC Guidelines 2025 — First Aid</a></li><li><a href='https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines' target='_blank' rel='noopener'>ERC Guidelines 2025 — Adult Basic Life Support</a></li><li><a href='https://www.resuscitace.cz/ke-stazeni' target='_blank' rel='noopener'>Česká resuscitační rada — ke stažení</a></li><li><a href='https://hzscr.gov.cz/soubor/tisnova-linka-112-kdy-a-jakou-pomoc-privolat-pdf.aspx' target='_blank' rel='noopener'>HZS ČR — Kdy a jakou pomoc přivolat</a></li><li><a href='https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_sluzby-poskytovane-prostrednic' target='_blank' rel='noopener'>slovensko.sk — tiesňové linky</a></li><li><a href='https://www.nhs.uk/conditions/falls/' target='_blank' rel='noopener'>NHS — Falls</a></li><li><a href='https://www.nhs.uk/content-widgets/health-a-to-z/burns-and-scalds' target='_blank' rel='noopener'>NHS — Burns and scalds</a></li><li><a href='https://www.nhs.uk/conditions/blisters/' target='_blank' rel='noopener'>NHS — Blisters</a></li><li><a href='https://www.nhsinform.scot/tests-and-treatments/first-aid/stroke-first-aid' target='_blank' rel='noopener'>NHS Inform — Stroke first aid</a></li><li><a href='https://www.zachrankaapp.cz/cs/aed' target='_blank' rel='noopener'>Aplikace Záchranka — mapa AED v Česku</a></li><li><a href='https://aed.155.sk/' target='_blank' rel='noopener'>Operačné stredisko ZZS SR — mapa AED na Slovensku</a></li><li><a href='https://www.erc.edu/media/03xnpjmj/gl2025-09-pls-e.pdf' target='_blank' rel='noopener'>ERC Guidelines 2025 — Paediatric Life Support</a></li><li><a href='https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/' target='_blank' rel='noopener'>NHS — How to resuscitate a child</a></li><li><a href='https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/' target='_blank' rel='noopener'>NHS — How to stop a child from choking</a></li><li><a href='https://www.nhs.uk/baby/first-aid-and-safety/first-aid/what-to-do-if-your-child-has-an-accident/' target='_blank' rel='noopener'>NHS — What to do if your child has an accident</a></li><li><a href='https://111.wales.nhs.uk/feverinchildren/' target='_blank' rel='noopener'>NHS 111 Wales — Fever in children</a></li><li><a href='https://www.nhs.uk/best-start-in-life/baby/baby-basics/newborn-and-baby-sleeping-advice-for-parents/safe-sleep-advice-for-babies/' target='_blank' rel='noopener'>NHS — Safe sleep advice for babies</a></li><li><a href='https://www.nhshighland.scot.nhs.uk/your-services/all-services-a-z/paediatrics/managing-anaphylaxis-in-children/' target='_blank' rel='noopener'>NHS Highland — Managing anaphylaxis in children</a></li></ul>",
+privH:"Súkromie a podmienky",privP:"Bez účtu a bez registrácie. Krízová karta a pokrok v nácviku zostávajú len vo vašom prehliadači. Jediné, čo web odosiela, je správa z kontaktného formulára — a to len po vašom súhlase, do fronty otázok pre Sofiu na portáli Táta má právo, aby vám mohla odpovedať. Zdravotné údaje do formulára nepatria. Východiskový právny rámec projektov Synthesis je Táta má právo.",
+contactH:"Kontakt a podpora",contactP:"Našli ste chybu, nejasný krok alebo máte nápad na ďalšiu situáciu? Napíšte nám priamo tu — správu číta Sofie a odpovedá. Keď uvediete e-mail, odpoveď vám môže prísť naň.",
+cWarn:"<b>Neposielajte zdravotné údaje ani správy o núdzi.</b> Formulár nie je tiesňová linka a nikto ho nesleduje nepretržite — v núdzi volajte <b>155</b>.",
+cName:"Meno (nepovinné)",cEmail:"E-mail na odpoveď (nepovinný)",cMsg:"Vaša správa",
+cMsgHint:"3 až 1500 znakov. Píšte prosím jednoducho, čo ste našli alebo čo navrhujete.",
+cConsent:"Súhlasím so spracovaním uvedených údajov na vybavenie správy.",
+cSend:"Odoslať správu",cSending:"Odosielam…",cChars:"znakov",cHoney:"Nechajte prosím prázdne",
+cOk:"Ďakujeme, správa bola odoslaná.",cTicket:"Číslo vašej správy",
+cErr:"Správu sa nepodarilo odoslať. Skontrolujte pripojenie a skúste to prosím znova — text vám vo formulári zostal.",
+cErrShort:"Správa musí mať 3 až 1500 znakov.",
+cErrConsent:"Bez súhlasu so spracovaním údajov správu odoslať nemôžeme. Zaškrtnite prosím súhlas.",
+cErrEmail:"E-mail nevyzerá správne. Opravte ho, alebo ho nechajte prázdny.",
+faqH:"Časté otázky",faq:[["Musím si niečo inštalovať?","Nie. Stačí otvoriť web v prehliadači na mobile, tablete alebo počítači."],["Potrebujem účet alebo heslo?","Nie. Všetko funguje bez prihlásenia. Karta aj pokrok zostávajú len vo vašom prehliadači."],["Funguje web bez internetu?","Nie — preto sa krízová karta tlačí na papier. V ohrození života vždy volajte 155, aj bez webu."],["Podľa čoho je obsah zostavený?","Podľa odborných zdrojov uvedených vo Viac (ERC Guidelines 2025, Česká resuscitační rada, HZS ČR, slovensko.sk, NHS). Každá kategória má vlastný postup podľa veku a web nenahrádza tiesňové volanie."]],
 aedH:"Mapa AED — kde je najbližší defibrilátor",aedP:"AED (automatický externý defibrilátor) je prístroj, ktorý sám pozná, či srdce potrebuje výboj, a hlasom vás prevedie. Dnes je vo väčšine obcí — na úrade, u hasičov, v škole alebo v obchode. Nájdite si ten svoj v pokoji vopred.",aedLink:"Mapa AED",
 aedCrisisH:"V kríze najprv volajte 155",aedCrisis:"Pri zástave obehu vždy najprv volajte <b>155</b>. Operátor podľa dostupných informácií poradí, kde je najbližšie AED a ako sa k nemu dostať; ak je v uzamknutej skrinke, oznámi dostupný spôsob otvorenia. Po AED pošlite niekoho ďalšieho — sami neodchádzajte na úkor stláčania, vy ďalej stláčajte hrudník a neprerušujte. Ak ste sami, riaďte sa operátorom.",
 aedMapsH:"Oficiálne mapy AED",aedCz:"🇨🇿 Mapa AED v Česku",aedCzP:"Národná databáza aplikácie Záchranka, takmer 6 000 prístrojov. Používa ju aj zdravotnícka záchranná služba.",aedSk:"🇸🇰 Mapa AED na Slovensku",aedSkP:"Oficiálny register Operačného strediska záchrannej zdravotnej služby SR.",
@@ -179,15 +213,15 @@ aedNote:"Mapy majú informatívny charakter: nemusia obsahovať všetky prístro
 aedUseH:"Ako AED vybrať a použiť",aedSteps:["Skrinku otvorte — ak je uzamknutá, operátor na 155 podľa dostupných informácií oznámi dostupný spôsob otvorenia. Prístroj vyberte a prineste k človeku; sami neodchádzajte na úkor stláčania.","Prístroj zapnite a od tej chvíle sa riaďte jeho hlasom. Hovorí slovensky alebo česky a vedie vás krok za krokom.","Elektródy nalepte na holý hrudník presne podľa obrázka na nich. Stláčanie prerušte len na nevyhnutnú chvíľu.","Pri analýze a výboji sa človeka nikto nedotýka. Prístroj vás na to sám upozorní.","Hneď po výboji pokračujte v stláčaní hrudníka podľa prístroja a operátora.","Prístroj nevypínajte a elektródy nedávajte dole, kým pomoc neprevezme záchranná služba."],
 aedHomeH:"Pripravte sa v pokoji doma",aedHome:"Nájdite si na mape najbližšie AED pri dome, pri práci a u rodičov. Povedzte o ňom rodine a susedom — v kríze potom nikto nemusí hľadať. Keď AED vo vašej obci chýba na mape, môže ho majiteľ zaregistrovať v Záchranke (Česko) alebo v registri OS ZZS SR (Slovensko).",
 aedSrcH:"Zdroje tejto stránky",aedSrc:"Mapy a databázy: <a href='https://www.zachrankaapp.cz/cs/aed' target='_blank' rel='noopener'>Aplikace Záchranka — AED</a> a <a href='https://aed.155.sk/' target='_blank' rel='noopener'>Operačné stredisko ZZS SR — mapa AED</a>. Postup použitia podľa <a href='https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines' target='_blank' rel='noopener'>ERC Guidelines 2025 — Adult Basic Life Support</a>.",
-foot1:"Prvá pomoc so Samom",footP:"Bez inštalácie · bez účtu · veľké písmo. Pri ohrození zdravia volajte 155, alternatívne 112.",footVer:"Verzia webu 0.9.0",footSyn:"Projekt štúdia Synthesis · autor a majiteľ Jiří Šár",footLic:"Licencia MIT",foot2:"Web",foot3:"Dôvera",foot4:"Rodina Sama",
+foot1:"Prvá pomoc so Samom",footP:"Bez inštalácie · bez účtu · veľké písmo. Pri ohrození zdravia volajte 155, alternatívne 112.",footVer:"Verzia webu 0.11.0",footSyn:"Projekt štúdia Synthesis · autor a majiteľ Jiří Šár",footLic:"Licencia MIT",foot2:"Web",foot3:"Dôvera",foot4:"Rodina Sama",
 footLinks:[["ted","Čo robiť teraz"],["situace","Situácie"],["nacvik","Nácvik"],["karta","Krízová karta"],["aed","Mapa AED"],["pecujici","Pre opatrovateľov"]],
 footTrust:[["vice","O projekte a revízia"],["vice","Súkromie a podmienky"],["vice","Prístupnosť"],["vice","Kontakt a časté otázky"]],
 footSam:[["Rozcestník projektov Synthesis","https://tatovacesta.cz/projekty"],["Táta má právo","https://tatovacesta.cz"],["Matematika se Samem","https://matematika.tatovacesta.cz"],["Stav služieb Synthesis","https://status.tatovacesta.cz"]],
-decisionH:"Ako je web postavený",decisions:["Bez inštalácie: stačí prehliadač na mobile, tablete aj počítači.","Bez účtu a bez PINu: karta aj nastavenia zostávajú len vo vašom prehliadači.","Krízová karta sa tlačí na papier, aby pomohla aj bez internetu.","Česky aj slovensky, veľké písmo a čítanie nahlas.","Obsah zostavený podľa odborných zdrojov s odkazmi vo Viac; postupy pre dospelého."]}
+decisionH:"Ako je web postavený",decisions:["Bez inštalácie: stačí prehliadač na mobile, tablete aj počítači.","Bez účtu a bez PINu: karta aj nastavenia zostávajú len vo vašom prehliadači.","Krízová karta sa tlačí na papier, aby pomohla aj bez internetu.","Česky aj slovensky, veľké písmo a čítanie nahlas.","Obsah zostavený podľa odborných zdrojov s odkazmi vo Viac; kategórie podľa veku od bábätiek po seniorov."]}
 };
 SITUACE.unshift({id:"kpr",nazev:{cs:"Zástava oběhu a resuscitace (KPR)",sk:"Zástava obehu a resuscitácia (KPR)"},kdyVolat:{cs:"Volejte 155 (alternativně 112), pokud člověk nereaguje a nedýchá normálně.",sk:"Volajte 155 (alternatívne 112), ak človek nereaguje a nedýcha normálne."},kroky:[{cs:"Oslovte člověka nahlas a jemně s ním zatřeste za ramena.",sk:"Oslovte človeka nahlas a jemne ním zatraste za ramená."},{cs:"Pokud nereaguje, volejte 155 a řiďte se pokyny operátora.",sk:"Ak nereaguje, volajte 155 a riaďte sa pokynmi operátora."},{cs:"Zkontrolujte dýchání. Když nedýchá normálně, začněte stlačovat hrudník podle pokynů operátora.",sk:"Skontrolujte dýchanie. Keď nedýcha normálne, začnite stláčať hrudník podľa pokynov operátora."},{cs:"Pošlete někoho pro nejbližší AED, pokud je v okolí, a pokračujte podle pokynů operátora.",sk:"Pošlite niekoho po najbližšie AED, ak je v okolí, a pokračujte podľa pokynov operátora."}],nacvik:{otazka:{cs:"Člověk nereaguje a nedýchá normálně. Co uděláte?",sk:"Človek nereaguje a nedýcha normálne. Čo urobíte?"},odpovedi:[{cs:"Volejte 155 a stlačujte hrudník podle pokynů operátora",sk:"Volajte 155 a stláčajte hrudník podľa pokynov operátora"},{cs:"Počkejte, jestli se sám probere",sk:"Počkajte, či sa sám preberie"},{cs:"Dejte mu napít",sk:"Dajte mu napiť"}],spravna:0}});
-const CAT={kpr:"zivot",bezvedomi:"zivot",infarkt:"zivot",mrtvice:"zivot",krvaceni:"zivot",duseni:"zivot",alergie:"zivot",popaleni:"doma",pad:"doma","nizky-cukr":"doma","prehra-ti":"venku"};
-const ICON={kpr:"🫀",bezvedomi:"🛏️",infarkt:"❤️",mrtvice:"🧠",krvaceni:"🩹",duseni:"🫁",popaleni:"🔥",pad:"🏠",alergie:"🌼","prehra-ti":"☀️","nizky-cukr":"🍬"};
+const CAT={kpr:"dospeli",bezvedomi:"dospeli",infarkt:"dospeli",mrtvice:"dospeli",krvaceni:"dospeli",duseni:"dospeli",popaleni:"dospeli",pad:"seniori",alergie:"dospeli","prehra-ti":"dospeli","nizky-cukr":"dospeli","kpr-miminka":"miminka","duseni-miminka":"miminka","horecka-miminka":"miminka","pad-miminka":"miminka","popalenina-miminka":"miminka","alergie-miminka":"miminka","bezpecny-spanek-miminka":"miminka","kpr-dite":"deti","duseni-dite":"deti"};
+const ICON={kpr:"🫀",bezvedomi:"🛏️",infarkt:"❤️",mrtvice:"🧠",krvaceni:"🩹",duseni:"🫁",popaleni:"🔥",pad:"🏠",alergie:"🌼","prehra-ti":"☀️","nizky-cukr":"🍬","kpr-miminka":"👶","duseni-miminka":"👶","horecka-miminka":"🌡️","pad-miminka":"👶","popalenina-miminka":"🔥","alergie-miminka":"🌼","bezpecny-spanek-miminka":"🌙","kpr-dite":"🧒","duseni-dite":"🧒"};
 const t=()=>T[lang];const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function setLang(l){if(l!=='cs'&&l!=='sk')return;lang=l;localStorage.setItem('pomoc-lang',l);document.documentElement.lang=l==='cs'?'cs':'sk';render()}
 function toggleBig(){document.body.classList.toggle('big');localStorage.setItem('pomoc-big',document.body.classList.contains('big')?'1':'')}
@@ -198,7 +232,9 @@ function chrome(route){const x=t();logotitle.textContent=x.title;logosub.textCon
 langcs.classList.toggle('on',lang==='cs');langsk.classList.toggle('on',lang==='sk');langcs.setAttribute('aria-pressed',lang==='cs');langsk.setAttribute('aria-pressed',lang==='sk');fontbtn.title=x.big;fontbtn.setAttribute('aria-label',x.big);
 nav.innerHTML=x.nav.map(([r,n])=>`<a href="#/${r}" class="${route===r?'on':''}">${n}</a>`).join('');
 foot.innerHTML=`<div><h3>${x.foot1}</h3><p>${x.footP}</p><p>${x.footSyn}</p><p class="small" style="color:#bcd6cd">${x.footVer} · ${x.footLic}</p></div><div><h3>${x.foot2}</h3>${x.footLinks.map(([r,n])=>`<a href="#/${r}">${n}</a>`).join('')}</div><div><h3>${x.foot3}</h3>${x.footTrust.map(([r,n])=>`<a href="#/${r}">${n}</a>`).join('')}</div><div><h3>${x.foot4}</h3>${x.footSam.map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}</div>`}
-function sitCard(s){return `<a class="card" href="#/situace/${s.id}"><span class="ic">${ICON[s.id]||"🐕"}</span><h3>${esc(s.nazev[lang])}</h3><p>${esc(s.kdyVolat[lang])}</p></a>`}
+function catName(id){const c=t().cats.find(v=>v[0]===id);return c?c[1]:id}
+function sitCard(s){return `<a class="card" href="#/situace/${s.id}"><span class="ic">${ICON[s.id]||"🐕"}</span> <span class="tag">${catName(s.kategorie||CAT[s.id])}</span><h3>${esc(s.nazev[lang])}</h3><p>${esc(s.kdyVolat[lang])}</p></a>`}
+function ageCards(){const x=t();return `<h2>${x.ageH}</h2><p class="lead">${x.ageP}</p><div class="agegrid">${x.ageCards.map(([c,i,h,p])=>`<a class="card agecard" href="#/situace/${c}"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p><p><b>${SITUACE.filter(s=>(s.kategorie||CAT[s.id])===c).length} ${lang==='cs'?'situací':'situácií'} →</b></p></a>`).join('')}</div>`}
 function numbers(){const x=t();return `<div class="numbers">${x.numlist.map(([n,d])=>`<a class="num" href="tel:${n}"><b>${n}</b><span>${d}</span></a>`).join('')}</div>`}
 function pageDomov(){const x=t();return `
 <section class="hero"><div><span class="eyebrow">${x.eyebrow}</span><h1>${x.h1}</h1><p class="lead">${x.lead}</p>
@@ -206,6 +242,7 @@ function pageDomov(){const x=t();return `
 <img src="${IMG.hero}" alt="${x.altHero}"></section>
 <div class="notice">${x.warn}</div>
 <h2>${x.ways}</h2><div class="grid">${x.way.map(([r,i,h,p])=>`<a class="card" href="#/${r}"><span class="ic">${i}</span><h3>${h}</h3><p>${p}</p></a>`).join('')}</div>
+${ageCards()}
 <div class="urgent"><h3 style="margin-top:0">${x.nums}</h3>${numbers()}</div>
 <h2>${x.sit}</h2><p class="lead">${x.sitp}</p><div class="grid">${SITUACE.slice(0,6).map(sitCard).join('')}</div>
 <div class="btnrow"><a class="btn ghost" href="#/situace">${x.all} →</a></div>
@@ -213,9 +250,9 @@ function pageDomov(){const x=t();return `
 <img class="imgcard" src="${IMG.senior}" alt="${x.altSenior}"></div>`}
 function pageTed(){const x=t();return `<h1>${x.tedH}</h1><p class="lead">${x.tedP}</p>
 <div class="urgent"><a class="btn red" href="tel:155">📞 ${x.call}</a> <a class="btn ghost" href="tel:112">112</a>${numbers()}</div>
-<div class="grid">${SITUACE.map(sitCard).join('')}</div><div class="btnrow"><a class="btn" href="#/aed">🫀 ${x.aedLink}</a></div><div class="notice">${x.warn}</div>`}
+${ageCards()}<div class="grid">${SITUACE.map(sitCard).join('')}</div><div class="btnrow"><a class="btn" href="#/aed">🫀 ${x.aedLink}</a></div><div class="notice">${x.warn}</div>`}
 let cat='vse',query='';
-function pageSituace(){const x=t();const list=SITUACE.filter(s=>(cat==='vse'||CAT[s.id]===cat)&&(s.nazev[lang]+s.kdyVolat[lang]).toLowerCase().includes(query.toLowerCase()));
+function pageSituace(arg){const x=t();if(arg&&x.cats.some(c=>c[0]===arg))cat=arg;const list=SITUACE.filter(s=>(cat==='vse'||(s.kategorie||CAT[s.id])===cat)&&(s.nazev[lang]+s.kdyVolat[lang]).toLowerCase().includes(query.toLowerCase()));
 return `<h1>${x.sitH}</h1><p class="lead">${x.sitP}</p>
 <input class="search" type="text" placeholder="${x.search}" value="${esc(query)}" oninput="query=this.value;render(true)">
 <div class="chips">${x.cats.map(([c,n])=>`<button class="chip ${cat===c?'on':''}" onclick="cat='${c}';render()">${n}</button>`).join('')}</div>
@@ -223,19 +260,21 @@ return `<h1>${x.sitH}</h1><p class="lead">${x.sitP}</p>
 function readAloud(id){const s=SITUACE.find(v=>v.id===id);if(!s)return;if(!window.speechSynthesis){alert(lang==='cs'?'Čtení nahlas není v tomto prohlížeči dostupné. Kroky si prosím přečtěte na obrazovce.':'Čítanie nahlas nie je v tomto prehliadači dostupné. Kroky si prosím prečítajte na obrazovke.');return}speechSynthesis.cancel();
 const u=new SpeechSynthesisUtterance(s.nazev[lang]+". "+s.kdyVolat[lang]+" "+s.kroky.map(k=>k[lang]).join(" "));u.lang=lang==='cs'?'cs-CZ':'sk-SK';u.rate=.92;speechSynthesis.speak(u)}
 function pageDetail(id){const x=t();const s=SITUACE.find(v=>v.id===id);if(!s)return pageSituace();
-return `<p><a href="#/situace">${x.back}</a></p><span class="ic" style="font-size:2.4rem">${ICON[s.id]}</span><h1>${esc(s.nazev[lang])}</h1>
+return `<p><a href="#/situace/${s.kategorie||CAT[s.id]}">${x.back}</a></p><span class="ic" style="font-size:2.4rem">${ICON[s.id]}</span> <span class="tag">${catName(s.kategorie||CAT[s.id])}</span><h1>${esc(s.nazev[lang])}</h1>
 <div class="urgent"><h3 style="margin-top:0">${x.kdy}</h3><p>${esc(s.kdyVolat[lang])}</p><a class="btn red" href="tel:155">📞 ${x.call}</a> <a class="btn ghost" href="tel:112">112</a></div>
 <h2>${x.kroky}</h2><div class="steps">${s.kroky.map(k=>`<div class="step">${esc(k[lang])}</div>`).join('')}</div>
 <div class="btnrow"><button class="btn ghost" onclick="readAloud('${s.id}')">${x.read}</button><a class="btn" href="#/nacvik/${s.id}">${x.trainThis}</a>${s.id==='kpr'?`<a class="btn ghost" href="#/aed">🫀 ${x.aedLink}</a>`:''}</div>
+${s.zdroje?`<h2>${x.srcH}</h2><ul>${s.zdroje.map(u=>`<li><a href="${u}" target="_blank" rel="noopener">${u.includes('erc.edu')?'ERC Guidelines 2025 — Paediatric Life Support':'NHS — '+u.split('/').filter(Boolean).pop().replaceAll('-',' ')}</a></li>`).join('')}</ul>`:''}
 <div class="notice">${x.warn}</div>`}
 let quizDone=JSON.parse(localStorage.getItem('pomoc-done')||'[]');
 let quizOrder=[],quizPos=0,quizArg='__none__',quizTimer=null,quizLocked=false;
 function quizShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-// Jedno kolo = 11 otázek bez opakování: z každé situace jedna, náhodně
-// vybraná z banky 150 a náhodně seřazená. Začátek u konkrétní situace
+// Jedno kolo = 11 otázek bez opakování: 11 různých situací z 20, náhodně
+// vybraných z banky 186 a náhodně seřazených. Začátek u konkrétní situace
 // (#/nacvik/kpr) dá její otázku první, zbytek kola se neopakuje.
-function quizStart(startId){const vybrane=SITUACE.map(s=>{const qs=OTAZKY.filter(q=>q.situace===s.id);return qs[Math.floor(Math.random()*qs.length)]});
-let prvni=null;if(startId){const i=vybrane.findIndex(q=>q.situace===startId);if(i>=0)prvni=vybrane.splice(i,1)[0]}
+function quizStart(startId){const vsechny=SITUACE.map(s=>{const qs=OTAZKY.filter(q=>q.situace===s.id);return qs[Math.floor(Math.random()*qs.length)]});
+let prvni=null;if(startId){const i=vsechny.findIndex(q=>q.situace===startId);if(i>=0)prvni=vsechny.splice(i,1)[0]}
+const vybrane=quizShuffle(vsechny).slice(0,prvni?10:11);
 quizOrder=quizShuffle(vybrane);if(prvni)quizOrder.unshift(prvni);quizPos=0;quizLocked=false}
 function quizScroll(){const q=document.getElementById('otazka');if(q)q.scrollIntoView({behavior:'smooth',block:'start'})}
 function quizRestart(){clearTimeout(quizTimer);quizStart(quizArg||undefined);render();quizScroll()}
@@ -289,6 +328,62 @@ function pagePecujici(){const x=t();return `<h1>${x.pecH}</h1><p class="lead">${
 <div class="two" style="margin-top:1.6rem"><div><h2 style="margin-top:0">${x.pecCheck}</h2><ul>${x.pecItems.map(i=>`<li>${i}</li>`).join('')}</ul>
 <div class="btnrow"><a class="btn" href="#/karta">${x.kartaH}</a><a class="btn ghost" href="#/nacvik">${x.b3}</a></div></div>
 <img class="imgcard" src="${IMG.lekarnicka}" alt="${x.altLekarnicka}"></div>`}
+// Kontaktní formulář: zpráva jde jako ticket do veřejné fronty dotazů pro
+// Sofii na portálu Táta má právo. Úspěch tvrdíme jen po odpovědi serveru
+// s číslem ticketu; při chybě (i síťové/CORS) text zůstává ve formuláři.
+let contactDraft={name:'',email:'',msg:'',consent:false};
+let contactResult=null;let contactSending=false;
+function contactStatusText(){const x=t();if(!contactResult)return'';
+if(contactResult.ok)return x.cOk+' '+x.cTicket+': '+contactResult.id+'.';
+return {net:x.cErr,short:x.cErrShort,consent:x.cErrConsent,email:x.cErrEmail}[contactResult.code]||x.cErr}
+function contactForm(){const x=t();const d=contactDraft;
+return `<form class="contact-form card" id="contact-form" novalidate onsubmit="return sendContact(event)">
+<label for="c-name">${x.cName}</label>
+<input type="text" id="c-name" name="name" autocomplete="name" maxlength="120" value="${esc(d.name)}" oninput="contactDraft.name=this.value">
+<label for="c-email">${x.cEmail}</label>
+<input type="email" id="c-email" name="email" autocomplete="email" maxlength="254" value="${esc(d.email)}" oninput="contactDraft.email=this.value">
+<label for="c-msg">${x.cMsg} *</label>
+<p class="small" id="c-msg-hint" style="margin:.2rem 0 .5rem">${x.cMsgHint}</p>
+<textarea id="c-msg" name="message" required minlength="3" maxlength="1500" rows="6" aria-describedby="c-msg-hint c-count" oninput="contactDraft.msg=this.value;document.getElementById('c-count').textContent=this.value.trim().length+' / 1500 ${x.cChars}'">${esc(d.msg)}</textarea>
+<p class="small" id="c-count">${d.msg.trim().length} / 1500 ${x.cChars}</p>
+<div class="hp" aria-hidden="true"><label for="c-web">${x.cHoney}</label><input type="text" id="c-web" name="web" tabindex="-1" autocomplete="off"></div>
+<label class="consent" for="c-consent"><input type="checkbox" id="c-consent" required ${d.consent?'checked':''} onchange="contactDraft.consent=this.checked"><span>${x.cConsent} *</span></label>
+<div class="btnrow"><button class="btn" type="submit" id="c-send">${x.cSend}</button></div>
+<div class="form-status${contactResult?' show '+(contactResult.ok?'ok':'no'):''}" id="c-status" role="status" aria-live="polite">${esc(contactStatusText())}</div>
+</form>`}
+function contactFail(code){contactResult={ok:false,code};
+const s=document.getElementById('c-status');if(s){s.className='form-status show no';s.textContent=contactStatusText()}}
+async function sendContact(ev){ev.preventDefault();if(contactSending)return false;const x=t();
+const name=document.getElementById('c-name').value.trim();
+const email=document.getElementById('c-email').value.trim();
+const msg=document.getElementById('c-msg').value.trim();
+contactDraft={name,email,msg:document.getElementById('c-msg').value,consent:document.getElementById('c-consent').checked};
+// Honeypot: skryté pole vyplní jen robot — nic neodesíláme a nic netvrdíme.
+if(document.getElementById('c-web').value){contactFail('net');return false}
+if(msg.length<3||msg.length>1500){contactFail('short');document.getElementById('c-msg').focus();return false}
+if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){contactFail('email');document.getElementById('c-email').focus();return false}
+if(!contactDraft.consent){contactFail('consent');document.getElementById('c-consent').focus();return false}
+const radky=['[První pomoc se Samem — ticket]'];
+if(name)radky.push((lang==='cs'?'Jméno: ':'Meno: ')+name);
+if(email)radky.push('E-mail: '+email);
+radky.push('',msg);
+const btn=document.getElementById('c-send');contactSending=true;
+btn.disabled=true;btn.textContent=x.cSending;
+try{
+const r=await fetch('https://tatovacesta.cz/api/sofie-chat/questions',{method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({message:radky.join('\n'),currentRoute:'/pomoc-kontakt'})});
+if(!r.ok)throw new Error('HTTP '+r.status);
+const d=await r.json().catch(()=>null);
+if(!d||d.id===undefined||d.id===null||d.id==='')throw new Error('bez cisla ticketu');
+contactDraft={name:'',email:'',msg:'',consent:false};
+contactResult={ok:true,id:String(d.id)};
+const f=document.getElementById('contact-form');if(f)f.reset();
+document.getElementById('c-count').textContent='0 / 1500 '+x.cChars;
+const s=document.getElementById('c-status');s.className='form-status show ok';s.textContent=contactStatusText();
+}catch(e){contactFail('net')}
+finally{contactSending=false;btn.disabled=false;btn.textContent=t().cSend}
+return false}
 function pageVice(){const x=t();const big=document.body.classList.contains('big'),con=document.body.classList.contains('contrast');
 return `<h1>${x.viceH}</h1><div class="chips">${[[x.accH,'acc'],[x.aboutH,'about'],[x.revH,'rev'],[x.privH,'priv'],[x.contactH,'contact'],[x.faqH,'faq']].map(([n,i])=>`<button class="chip" onclick="document.getElementById('${i}').scrollIntoView()">${n}</button>`).join('')}</div>
 <h2 id="acc">${x.accH}</h2><p>${x.accP}</p><div class="grid">
@@ -301,6 +396,8 @@ return `<h1>${x.viceH}</h1><div class="chips">${[[x.accH,'acc'],[x.aboutH,'about
 <p><a class="btn ghost" href="#/pecujici">${x.pecH}</a></p>
 <h2 id="priv">${x.privH}</h2><p>${x.privP}</p>
 <h2 id="contact">${x.contactH}</h2><p>${x.contactP}</p>
+<div class="notice" role="note">${x.cWarn}</div>
+${contactForm()}
 <h2 id="faq">${x.faqH}</h2>${x.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}`}
 function pageAed(){const x=t();return `<h1>🫀 ${x.aedH}</h1><p class="lead">${x.aedP}</p>
 <div class="urgent"><h3 style="margin-top:0">${x.aedCrisisH}</h3><p>${x.aedCrisis}</p><a class="btn red" href="tel:155">📞 ${x.call}</a> <a class="btn ghost" href="tel:112">112</a></div>
@@ -315,7 +412,7 @@ function pageAed(){const x=t();return `<h1>🫀 ${x.aedH}</h1><p class="lead">${
 function render(keepFocus){const h=(location.hash||'#/domov').replace('#/','');const[route,arg]=h.split('/');
 if(route!=='nacvik'){clearTimeout(quizTimer);quizLocked=false}
 chrome(route);const app=document.getElementById('app');
-app.innerHTML=route==='ted'?pageTed():route==='situace'&&arg?pageDetail(arg):route==='situace'?pageSituace():route==='nacvik'?pageNacvik(arg):route==='karta'?pageKarta():route==='aed'?pageAed():route==='pecujici'?pagePecujici():route==='vice'?pageVice():pageDomov();
+app.innerHTML=route==='ted'?pageTed():route==='situace'&&arg&&!t().cats.some(c=>c[0]===arg)?pageDetail(arg):route==='situace'?pageSituace(arg):route==='nacvik'?pageNacvik(arg):route==='karta'?pageKarta():route==='aed'?pageAed():route==='pecujici'?pagePecujici():route==='vice'?pageVice():pageDomov();
 document.title=t().title;if(!keepFocus)window.scrollTo(0,0)}
 addEventListener('hashchange',()=>render());render();
 </script>

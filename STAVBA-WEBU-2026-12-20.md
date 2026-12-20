@@ -238,3 +238,100 @@ web090-mobil-nacvik-sk.png prohlédnuté vlastníma očima.
 Balíček pomoc-web-0.9.0.tar.gz SHA-256
 2b66d25a6224e5a8672734fd01602d30b9e73c4f4b93b940c3bddf4e1ab38df6.
 Nenasazeno — nasazení dělá Sofie přes Cockpit.
+
+## Verze 0.10.0 — Kontaktní formulář (20. 12. 2026 večer, jen lokálně)
+
+Kontaktní formulář CZ+SK ve Více, sekce Kontakt a podpora (`#/vice`,
+kotva `contact`): jméno nepovinné, e-mail nepovinný pro odpověď, zpráva
+povinná 3–1500 znaků s počítadlem, povinný checkbox souhlasu se
+zpracováním, skryté honeypot pole proti spamu (mimo obrazovku, mimo tab
+pořadí, `aria-hidden`). Nad formulářem upozornění CZ+SK: neposílat
+zdravotní údaje ani zprávy o nouzi, formulář není tísňová linka, v nouzi
+volat 155. Labely pro čtečky (`for`/`id`, `aria-describedby`,
+`role="status"`), klidný design webu, vstupy i tlačítko min. 56 px
+(v prohlížeči naměřeno tlačítko 60,6 px, vstup 62,2 px).
+
+Cesta zprávy: ticket do existující veřejné fronty dotazů pro Sofii na
+portálu Táta má právo, `POST https://tatovacesta.cz/api/sofie-chat/questions`,
+JSON `{message, currentRoute}` s `currentRoute: /pomoc-kontakt`. Zpráva se
+skládá jako ticket: první řádek `[První pomoc se Samem — ticket]`, pak
+jméno/e-mail pokud vyplněné, prázdný řádek a text. Potvrzení s číslem
+ticketu (`id` z odpovědi 202) se ukáže jen po odpovědi serveru a formulář
+se vyčistí; při chybě sítě (vč. chybějícího CORS), chybě serveru i
+odpovědi bez `id` se pravdivě ukáže chyba CZ/SK, text ve formuláři
+zůstane a odeslání se nikdy netvrdí. Validace před odesláním: délka
+zprávy, formát e-mailu, souhlas, honeypot — bez splnění se nic neposílá.
+Rozpracovaný text přežije přepnutí CZ/SK. Soukromí ve Více aktualizované:
+formulář je jediné síťové volání webu a odesílá jen po souhlasu; karta
+i pokrok dál jen v prohlížeči. CORS pro origin pomoc.tatovacesta.cz
+připravuje Sofie zvlášť na Tátovi — do nasazení formulář živě chybu
+ukáže pravdivě.
+
+Verze 0.10.0 sjednocená (web CZ+SK patička, obsah, stav, package,
+Control registrace vč. poznámky o formuláři, README). Web přesestavený
+(`node nastroje/sestav-web.mjs`, 239 389 B). Testy 44/44 PASS (8 nových
+v `testy/kontaktni-formular.test.mjs`: formulář CZ+SK, pole/labely/
+souhlas/honeypot, jediný fetch na endpoint, funkčně úspěch s číslem
+ticketu a vyčištěním, chyba sítě CZ+SK se zachovaným textem, chyba
+serveru/odpověď bez id, validace vč. honeypotu — vše se stubovaným
+fetch, nic skutečně odeslané). V headless prohlížeči (mobil 390×844)
+ověřený celý tok se stubovaným fetch: úspěch 202 → potvrzení
+„Číslo vaší zprávy: 123“ a vyčištěný formulář, chyba sítě → pravdivá
+chyba a text zůstal, přepnutí na SK přeneslo draft i chybu slovensky,
+žádné JS chyby, scrollWidth = šířka viewportu. Při kontrole nalezená a
+opravená chyba počítadla znaků (neuzavřený řetězec v inline handleru),
+hlídá ji regresní test. Screenshoty
+`screenshoty/web100-mobil-kontakt-{cz,sk}.png` a `-2.png` (souhlas,
+tlačítko, chybová hláška) prohlédnuté vlastníma očima: velké písmo,
+žádný ořez ani přetečení, honeypot neviditelný.
+Balíček pomoc-web-0.10.0.tar.gz SHA-256
+a7f8232ef30bddb27ef35fd5ff38c50ecabc45400ef20f072f71637af3a63be7
+(web/index.html SHA-256
+1950d72ef80300080755894d123e295561b3bf7b339730e330ffb79f0330c15b).
+Nenasazeno — nasazení a CORS dělá Sofie zvlášť; živě dál 0.9.0.
+
+## Verze 0.11.0 — Kategorie a miminka (20. 12. 2026 večer, jen lokálně)
+
+Jiří schválil 20. 12. 2026 18:50 stavbu podle
+`DOPORUCENI-OBSAHU-ZDROJE-2026-12-20.md`. Kategorie podle věku
+Miminka (0–1 rok) / Děti / Dospělí / Senioři a pečující na Domově,
+v Co dělat teď i v Situacích jako filtr s velkými tlačítky CZ+SK;
+odkaz `#/situace/miminka` apod. otevře rovnou kategorii. Celkem
+20 situací: 7 miminek, 2 dětí, 10 dospělých, pád seniora.
+
+Nové situace miminek: KPR miminka (5 úvodních vdechů ústa+nos,
+stlačování dvěma palci kolem hrudníku asi 4 cm, 100–120/min,
+30:2, vycvičený 15:2, AED co nejdřív), dušení miminka (5 úderů
+do zad + 5 stlačení hrudníku, nikdy nadbřišek), horečka (do
+3 měsíců 38 °C hned lékař, 3–6 měsíců 39 °C), pád a úder do
+hlavy, popálenina (chladit 20 minut, miminko neprochladit),
+těžká alergie (adrenalinové pero bez odkladu, druhá dávka po
+5 minutách), bezpečný spánek (na záda, prázdná postýlka, prvních
+6 měsíců stejná místnost, nikdy pohovka). Děti: KPR dítěte
+(5 vdechů, asi 5 cm) a dušení dítěte (údery do zad + stlačení
+nadbřišku). Každá situace vlastní postup CZ+SK a zdroje na
+stránce situace; globálně přidané ERC Guidelines 2025
+Paediatric Life Support a NHS stránky (resuscitace dítěte,
+dušení, úrazy, horečka, bezpečný spánek, anafylaxe dětí),
+celkem 18 zdrojů. Kontaktní formulář 0.10.0 zachovaný.
+
+Nácvik: banka rozšířená o 36 otázek miminek a dětí prostým
+jazykem na 186, programově ověřeno (unikátní texty CZ+SK, 3
+odpovědi, právě 1 správná, podklad přesně krok situace). Kolo
+11 různých situací z 20 bez opakování, čítač Otázka X z 11.
+
+Verze 0.11.0 sjednocená (web CZ+SK, obsah, stav, package,
+Control registrace, README). Web přesestavený (309 147 B,
+20 situací). Testy 46/46 PASS. V headless prohlížeči mobil
+390×844 ověřeno: filtr Miminka ukazuje 7 karet, SK přepnutí,
+nácvik KPR miminka Otázka 1 z 11, žádné JS chyby, scrollWidth
+= šířka viewportu. Screenshoty prohlédnuté vlastníma očima:
+`screenshoty/web110-mobil-kategorie-cz.png`,
+`web110-mobil-miminka-{cz,sk}.png`,
+`web110-mobil-kpr-miminka-{cz,sk}.png` — velké tlačítka,
+žádný ořez. Balíček pomoc-web-0.11.0.tar.gz SHA-256
+81ca556014faa12d0c296af1628f251700bb57c0353f3b3d78a499b2b8b6ffa5
+(web/index.html SHA-256
+716d7007923b4a026cd2420853c3579e2b2b2c075ad36a22fce91d11ca233e4a).
+Nenasazeno — nasadí Sofie po Tátovi; kvalifikovaný recenzent
+dál NOT_VERIFIED.

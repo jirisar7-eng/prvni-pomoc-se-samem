@@ -87,13 +87,13 @@ test("modul krizové karty neobsahuje žádné síťové volání", () => {
 
 test("přehled nácviku: nenacvičené situace CZ+SK, po nácviku ubývají", () => {
   const p0 = prehledNacviku(vytvorStav());
-  assert.equal(p0.celkem, 11); assert.equal(p0.nacvicenoPocet, 0);
-  assert.equal(p0.nenacvicenoPocet, 11); assert.equal(p0.vseNacviceno, false);
+  assert.equal(p0.celkem, 20); assert.equal(p0.nacvicenoPocet, 0);
+  assert.equal(p0.nenacvicenoPocet, 20); assert.equal(p0.vseNacviceno, false);
   for (const s of p0.nenacvicene) assert.ok(s.nazev.cs && s.nazev.sk, s.id);
   let stav = nacvic(vytvorStav(), "mrtvice", 1).stav;
   stav = nacvic(stav, "bezvedomi", 0).stav;
   const p = prehledNacviku(stav);
-  assert.equal(p.nacvicenoPocet, 2); assert.equal(p.nenacvicenoPocet, 9);
+  assert.equal(p.nacvicenoPocet, 2); assert.equal(p.nenacvicenoPocet, 18);
   assert.ok(!p.nenacvicene.some(s => s.id === "mrtvice" || s.id === "bezvedomi"));
   assert.deepEqual(p.nacvicene.map(s => s.id).sort(), ["bezvedomi", "mrtvice"]);
   // všechny situace nacvičené
@@ -102,12 +102,12 @@ test("přehled nácviku: nenacvičené situace CZ+SK, po nácviku ubývají", ()
   assert.equal(hotovo.vseNacviceno, true); assert.equal(hotovo.nenacvicene.length, 0);
 });
 
-test("verze 0.9.0 konzistentní: obsah, stav, package, Control", () => {
-  assert.equal(PROJEKT.verze, "0.9.0"); assert.equal(vytvorStav().verze, "0.9.0");
+test("verze 0.11.0 konzistentní: obsah, stav, package, Control", () => {
+  assert.equal(PROJEKT.verze, "0.11.0"); assert.equal(vytvorStav().verze, "0.11.0");
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-  assert.equal(pkg.version, "0.9.0");
+  assert.equal(pkg.version, "0.11.0");
   const c = JSON.parse(readFileSync(new URL("../control-registrace.json", import.meta.url), "utf8"));
-  assert.equal(c.verze, "0.9.0"); assert.equal(c.stav, "prepared");
+  assert.equal(c.verze, "0.11.0"); assert.equal(c.stav, "prepared");
   assert.equal(c.rozcestnik.viditelnost, "visible");
   assert.ok(Object.values(c.prepinace).every(v => v === false));
   assert.equal(c.prepinace.krizovaKartaSdileni, false);

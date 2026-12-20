@@ -5,19 +5,19 @@ import { OTAZKY } from "../src/otazky.mjs";
 const web = readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
 const data = JSON.parse(readFileSync(new URL("../web/data/obsah.json", import.meta.url), "utf8"));
 
-test("banka: přesně 150 otázek, rozložených do 11 situací", () => {
-  assert.equal(OTAZKY.length, 150);
-  assert.equal(data.otazky.length, 150);
+test("banka: přesně 186 otázek, rozložených do 20 situací", () => {
+  assert.equal(OTAZKY.length, 186);
+  assert.equal(data.otazky.length, 186);
   const pocty = {};
   for (const q of OTAZKY) pocty[q.situace] = (pocty[q.situace] || 0) + 1;
   assert.deepEqual(Object.keys(pocty).sort(), SITUACE.map(s => s.id).sort());
-  for (const s of SITUACE) assert.ok(pocty[s.id] >= 13, s.id);
+  for (const s of SITUACE) assert.ok(pocty[s.id] >= (s.kategorie==="miminka"||s.kategorie==="deti" ? 4 : 13), s.id);
 });
 
 test("banka: každá 3 odpovědi, právě 1 správná, žádné duplicity textu", () => {
-  assert.equal(new Set(OTAZKY.map(q => q.id)).size, 150);
-  assert.equal(new Set(OTAZKY.map(q => q.otazka.cs)).size, 150);
-  assert.equal(new Set(OTAZKY.map(q => q.otazka.sk)).size, 150);
+  assert.equal(new Set(OTAZKY.map(q => q.id)).size, 186);
+  assert.equal(new Set(OTAZKY.map(q => q.otazka.cs)).size, 186);
+  assert.equal(new Set(OTAZKY.map(q => q.otazka.sk)).size, 186);
   for (const q of OTAZKY) {
     assert.equal(q.odpovedi.length, 3, q.id);
     assert.ok(Number.isInteger(q.spravna) && q.spravna >= 0 && q.spravna < 3, q.id);
@@ -47,6 +47,10 @@ test("banka: správné odpovědi přepočítané z kroků situací", () => {
     ["duseni", 0, "kašle"], ["popaleni", 0, "20 minut"],
     ["pad", 1, "nezvedám"], ["alergie", 1, "stehna"],
     ["prehra-ti", 0, "155"], ["nizky-cukr", 0, "cukr"],
+    ["kpr-miminka", 1, "5 úvodních vdechů"], ["kpr-miminka", 2, "4 cm"],
+    ["duseni-miminka", 2, "břicho nikdy"], ["horecka-miminka", 0, "lékaře"],
+    ["bezpecny-spanek-miminka", 0, "zádech"], ["kpr-dite", 2, "5 cm"],
+    ["duseni-dite", 2, "pupek"],
   ];
   for (const [sit, krok, slovo] of klice) {
     const qs = OTAZKY.filter(q => q.situace === sit && q.podkladKrok === krok);
@@ -63,9 +67,10 @@ test("banka: prostý jazyk bez odborných výrazů bez vysvětlení", () => {
     assert.ok(!text.toLowerCase().includes(zakaz.toLowerCase()), zakaz);
 });
 
-test("nácvik 0.9.0: kolo bez opakování, čítač, auto-další, dokončení", () => {
-  // jedna otázka z každé situace, náhodný výběr i pořadí
+test("nácvik 0.11.0: kolo bez opakování, čítač, auto-další, dokončení", () => {
+  // 11 různých situací z 20, náhodný výběr i pořadí
   assert.match(web, /SITUACE\.map\(s=>\{const qs=OTAZKY\.filter\(q=>q\.situace===s\.id\)/);
+  assert.match(web, /slice\(0,prvni\?10:11\)/);
   assert.match(web, /Math\.random\(\)\*qs\.length/);
   assert.match(web, /quizOrder=quizShuffle\(vybrane\)/);
   // čítač otázky i pokrok zvlášť
@@ -86,6 +91,6 @@ test("nácvik 0.9.0: kolo bez opakování, čítač, auto-další, dokončení",
   assert.ok(!web.includes("quizIdx"));
   assert.ok(!web.includes("quizNext"));
   assert.ok(!web.includes("Další situace"));
-  assert.match(web, /Verze webu 0\.9\.0/);
-  assert.match(web, /Verzia webu 0\.9\.0/);
+  assert.match(web, /Verze webu 0\.11\.0/);
+  assert.match(web, /Verzia webu 0\.11\.0/);
 });

@@ -1,5 +1,5 @@
-// Banka 150 nácvikových otázek CZ+SK prostým jazykem (0.9.0).
-// Každá otázka patří k jedné z 11 situací a k jejímu konkrétnímu kroku
+// Banka 186 nácvikových otázek CZ+SK prostým jazykem (0.11.0).
+// Každá otázka patří k jedné z 20 situací a k jejímu konkrétnímu kroku
 // (krok -1 = kdy volat). Správná odpověď je prosté přeřeknutí toho kroku,
 // přesný text kroku se přikládá jako podkladText pro programové ověření.
 // Žádné nové zdravotnické tvrzení: obsah vychází jen z kroků situací,
@@ -19,6 +19,15 @@ export const TEMATA = {
   alergie: { cs: "Otok rtů a špatné dýchání po jídle", sk: "Opuch pier a zlé dýchanie po jedle" },
   "prehra-ti": { cs: "Přehřátí v horku", sk: "Prehriatie v horúčave" },
   "nizky-cukr": { cs: "Nízký cukr", sk: "Nízky cukor" },
+  "kpr-miminka": { cs: "Miminko nereaguje a nedýchá", sk: "Bábätko nereaguje a nedýcha" },
+  "duseni-miminka": { cs: "Miminko se dusí", sk: "Bábätko sa dusí" },
+  "horecka-miminka": { cs: "Horečka miminka", sk: "Horúčka bábätka" },
+  "pad-miminka": { cs: "Pád miminka", sk: "Pád bábätka" },
+  "popalenina-miminka": { cs: "Popálenina miminka", sk: "Popálenina bábätka" },
+  "alergie-miminka": { cs: "Otok a špatné dýchání miminka", sk: "Opuch a zlé dýchanie bábätka" },
+  "bezpecny-spanek-miminka": { cs: "Bezpečný spánek miminka", sk: "Bezpečný spánok bábätka" },
+  "kpr-dite": { cs: "Dítě nereaguje a nedýchá", sk: "Dieťa nereaguje a nedýcha" },
+  "duseni-dite": { cs: "Dítě se dusí", sk: "Dieťa sa dusí" },
 };
 
 // akce: krok, správná odpověď, dvě špatné, vysvětlení — vše CZ+SK prostě
@@ -605,6 +614,133 @@ alergie: {
     [1, "Patnáct minut po cukru potíže trvají. Co dál?", "Pätnásť minút po cukre ťažkosti trvajú. Čo ďalej?"],
   ],
 },
+"kpr-miminka": {
+  akce: [
+    A(0, "Hned volám 155 na hlasitý odposlech a hlídám dýchání.", "Hneď volám 155 na hlasitý odposluch a strážim dýchanie.", "Počkám pár minut.", "Počkám pár minút.", "Dám mu napít.", "Dám mu napiť.", "Když miminko nereaguje, volá se 155 hned.", "Keď bábätko nereaguje, volá sa 155 hneď."),
+    A(1, "Dám 5 úvodních vdechů přes ústa i nos, jen aby se hrudník zvedl.", "Dám 5 úvodných vdychov cez ústa aj nos, len aby sa hrudník zdvihol.", "Fouknu jednou hodně silně.", "Fúknem raz veľmi silno.", "Vdechy přeskočím.", "Vdychy preskočím.", "U miminka je prvních 5 vdechů.", "Pri bábätku je prvých 5 vdychov."),
+    A(2, "Stlačuju dvěma palci kolem hrudníku asi 4 cm hluboko.", "Stláčam dvoma palcami okolo hrudníka asi 4 cm hlboko.", "Stlačuju celou vahou jako dospělému.", "Stláčam celou váhou ako dospelému.", "Stlačuju břicho.", "Stláčam brucho.", "Dva palce, asi 4 cm, 100 až 120krát za minutu.", "Dva palce, asi 4 cm, 100 až 120-krát za minútu."),
+    A(3, "Přístroj zapnu hned, jak dorazí, a řídím se jeho hlasem.", "Prístroj zapnem hneď, ako dorazí, a riadim sa jeho hlasom.", "Na dětské nálepky počkám a nic nedělám.", "Na detské nálepky počkám a nič nerobím.", "Přístroj pro miminko nikdy nepoužiju.", "Prístroj pre bábätko nikdy nepoužijem.", "Přístroj se použije co nejdřív, čekání nesmí zdržet pomoc.", "Prístroj sa použije čo najskôr, čakanie nesmie zdržať pomoc."),
+  ],
+  pribehy: [
+    [0, "Miminko nereaguje a jen lapá po dechu. Co jako první?", "Bábätko nereaguje a len lapá po dychu. Čo ako prvé?"],
+    [1, "Miminko nedýchá normálně. Kolik vdechů dáte na začátku?", "Bábätko nedýcha normálne. Koľko vdychov dáte na začiatku?"],
+    [2, "Jak stlačujete hrudník miminka?", "Ako stláčate hrudník bábätka?"],
+    [3, "Soused přinesl přístroj na výboj srdce. Co uděláte?", "Sused priniesol prístroj na výboj srdca. Čo urobíte?"],
+  ],
+},
+"duseni-miminka": {
+  akce: [
+    A(0, "Povzbudím kašel a miminko hlídám.", "Povzbudím kašeľ a bábätko strážim.", "Hned ho obrátím za nohy.", "Hneď ho obrátim za nohy.", "Sáhnu prsty do úst.", "Siahnem prstami do úst.", "Silný kašel pomáhá, hlídejte ho.", "Silný kašeľ pomáha, strážte ho."),
+    A(1, "Položím ho obličejem dolů na předloktí, hlavu níž než hrudník.", "Položím ho tvárou dolu na predlaktie, hlavu nižšie než hrudník.", "Posadím ho rovně.", "Posadím ho rovno.", "Držím ho za nohy hlavou dolů.", "Držím ho za nohy hlavou dolu.", "Hlava níž než hrudník a údery mezi lopatky.", "Hlava nižšie než hrudník a údery medzi lopatky."),
+    A(2, "Otočím ho a dám stlačení hrudníku dvěma palci, břicho nikdy.", "Otočím ho a dám stlačenia hrudníka dvoma palcami, brucho nikdy.", "Stlačím břicho jako dospělému.", "Stlačím brucho ako dospelému.", "Miminkem zatřesu.", "Bábätkom zatrasim.", "U miminka hrudník, nikdy břicho.", "Pri bábätku hrudník, nikdy brucho."),
+    A(3, "Začnu pomoc pro miminko, které nedýchá, pěti vdechy.", "Začnem pomoc pre bábätko, ktoré nedýcha, piatimi vdychmi.", "Nechám ho ležet a odejdu.", "Nechám ho ležať a odídem.", "Dám mu napít.", "Dám mu napiť.", "Když ztratí vědomí, začíná se pěti vdechy.", "Keď stratí vedomie, začína sa piatimi vdychmi."),
+  ],
+  pribehy: [
+    [0, "Miminko kašle silně a pláče. Co uděláte?", "Bábätko kašle silno a plače. Čo urobíte?"],
+    [1, "Kašel miminka je slabý a tichý. Jak ho položíte?", "Kašeľ bábätka je slabý a tichý. Ako ho položíte?"],
+    [2, "Údery do zad nepomohly. Co dál?", "Údery do chrbta nepomohli. Čo ďalej?"],
+    [3, "Dusící se miminko najednou ztratilo vědomí. Co teď?", "Dusiace sa bábätko zrazu stratilo vedomie. Čo teraz?"],
+  ],
+},
+"horecka-miminka": {
+  akce: [
+    A(0, "Hned vyhledám lékaře, doma nečekám.", "Hneď vyhľadám lekára, doma nečakám.", "Počkám do zítra.", "Počkám do zajtra.", "Dám aspirin.", "Dám aspirín.", "Do 3 měsíců je 38 stupňů důvod hned k lékaři.", "Do 3 mesiacov je 38 stupňov dôvod hneď k lekárovi."),
+    A(1, "Nabízím kojení a hlídám mokré pleny.", "Ponúkam dojčenie a strážim mokré plienky.", "Miminko hodně zabalím.", "Bábätko veľa zabalím.", "Tekutiny nedám.", "Tekutiny nedám.", "Tekutiny a mokré pleny ukazují, jestli nechybí voda.", "Tekutiny a mokré plienky ukazujú, či nechýba voda."),
+    A(2, "Lék dám jen podle věku, váhy a návodu.", "Liek dám len podľa veku, váhy a návodu.", "Dám půlku dospělého léku.", "Dám polovicu dospelého lieku.", "Dám aspirin.", "Dám aspirín.", "Lék jen podle věku, váhy a návodu.", "Liek len podľa veku, váhy a návodu."),
+    A(3, "Hned volám 155.", "Hneď volám 155.", "Počkám do rána.", "Počkám do rána.", "Jen miminko přikryju.", "Len bábätko prikryjem.", "Špatné dýchání, modrá kůže a ospalost znamenají volat 155.", "Zlé dýchanie, modrá koža a ospalosť znamenajú volať 155."),
+  ],
+  pribehy: [
+    [0, "Dvouměsíční miminko má 38,2 stupně. Co uděláte?", "Dvojmesačné bábätko má 38,2 stupňa. Čo urobíte?"],
+    [1, "Miminko má horečku a míň čůrá. Co hlídáte?", "Bábätko má horúčku a menej ciká. Čo strážite?"],
+    [2, "Chcete dát lék na horečku. Podle čeho se řídíte?", "Chcete dať liek na horúčku. Podľa čoho sa riadite?"],
+    [3, "Miminko s horečkou špatně dýchá a je neobvykle ospalé. Co teď?", "Bábätko s horúčkou zle dýcha a je nezvyčajne ospalé. Čo teraz?"],
+  ],
+},
+"pad-miminka": {
+  akce: [
+    A(0, "Zkontroluju reakci a dýchání, při potížích volám 155.", "Skontrolujem reakciu a dýchanie, pri ťažkostiach volám 155.", "Miminkem zatřesu.", "Bábätkom zatrasim.", "Hned ho posadím a odejdu.", "Hneď ho posadím a odídem.", "Nejdřív reakce a dýchání, nikdy třesení.", "Najprv reakcia a dýchanie, nikdy trasenie."),
+    A(1, "Uklidním ho, držím v teple a na bouli dám chladný obklad přes látku.", "Upokojím ho, držím v teple a na hrču dám chladný obklad cez látku.", "Bouli propíchnu.", "Hrču prepichnem.", "Miminko nechám samotné.", "Bábätko nechám samotné.", "Klid, teplo a chladný obklad přes látku.", "Pokoj, teplo a chladný obklad cez látku."),
+    A(2, "Urgentně vyhledám lékaře.", "Urgentne vyhľadám lekára.", "Počkám týden.", "Počkám týždeň.", "Nic, když pláče.", "Nič, keď plače.", "Pád z výšky a zvracení u miminka patří k lékaři hned.", "Pád z výšky a zvracanie pri bábätku patrí k lekárovi hneď."),
+    A(3, "Hned volám 155.", "Hneď volám 155.", "Počkám do příští prohlídky.", "Počkám do ďalšej prehliadky.", "Dám mu spát bez hlídání.", "Dám ho spať bez stráženia.", "Opakované zvracení a těžké probouzení znamenají volat 155.", "Opakované zvracanie a ťažké prebúdzanie znamenajú volať 155."),
+  ],
+  pribehy: [
+    [0, "Miminko spadlo z gauče a je tiché. Co jako první?", "Bábätko spadlo z gauča a je tiché. Čo ako prvé?"],
+    [1, "Miminko pláče a na čele má bouli. Co pomůže?", "Bábätko plače a na čele má hrču. Čo pomôže?"],
+    [2, "Miminko spadlo z pultu a zvrací. Co uděláte?", "Bábätko spadlo z pultu a zvracia. Čo urobíte?"],
+    [3, "Po pádu miminko opakovaně zvrací a těžko se budí. Co teď?", "Po páde bábätko opakovane zvracia a ťažko sa budí. Čo teraz?"],
+  ],
+},
+"popalenina-miminka": {
+  akce: [
+    A(0, "Chladím tekoucí chladnou vodou 20 minut a zbytek těla držím v teple.", "Chladím tečúcou chladnou vodou 20 minút a zvyšok tela držím v teple.", "Chladím jen minutu.", "Chladím len minútu.", "Přiložím led.", "Priložím ľad.", "Chladit 20 minut a miminko neprochladit.", "Chladiť 20 minút a bábätko neprechladiť."),
+    A(1, "Sundám plenu blízko rány, přilepené neodtrhávám.", "Zložím plienku blízko rany, prilepené neodtrhávam.", "Přilepené oblečení strhnu.", "Prilepené oblečenie strhnem.", "Puchýře propíchnu.", "Pľuzgiere prepichnem.", "Přilepené se neodtrhává a puchýře se nepropichují.", "Prilepené sa neodtrháva a pľuzgiere sa neprepichujú."),
+    A(2, "Zakryju volně fólií naplocho, neobtáčím ji kolem těla.", "Zakryjem voľne fóliou naplocho, neobtáčam ju okolo tela.", "Namažu máslem.", "Namažem maslom.", "Obvážu hodně těsně.", "Obviažem veľmi tesne.", "Volně zakrýt, nic mastného na ránu.", "Voľne zakryť, nič mastné na ranu."),
+    A(3, "Hned volám 155.", "Hneď volám 155.", "Počkám do zítra.", "Počkám do zajtra.", "Jen namažu krémem.", "Len namažem krémom.", "Velká popálenina a citlivé místo znamenají volat 155.", "Veľká popálenina a citlivé miesto znamenajú volať 155."),
+  ],
+  pribehy: [
+    [0, "Miminko si polilo nožičku čajem. Co jako první?", "Bábätko si polialo nožičku čajom. Čo ako prvé?"],
+    [1, "Oblečení je přilepené k popálenině. Co uděláte?", "Oblečenie je prilepené k popálenine. Čo urobíte?"],
+    [2, "Po chlazení chcete ránu zakrýt. Jak?", "Po chladení chcete ranu zakryť. Ako?"],
+    [3, "Popálenina je velká a na obličeji. Co teď?", "Popálenina je veľká a na tvári. Čo teraz?"],
+  ],
+},
+"alergie-miminka": {
+  akce: [
+    A(0, "Hned použiju pero do stehna a volám 155.", "Hneď použijem pero do stehna a volám 155.", "Počkám hodinu.", "Počkám hodinu.", "Dám jen lék na alergii.", "Dám len liek na alergiu.", "Pero bez čekání a volání 155.", "Pero bez čakania a volanie 155."),
+    A(1, "Nechám ho vleže, při špatném dýchání vsedě v náručí.", "Nechám ho v ľahu, pri zlom dýchaní v sede v náručí.", "Postavím ho a nechám chodit.", "Postavím ho a nechám chodiť.", "Pošlu ho spát samotné.", "Pošlem ho spať samotné.", "Nestát a nechodit, hlídat dýchání.", "Nestáť a nechodiť, strážiť dýchanie."),
+    A(2, "Po 5 minutách bez zlepšení použiju druhé pero podle operátora.", "Po 5 minútach bez zlepšenia použijem druhé pero podľa operátora.", "Druhé pero nikdy nepoužiju.", "Druhé pero nikdy nepoužijem.", "Čekám hodinu bez volání.", "Čakám hodinu bez volania.", "Bez zlepšení po 5 minutách druhé pero.", "Bez zlepšenia po 5 minútach druhé pero."),
+    A(3, "I tak musí do nemocnice.", "Aj tak musí do nemocnice.", "Když je líp, nikam nemusí.", "Keď je lepšie, nikam nemusí.", "Stačí počkat doma.", "Stačí počkať doma.", "Po těžké reakci vždy nemocnice.", "Po ťažkej reakcii vždy nemocnica."),
+  ],
+  pribehy: [
+    [0, "Miminku otékají rty a špatně dýchá, pero má předepsané. Co jako první?", "Bábätku opúchajú pery a zle dýcha, pero má predpísané. Čo ako prvé?"],
+    [1, "Po peru se miminko chce postavit. Co uděláte?", "Po pere sa bábätko chce postaviť. Čo urobíte?"],
+    [2, "Pět minut po peru není líp. Co dál?", "Päť minút po pere nie je lepšie. Čo ďalej?"],
+    [3, "Po peru je miminku líp. Musí ještě do nemocnice?", "Po pere je bábätku lepšie. Musí ešte do nemocnice?"],
+  ],
+},
+"bezpecny-spanek-miminka": {
+  akce: [
+    A(0, "Na zádech ve vlastní postýlce ve stejné místnosti.", "Na chrbte vo vlastnej postieľke v rovnakej miestnosti.", "Na břiše.", "Na bruchu.", "Na pohovce s dospělým.", "Na pohovke s dospelým.", "Na zádech a ve vlastní postýlce.", "Na chrbte a vo vlastnej postieľke."),
+    A(1, "Postýlku nechám prázdnou, bez polštáře a hraček.", "Postieľku nechám prázdnu, bez vankúša a hračiek.", "Dám měkký polštář a plyšáky.", "Dám mäkký vankúš a plyšáky.", "Dám hnízdo a klín.", "Dám hniezdo a klin.", "Prázdná postýlka a pevná rovná matrace.", "Prázdna postieľka a pevný rovný matrac."),
+    A(2, "Nohy k dolnímu konci, deku zastrčím nejvýš k ramenům.", "Nohy k dolnému koncu, deku zastrčím najvyššie k ramenám.", "Deku přetáhnu přes hlavu.", "Deku pretiahnem cez hlavu.", "Dám čepici na spaní doma.", "Dám čiapku na spanie doma.", "Hlava odkrytá a deka nejvýš k ramenům.", "Hlava odkrytá a deka najvyššie k ramenám."),
+    A(3, "Nikdy na pohovce, místnost asi 16 až 20 stupňů.", "Nikdy na pohovke, miestnosť asi 16 až 20 stupňov.", "Na pohovce je to nejbezpečnější.", "Na pohovke je to najbezpečnejšie.", "Místnost hodně vytopím.", "Miestnosť veľmi vykúrim.", "Žádný spánek na pohovce a žádné přehřívání.", "Žiadny spánok na pohovke a žiadne prehrievanie."),
+  ],
+  pribehy: [
+    [0, "Jak miminko bezpečně uložíte ke spánku?", "Ako bábätko bezpečne uložíte na spánok?"],
+    [1, "Co patří do postýlky miminka?", "Čo patrí do postieľky bábätka?"],
+    [2, "Jak použijete deku v postýlce?", "Ako použijete deku v postieľke?"],
+    [3, "Jste unavení a chcete si s miminkem lehnout na pohovku. Co je správně?", "Ste unavení a chcete si s bábätkom ľahnúť na pohovku. Čo je správne?"],
+  ],
+},
+"kpr-dite": {
+  akce: [
+    A(0, "Hned volám 155 na hlasitý odposlech a hlídám dýchání.", "Hneď volám 155 na hlasitý odposluch a strážim dýchanie.", "Počkám pár minut.", "Počkám pár minút.", "Dám mu napít.", "Dám mu napiť.", "Když dítě nereaguje, volá se 155 hned.", "Keď dieťa nereaguje, volá sa 155 hneď."),
+    A(1, "Dám 5 úvodních vdechů, nos stisknu a fouknu jen na zvednutí hrudníku.", "Dám 5 úvodných vdychov, nos stlačím a fúknem len na zdvihnutie hrudníka.", "Vdechy přeskočím.", "Vdychy preskočím.", "Fouknu hodně silně.", "Fúknem veľmi silno.", "U dítěte je prvních 5 vdechů.", "Pri dieťati je prvých 5 vdychov."),
+    A(2, "Stlačuju jednou nebo oběma rukama asi 5 cm hluboko.", "Stláčam jednou alebo oboma rukami asi 5 cm hlboko.", "Stlačuju jen lehce prstem.", "Stláčam len ľahko prstom.", "Stlačuju břicho.", "Stláčam brucho.", "Asi 5 cm a 100 až 120krát za minutu.", "Asi 5 cm a 100 až 120-krát za minútu."),
+    A(3, "Přístroj zapnu hned, jak dorazí, a řídím se jeho hlasem.", "Prístroj zapnem hneď, ako dorazí, a riadim sa jeho hlasom.", "Počkám na dětské nálepky a nic nedělám.", "Počkám na detské nálepky a nič nerobím.", "Přístroj nikdy nepoužiju.", "Prístroj nikdy nepoužijem.", "Přístroj co nejdřív, čekání nesmí zdržet pomoc.", "Prístroj čo najskôr, čakanie nesmie zdržať pomoc."),
+  ],
+  pribehy: [
+    [0, "Dítě nereaguje a jen lapá po dechu. Co jako první?", "Dieťa nereaguje a len lapá po dychu. Čo ako prvé?"],
+    [1, "Dítě nedýchá normálně. Kolik vdechů dáte na začátku?", "Dieťa nedýcha normálne. Koľko vdychov dáte na začiatku?"],
+    [2, "Jak stlačujete hrudník dítěte?", "Ako stláčate hrudník dieťaťa?"],
+    [3, "Učitelka přinesla přístroj na výboj srdce. Co uděláte?", "Učiteľka priniesla prístroj na výboj srdca. Čo urobíte?"],
+  ],
+},
+"duseni-dite": {
+  akce: [
+    A(0, "Povzbudím kašel a dítě hlídám.", "Povzbudím kašeľ a dieťa strážim.", "Hned dám napít.", "Hneď dám napiť.", "Sáhnu prsty do úst.", "Siahnem prstami do úst.", "Silný kašel pomáhá, hlídejte ho.", "Silný kašeľ pomáha, strážte ho."),
+    A(1, "Dítě předkloním a dám údery mezi lopatky.", "Dieťa predkloním a dám údery medzi lopatky.", "Dítě položím na záda.", "Dieťa položím na chrbát.", "Prsty sáhnu naslepo do úst.", "Prstami siahnem naslepo do úst.", "Předklon a údery mezi lopatky.", "Predklon a údery medzi lopatky."),
+    A(2, "Pěst dám mezi pupek a hrudní kost a zatáhnu dovnitř a nahoru.", "Päsť dám medzi pupok a hrudnú kosť a zatiahnem dovnútra a nahor.", "Tlačím na spodní žebra.", "Tlačím na spodné rebrá.", "Dítě obrátím za nohy.", "Dieťa obrátim za nohy.", "Mezi pupek a hrudní kost, dovnitř a nahoru.", "Medzi pupok a hrudnú kosť, dovnútra a nahor."),
+    A(3, "Začnu pomoc pro dítě, které nedýchá, pěti vdechy.", "Začnem pomoc pre dieťa, ktoré nedýcha, piatimi vdychmi.", "Nechám ho ležet a odejdu.", "Nechám ho ležať a odídem.", "Dám mu napít.", "Dám mu napiť.", "Když ztratí vědomí, začíná se pěti vdechy.", "Keď stratí vedomie, začína sa piatimi vdychmi."),
+  ],
+  pribehy: [
+    [0, "Dítě kašle silně a mluví. Co uděláte?", "Dieťa kašle silno a hovorí. Čo urobíte?"],
+    [1, "Dítě nemůže mluvit ani účinně kašlat. Co jako první?", "Dieťa nemôže hovoriť ani účinne kašľať. Čo ako prvé?"],
+    [2, "Údery do zad nepomohly. Kam dáte pěst?", "Údery do chrbta nepomohli. Kam dáte päsť?"],
+    [3, "Dusící se dítě ztratilo vědomí. Co teď?", "Dusiace sa dieťa stratilo vedomie. Čo teraz?"],
+  ],
+},
+
 };
 
 // Sestavení banky: správná odpověď se střídá v pořadí, podkladText je

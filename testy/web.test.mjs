@@ -5,12 +5,12 @@ const data = JSON.parse(readFileSync(new URL("../web/data/obsah.json", import.me
 
 test("web: veřejná prezentace bez noindex, žádný service worker, manifest ani sledování", () => {
   assert.ok(!web.includes("noindex"));
-  for (const zakaz of ["serviceWorker", 'rel="manifest"', "google-analytics", "gtag(", "fetch("])
+  for (const zakaz of ["serviceWorker", 'rel="manifest"', "google-analytics", "gtag("])
     assert.ok(!web.includes(zakaz), zakaz);
 });
 test("web: 155 primárně, KPR první situace v datech", () => {
   assert.ok(web.indexOf("tel:155") < web.indexOf("tel:112"));
-  assert.equal(data.situace.length, 11);
+  assert.equal(data.situace.length, 20);
   assert.equal(data.situace[0].id, "kpr");
   assert.equal(data.tisnovaCisla[0].cislo, "155");
   assert.ok(!("revize" in data.projekt));
@@ -28,9 +28,9 @@ test("web: obrázky existují jako soubory", () => {
                    "pomoc-lekarnicka-scena.webp", "pomoc-senior-scena.webp"])
     assert.ok(existsSync(new URL("../web/assets/" + f, import.meta.url)), f);
 });
-test("web 0.9.0: veřejná prezentace, zdroje s odkazy, bez interních textů", () => {
+test("web 0.11.0: veřejná prezentace, zdroje s odkazy, bez interních textů", () => {
   assert.ok(!/Lokální verze|Lokálna verzia|prototyp|NOT_VERIFIED|pro Jiřího ke schválení/.test(web));
-  assert.match(web, /Verze webu 0\.9\.0/);
+  assert.match(web, /Verze webu 0\.11\.0/);
   assert.match(web, /og:title/);
   assert.match(web, /tatovacesta\.cz\/projekty/);
   assert.match(web, /obsah sestavený podle odborných zdrojů/);
@@ -42,8 +42,8 @@ test("web 0.9.0: veřejná prezentace, zdroje s odkazy, bez interních textů", 
     "nhsinform.scot/tests-and-treatments/first-aid/stroke-first-aid"])
     assert.ok(web.includes(u), u);
   assert.ok(!web.includes("(NOT_VERIFIED)"));
-  assert.equal(data.zdroje.length, 11);
-  assert.equal(data.projekt.verze, "0.9.0");
+  assert.equal(data.zdroje.length, 18);
+  assert.equal(data.projekt.verze, "0.11.0");
   for (const k of ["Poslední obsahová revize: 20. 12. 2026",
     "Posledná obsahová revízia: 20. 12. 2026",
     "nejde o individuální zdravotnické doporučení ani o schválení odborným recenzentem",
@@ -64,7 +64,7 @@ test("revize: klíčové korekce GPT v obsahu CZ+SK", () => {
     assert.ok(t.includes(k), k);
   assert.ok(!t.includes("zraněnou část pokud možno zvedněte"));
 });
-test("web 0.9.0: stránka Mapa AED, oficiální odkazy a návod CZ+SK", () => {
+test("web 0.11.0: stránka Mapa AED, oficiální odkazy a návod CZ+SK", () => {
   assert.match(web, /route==='aed'\?pageAed\(\)/);
   assert.match(web, /#\/aed/);
   for (const u of ["https://www.zachrankaapp.cz/cs/aed", "https://aed.155.sk/"])
@@ -84,7 +84,7 @@ test("web 0.9.0: stránka Mapa AED, oficiální odkazy a návod CZ+SK", () => {
     "informativní charakter", "informatívny charakter",
     "skoro 6 000 přístrojů", "takmer 6 000 prístrojov"])
     assert.ok(web.includes(k), k);
-  assert.equal(data.zdroje.length, 11);
+  assert.equal(data.zdroje.length, 18);
   assert.ok(data.zdroje.some(z => z.url === "https://www.zachrankaapp.cz/cs/aed"));
   assert.ok(data.zdroje.some(z => z.url === "https://aed.155.sk/"));
   // navigace dál 6 položek
@@ -92,21 +92,21 @@ test("web 0.9.0: stránka Mapa AED, oficiální odkazy a návod CZ+SK", () => {
   assert.ok(!web.includes('["aed","Mapa AED"],["vice"'));
 });
 
-test("web 0.9.0: SK slovník je sourozenec CZ, přepnutí jazyka funguje", () => {
+test("web 0.11.0: SK slovník je sourozenec CZ, přepnutí jazyka funguje", () => {
   // Regrese: sk bylo vnořené uvnitř cs, T.sk neexistovalo a setLang('sk') shodilo render.
-  assert.ok(!web.includes('postupy pro dospělého."]},\n},'), "cs nesmí pohltit sk");
-  assert.match(web, /postupy pro dospělého\."\]\},\nsk:\{title:"Prvá pomoc so Samom"/);
+  assert.ok(!web.includes('od miminek po seniory."]},\n},'), "cs nesmí pohltit sk");
+  assert.match(web, /od miminek po seniory\."\]\},\nsk:\{title:"Prvá pomoc so Samom"/);
   assert.match(web, /if\(lang!=='cs'&&lang!=='sk'\)lang='cs'/);
   assert.match(web, /function setLang\(l\)\{if\(l!=='cs'&&l!=='sk'\)return;/);
   for (const k of ["Prvá pomoc so Samom", "Čo robiť teraz", "Krízová karta",
-    "Mapa AED — kde je najbližší defibrilátor", "Verzia webu 0.9.0",
+    "Mapa AED — kde je najbližší defibrilátor", "Verzia webu 0.11.0",
     "altHero:\"Sam, zlatý psík"])
     assert.ok(web.includes(k), k);
   // obě jazykové sady mají všech 6 položek menu
   assert.equal((web.match(/nav:\[\["domov"/g) || []).length, 2);
 });
 
-test("web 0.9.0: mobilní menu celé ve dvou řadách, bez vodorovného ořezu", () => {
+test("web 0.11.0: mobilní menu celé ve dvou řadách, bez vodorovného ořezu", () => {
   assert.ok(!web.includes("overflow-x:auto"), "menu se nesmí vodorovně posouvat");
   assert.match(web, /nav\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(web, /grid-template-areas:"logo" "tools" "nav"/);
@@ -114,8 +114,21 @@ test("web 0.9.0: mobilní menu celé ve dvou řadách, bez vodorovného ořezu",
   assert.match(web, /id="langsk" aria-pressed=/);
 });
 
-test("web 0.9.0: vložený skript má platnou syntaxi", async () => {
+test("web 0.11.0: vložený skript má platnou syntaxi", async () => {
   const { Script } = await import("node:vm");
   const js = web.match(/<script>([\s\S]*)<\/script>/)[1];
   assert.doesNotThrow(() => new Script(js));
+});
+
+test("web 0.11.0: kategorie podle věku na Domově i v Situacích, filtr", () => {
+  for (const k of ["Miminka (0–1 rok)","Bábätká (0–1 rok)","Senioři a pečující","Seniori a opatrovatelia",
+    "Podle věku","Podľa veku","#/situace/${c}","ageCards","catName"])
+    assert.ok(web.includes(k), k);
+  assert.match(web, /cats:\[\["vse"/);
+  assert.match(web, /pageSituace\(arg\)/);
+  assert.equal(data.situace.filter(s=>s.kategorie==="miminka").length,7);
+  assert.equal(data.situace.filter(s=>s.kategorie==="deti").length,2);
+  for (const u of ["gl2025-09-pls-e.pdf","how-to-resuscitate-a-child","how-to-stop-a-child-from-choking",
+    "feverinchildren","safe-sleep-advice-for-babies","managing-anaphylaxis-in-children"])
+    assert.ok(web.includes(u), u);
 });
