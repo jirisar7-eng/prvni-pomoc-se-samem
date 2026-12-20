@@ -35,7 +35,7 @@ test("trvale bez účtu a PINu: registrace nemá synthesisId ani registraci",()=
   assert.ok(!("synthesisId" in c));
   for(const k of ["verejnaRegistrace","synthesisIdPrihlaseni","synchronizace"])
     assert.ok(!(k in c.prepinace),k); });
-test("Control prepared/visible/off (veřejná prezentace 0.7.1)",()=>{ const c=JSON.parse(
+test("Control prepared/visible/off (veřejná prezentace 0.8.0)",()=>{ const c=JSON.parse(
   readFileSync(new URL("../control-registrace.json",import.meta.url),"utf8"));
   assert.equal(c.stav,"prepared"); assert.equal(c.rozcestnik.viditelnost,"visible");
   assert.ok(Object.values(c.prepinace).every(v=>v===false)); });

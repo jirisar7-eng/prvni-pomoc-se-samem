@@ -1,10 +1,10 @@
-// První pomoc se Samem pro dospělé a seniory — web 0.7.1, vlastní obsah CZ+SK.
+// První pomoc se Samem pro dospělé a seniory — web 0.8.0, vlastní obsah CZ+SK.
 // Obsah sestavený podle odborných zdrojů (ZDROJE níže); revize Sofie + GPT + Gemini 20. 12. 2026.
 // Interně dál NOT_VERIFIED: AI revize podle zdrojů není schválení kvalifikovaným recenzentem,
 // odborná a právní revize před veřejným vydáním dál nutná. Na webu se uvádějí zdroje (rozhodnutí Jiřího).
 // Web nenahrazuje tísňové volání ani odbornou péči. Při ohrožení zdraví volejte 155 (alternativně 112).
 // Nikdy netvrdíme, že je pomoc na cestě — to ví jen operátor tísňové linky.
-export const PROJEKT = { id:"prvni-pomoc-se-samem", verze:"0.7.1",
+export const PROJEKT = { id:"prvni-pomoc-se-samem", verze:"0.8.0",
   nazev:{cs:"První pomoc se Samem",sk:"Prvá pomoc so Samom"},
   proKoho:{cs:"Dospělí, senioři a pečující. Bez horní věkové hranice. Postupy jsou pro dospělého; u dětí se liší.",sk:"Dospelí, seniori a opatrovatelia. Bez hornej vekovej hranice. Postupy sú pre dospelého; u detí sa líšia."},
   revize:{stav:"NOT_VERIFIED",

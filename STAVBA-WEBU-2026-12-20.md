@@ -164,3 +164,32 @@ repa tvrdilo „0.6.1, jen lokálně, nic nasazené“. Opraveno lokálně jako
 package, Control registrace), test veřejné prezentace hlídá absenci
 noindex. Testy 28/28 PASS. Nasazení 0.7.1 a push README čekají na
 Jiřího schválení konkrétní verze.
+
+## Oprava 0.8.0 — SK verze, hlavička a mobilní menu (20. 12. 2026 večer, jen lokálně)
+
+Jiří po screenshotu z mobilu: „Slovenská verze nefunguje a tu hlavičku
+přepracuj a ať je menu na mobilu vidět celé třeba Pod sebou“.
+
+Příčina SK chyby: slovenský slovník `sk:{…}` byl v `navrh-webu-src.html`
+vnořený uvnitř českého objektu `cs:{…}` (chyběla uzavírací závorka před
+`sk:`), takže `T.sk` neexistovalo a `setLang('sk')` shodilo render
+(`T[lang]` undefined). Opraveno uzavřením `cs` před `sk` a odstraněním
+přebytečné závorky na konci slovníku; navíc pojistka neplatného jazyka
+z localStorage a v `setLang`. Regresní testy: struktura slovníku,
+přepnutí, platná syntaxe vloženého skriptu (node:vm), mobilní menu.
+
+Hlavička přepracovaná na mřížku: logo + název + podtitul, CZ/SK/A+
+a Volat 155 bez mačkání (min. 48–52 px, aria-pressed u jazyka).
+Menu na mobilu celé viditelné ve dvou řadách 3×2, žádné vodorovné
+posouvání ani ořezávání; na desktopu menu v druhém řádku hlavičky.
+Alt texty obrázků lokalizované CZ+SK.
+
+Verze 0.8.0 sjednocená (web, obsah, stav, package, Control registrace,
+README). Web přesestavený, testy 31/31 PASS. Screenshoty
+screenshoty/web080-*.png prohlédnuté (mobil CZ domov, SK domov po
+kliknutí na SK, SK AED, desktop domov); v headless prohlížeči ověřené
+všechny stránky SK (ted/situace/KPR/nácvik/karta/více/pecujici) bez
+JS chyb, menu 6 položek 117×52 px, scrollWidth = šířka viewportu.
+Balíček pomoc-web-0.8.0.tar.gz SHA-256
+67afcc164a27a25f524cb55f2b5cab3c4d0e30168853ac68cf68a3e70320727f.
+Nenasazeno — nasazení dělá Sofie přes Cockpit.
